@@ -382,6 +382,15 @@ class SimRunTest(private val scriptPath: String) {
         else -> "NOT FOUND: unknown action ${s.action}"
     }
 
+    private fun <T> withRunningClock(block: () -> T): T {
+        rule.mainClock.autoAdvance = true
+        try {
+            return block()
+        } finally {
+            rule.mainClock.autoAdvance = false
+        }
+    }
+
     private fun roots(): List<SemanticsNode> =
         rule.onAllNodes(isRoot()).fetchSemanticsNodes(atLeastOneRootRequired = false)
 
@@ -467,9 +476,11 @@ class SimRunTest(private val scriptPath: String) {
         val scrollables = restrictToTop(allNodes()).filter { it.config.contains(SemanticsActions.ScrollToIndex) }
         for (sc in scrollables) {
             val ok = runCatching {
-                node(sc).performScrollToNode(
-                    SemanticsMatcher("label $matcherTarget") { score(labels(it), matcherTarget) > 0 },
-                )
+                withRunningClock {
+                    node(sc).performScrollToNode(
+                        SemanticsMatcher("label $matcherTarget") { score(labels(it), matcherTarget) > 0 },
+                    )
+                }
             }.isSuccess
             if (ok) {
                 settle()
@@ -491,7 +502,7 @@ class SimRunTest(private val scriptPath: String) {
         if (chosen.config.getOrNull(SemanticsProperties.Disabled) != null) {
             return "the control \"${describeShort(chosen)}\" is disabled, nothing happened"
         }
-        runCatching { node(chosen).performScrollTo() }
+        runCatching { withRunningClock { node(chosen).performScrollTo() } }
         settle()
         val fresh = allNodes().firstOrNull { it.id == chosen.id } ?: chosen
         lastTapBounds = fresh.boundsInRoot
@@ -516,7 +527,7 @@ class SimRunTest(private val scriptPath: String) {
             return "NOT FOUND: no text field labelled \"$target\". Fields on screen: $fields"
         }
         val chosen = found.getOrNull(n) ?: return "NOT FOUND: only ${found.size} field(s) match \"$target\""
-        runCatching { node(chosen).performScrollTo() }
+        runCatching { withRunningClock { node(chosen).performScrollTo() } }
         node(chosen).performClick()
         settle()
         node(chosen).performTextReplacement(text)
@@ -537,7 +548,7 @@ class SimRunTest(private val scriptPath: String) {
         val scrollables = restrictToTop(allNodes()).filter { it.config.contains(SemanticsActions.ScrollBy) }
         val target = scrollables.maxByOrNull { it.boundsInRoot.width * it.boundsInRoot.height }
             ?: return "nothing on this screen scrolls"
-        node(target).performTouchInput { if (direction == "up") swipeDown() else swipeUp() }
+        withRunningClock { node(target).performTouchInput { if (direction == "up") swipeDown() else swipeUp() } }
         return "scrolled $direction"
     }
 
