@@ -25,6 +25,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+          cache: gradle
       - name: JVM tests and debug APK
         working-directory: android
         run: ./gradlew :app:testDebugUnitTest :app:assembleDebug
