@@ -1,0 +1,7 @@
+date,odometer,distance,distance_unit,volume,volume_unit,cost,currency,price_per_unit,full_tank,missed_previous,octane,station,note
+2026-10-31,12437,,km,30.67,L,53,EUR,1.728,yes,no,,Shell,
+2026-11-17,12833,,km,29.23,L,53.72,EUR,1.838,yes,no,,Shell,
+2026-12-05,13337,,km,37.02,L,66.96,EUR,1.809,yes,no,,Shell,
+2026-12-30,13900,563,km,38,L,68.36,EUR,1.799,yes,no,,,
+2026-12-30,14100,200,km,15,L,27,EUR,1.8,no,no,,,
+2026-12-30,14200,100,km,40,L,,EUR,,yes,no,,,
