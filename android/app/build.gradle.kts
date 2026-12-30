@@ -112,6 +112,8 @@ tasks.withType<Test>().configureEach {
     }
     if (project.findProperty("sim.dir") != null) {
         outputs.upToDateWhen { false }
+        testLogging { showStandardStreams = true }
+        timeout.set(java.time.Duration.ofMinutes(40))
     } else {
         filter { excludeTestsMatching("com.k1.gastracker.sim.*") }
     }

@@ -60,6 +60,7 @@ def main():
         "commuter-km-cad.json": history(2, 40, 9, 88000, 8.9, 1.62, "CAD", octane=87, stations=("Costco", "Petro-Canada", "Shell", "Esso")),
         "us-miles-usd.json": history(3, 30, 12, 50000, 10.2, 0.92, "USD", dunit="MILE", vunit="GALLON", stations=("Costco", "Chevron", "Arco")),
         "few-refills.json": history(4, 3, 20, 12000, 7.5, 1.75, "EUR"),
+        "trip-km-aud.json": history(6, 30, 12, 0, 7.9, 1.95, "AUD", use_odometer=False, stations=("Ampol", "BP", "7-Eleven")),
         "manual-distance-gbp.json": history(5, 18, 14, 0, 6.2, 1.45, "GBP", use_odometer=False, stations=("Tesco", "Sainsbury's", "BP")),
     }
     for name, data in seeds.items():

@@ -1,0 +1,304 @@
+{
+ "refills": [
+  {
+   "daysAgo": 360,
+   "volume": 47.27,
+   "cost": 92.0,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "BP",
+   "distance": 570.4
+  },
+  {
+   "daysAgo": 351,
+   "volume": 30.77,
+   "cost": 59.79,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "7-Eleven",
+   "distance": 380.1
+  },
+  {
+   "daysAgo": 340,
+   "volume": 33.46,
+   "cost": 65.15,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Ampol",
+   "distance": 456.7
+  },
+  {
+   "daysAgo": 326,
+   "volume": 49.47,
+   "cost": 96.91,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Ampol",
+   "distance": 589.4
+  },
+  {
+   "daysAgo": 316,
+   "volume": 41.94,
+   "cost": 84.02,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "7-Eleven",
+   "distance": 515.2
+  },
+  {
+   "daysAgo": 301,
+   "volume": 38.98,
+   "cost": 75.33,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Ampol",
+   "distance": 526.4
+  },
+  {
+   "daysAgo": 290,
+   "volume": 47.29,
+   "cost": 91.6,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Ampol",
+   "distance": 572.1
+  },
+  {
+   "daysAgo": 275,
+   "volume": 34.45,
+   "cost": 65.49,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Ampol",
+   "distance": 427.3
+  },
+  {
+   "daysAgo": 262,
+   "volume": 49.48,
+   "cost": 101.27,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "BP",
+   "distance": 596.7
+  },
+  {
+   "daysAgo": 247,
+   "volume": 47.37,
+   "cost": 93.97,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "7-Eleven",
+   "distance": 598.3
+  },
+  {
+   "daysAgo": 232,
+   "volume": 42.07,
+   "cost": 83.35,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Ampol",
+   "distance": 500.9
+  },
+  {
+   "daysAgo": 219,
+   "volume": 37.34,
+   "cost": 69.49,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "7-Eleven",
+   "distance": 483.1
+  },
+  {
+   "daysAgo": 205,
+   "volume": 37.65,
+   "cost": 74.86,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "BP",
+   "distance": 506.1
+  },
+  {
+   "daysAgo": 191,
+   "volume": 33.66,
+   "cost": 62.78,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Ampol",
+   "distance": 427.1
+  },
+  {
+   "daysAgo": 176,
+   "volume": 47.83,
+   "cost": 87.81,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Ampol",
+   "distance": 587.7
+  },
+  {
+   "daysAgo": 167,
+   "volume": 42.68,
+   "cost": 84.93,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "7-Eleven",
+   "distance": 535.5
+  },
+  {
+   "daysAgo": 156,
+   "volume": 37.28,
+   "cost": 70.85,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "7-Eleven",
+   "distance": 469.9
+  },
+  {
+   "daysAgo": 144,
+   "volume": 30.68,
+   "cost": 61.59,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "BP",
+   "distance": 392.9
+  },
+  {
+   "daysAgo": 135,
+   "volume": 46.74,
+   "cost": 96.38,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "7-Eleven",
+   "distance": 615.4
+  },
+  {
+   "daysAgo": 121,
+   "volume": 46.14,
+   "cost": 93.05,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "BP",
+   "distance": 588.9
+  },
+  {
+   "daysAgo": 106,
+   "volume": 31.12,
+   "cost": 59.25,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "BP",
+   "distance": 398.4
+  },
+  {
+   "daysAgo": 97,
+   "volume": 34.58,
+   "cost": 67.05,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "7-Eleven",
+   "distance": 426.1
+  },
+  {
+   "daysAgo": 82,
+   "volume": 44.78,
+   "cost": 87.73,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "BP",
+   "distance": 611.6
+  },
+  {
+   "daysAgo": 69,
+   "volume": 43.08,
+   "cost": 84.02,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "BP",
+   "distance": 572.4
+  },
+  {
+   "daysAgo": 56,
+   "volume": 34.38,
+   "cost": 70.09,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "7-Eleven",
+   "distance": 441.1
+  },
+  {
+   "daysAgo": 44,
+   "volume": 34.97,
+   "cost": 68.01,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Ampol",
+   "distance": 444.3
+  },
+  {
+   "daysAgo": 30,
+   "volume": 36.08,
+   "cost": 72.93,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "BP",
+   "distance": 470.6
+  },
+  {
+   "daysAgo": 19,
+   "volume": 45.56,
+   "cost": 93.35,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "BP",
+   "distance": 538.2
+  },
+  {
+   "daysAgo": 5,
+   "volume": 40.32,
+   "cost": 77.67,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "BP",
+   "distance": 524.7
+  },
+  {
+   "daysAgo": 1,
+   "volume": 48.05,
+   "cost": 91.35,
+   "currency": "AUD",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Ampol",
+   "distance": 570.4
+  }
+ ]
+}

@@ -305,6 +305,8 @@ class SimRunTest(private val scriptPath: String) {
             s.file?.let { append(" file=$it") }
         }
         log.appendLine(header)
+        println("[sim] ${outDir.name} $header")
+        File(outDir, "transcript.md").writeText(log.toString())
         s.note?.let { log.appendLine("> ${it.replace("\n", " ")}") }
         val result = runCatching { perform(s, holder) }.getOrElse { e ->
             "FAILED: ${e::class.simpleName}: ${e.message?.lines()?.take(3)?.joinToString(" ")}"
