@@ -509,7 +509,16 @@ class SimRunTest(private val scriptPath: String) {
     }
 
     private fun back(): String {
-        androidx.test.espresso.Espresso.pressBackUnconditionally()
+        val before = overlayRoots().size
+        if (before > 0) {
+            runCatching {
+                androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+                    .sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
+            }
+            settle()
+            return if (overlayRoots().size < before) "pressed Back, the pop-up closed" else "pressed Back"
+        }
+        rule.runOnUiThread { rule.activity.onBackPressedDispatcher.onBackPressed() }
         return "pressed Back"
     }
 
