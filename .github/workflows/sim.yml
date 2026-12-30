@@ -24,6 +24,11 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: gradle
+      - name: Cache Robolectric Android jars
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('android/gradle/libs.versions.toml') }}
       - name: Read run request
         id: req
         run: |

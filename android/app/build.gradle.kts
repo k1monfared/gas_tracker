@@ -110,6 +110,10 @@ tasks.withType<Test>().configureEach {
     listOf("sim.dir", "sim.out", "sim.fixtures").forEach { key ->
         (project.findProperty(key) as String?)?.let { systemProperty(key, it) }
     }
-    if (project.findProperty("sim.dir") != null) outputs.upToDateWhen { false }
+    if (project.findProperty("sim.dir") != null) {
+        outputs.upToDateWhen { false }
+    } else {
+        filter { excludeTestsMatching("com.k1.gastracker.sim.*") }
+    }
     maxHeapSize = "3g"
 }

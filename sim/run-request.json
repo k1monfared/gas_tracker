@@ -1,1 +1,1 @@
-{"scripts": "sim/rounds/r0-baseline/scripts", "out": "sim/rounds/r0-baseline/out", "label": "r0 baseline of the original app", "attempt": 4}
+{"scripts": "sim/rounds/r1-tour/scripts", "out": "sim/rounds/r1-tour/out", "label": "tour of the reworked app before round 1", "attempt": 1}
