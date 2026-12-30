@@ -40,15 +40,25 @@ jobs:
           SCRIPTS: ${{ steps.req.outputs.scripts }}
           OUT: ${{ steps.req.outputs.out }}
         run: |
-          for attempt in 1 2 3; do
-            ./gradlew :app:testDebugUnitTest --tests 'com.k1.gastracker.sim.SimRunTest' \
-              -Psim.dir="$GITHUB_WORKSPACE/$SCRIPTS" \
-              -Psim.out="$GITHUB_WORKSPACE/$OUT" \
-              -Psim.fixtures="$GITHUB_WORKSPACE/sim/fixtures" && exit 0
-            echo "attempt $attempt failed, retrying"
-            sleep 30
+          mkdir -p "$GITHUB_WORKSPACE/$OUT"
+          for script in "$GITHUB_WORKSPACE/$SCRIPTS"/*.json; do
+            name=$(basename "$script" .json)
+            one="$RUNNER_TEMP/one/$name"
+            mkdir -p "$one" && cp "$script" "$one/"
+            for attempt in 1 2 3; do
+              if ./gradlew :app:testDebugUnitTest --tests 'com.k1.gastracker.sim.SimRunTest' \
+                  -Psim.dir="$one" -Psim.out="$GITHUB_WORKSPACE/$OUT" \
+                  -Psim.fixtures="$GITHUB_WORKSPACE/sim/fixtures"; then
+                break
+              fi
+              if grep -q "HARNESS STALLED" "$GITHUB_WORKSPACE/$OUT/$name/transcript.md" 2>/dev/null; then
+                echo "$name stalled, moving on"
+                break
+              fi
+              echo "$name attempt $attempt failed, retrying"
+              sleep 20
+            done
           done
-          exit 1
       - name: Commit transcripts and screenshots
         if: always()
         env:

@@ -199,8 +199,8 @@ class SimRunTest(private val scriptPath: String) {
         val watchdog = Thread {
             while (true) {
                 Thread.sleep(5000)
-                if (System.currentTimeMillis() - lastProgress > 120_000) {
-                    val msg = "\nHARNESS STALLED for 2 minutes during: $currentStep\n"
+                if (System.currentTimeMillis() - lastProgress > 75_000) {
+                    val msg = "\nHARNESS STALLED for 75 seconds during: $currentStep\n"
                     File(outDir, "transcript.md").writeText(log.toString() + msg)
                     println("[sim] STALLED ${script.id} $currentStep")
                     Thread.getAllStackTraces().forEach { (t, st) ->

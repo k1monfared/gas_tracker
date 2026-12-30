@@ -1,0 +1,1 @@
+{"id":"d3-first-save","setup":{"locale":"en-IE"},"steps":[{"do":"fill","target":"Fuel amount","text":"30"},{"do":"tap","target":"Save fill-up"},{"do":"see"}]}

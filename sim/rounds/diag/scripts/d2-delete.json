@@ -1,0 +1,1 @@
+{"id":"d2-delete","setup":{"seed":"few-refills.json","homeCurrency":"EUR","inputCurrency":"EUR","locale":"en-IE"},"steps":[{"do":"tap","target":"History"},{"do":"see"},{"do":"tap","target":"Delete"},{"do":"see"},{"do":"tap","target":"Undo"}]}
