@@ -1,0 +1,264 @@
+{
+ "refills": [
+  {
+   "daysAgo": 416,
+   "volume": 29.75,
+   "cost": 55.86,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Shell",
+   "odometer": 41612.0
+  },
+  {
+   "daysAgo": 403,
+   "volume": 33.62,
+   "cost": 62.31,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Aral",
+   "odometer": 42111.0
+  },
+  {
+   "daysAgo": 390,
+   "volume": 36.15,
+   "cost": 64.92,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Total",
+   "odometer": 42608.0
+  },
+  {
+   "daysAgo": 371,
+   "volume": 39.69,
+   "cost": 70.2,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Aral",
+   "odometer": 43172.0
+  },
+  {
+   "daysAgo": 354,
+   "volume": 44.19,
+   "cost": 75.9,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Aral",
+   "odometer": 43779.0
+  },
+  {
+   "daysAgo": 336,
+   "volume": 37.36,
+   "cost": 67.03,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Aral",
+   "odometer": 44289.0
+  },
+  {
+   "daysAgo": 320,
+   "volume": 37.87,
+   "cost": 71.1,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Shell",
+   "odometer": 44843.0
+  },
+  {
+   "daysAgo": 303,
+   "volume": 28.24,
+   "cost": 49.66,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Shell",
+   "odometer": 45279.0
+  },
+  {
+   "daysAgo": 288,
+   "volume": 40.35,
+   "cost": 77.11,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Total",
+   "odometer": 45882.0
+  },
+  {
+   "daysAgo": 275,
+   "volume": 31.38,
+   "cost": 59.59,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Aral",
+   "odometer": 46306.0
+  },
+  {
+   "daysAgo": 257,
+   "volume": 32.49,
+   "cost": 60.63,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Shell",
+   "odometer": 46766.0
+  },
+  {
+   "daysAgo": 240,
+   "volume": 40.57,
+   "cost": 72.09,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Total",
+   "odometer": 47345.0
+  },
+  {
+   "daysAgo": 224,
+   "volume": 39.69,
+   "cost": 73.0,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Aral",
+   "odometer": 47928.0
+  },
+  {
+   "daysAgo": 208,
+   "volume": 31.37,
+   "cost": 56.5,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Aral",
+   "odometer": 48367.0
+  },
+  {
+   "daysAgo": 193,
+   "volume": 36.04,
+   "cost": 66.97,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Shell",
+   "odometer": 48878.0
+  },
+  {
+   "daysAgo": 180,
+   "volume": 33.05,
+   "cost": 62.17,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Total",
+   "odometer": 49364.0
+  },
+  {
+   "daysAgo": 161,
+   "volume": 32.2,
+   "cost": 55.29,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Aral",
+   "odometer": 49838.0
+  },
+  {
+   "daysAgo": 146,
+   "volume": 40.5,
+   "cost": 74.54,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Shell",
+   "odometer": 50387.0
+  },
+  {
+   "daysAgo": 128,
+   "volume": 28.63,
+   "cost": 55.12,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Aral",
+   "odometer": 50808.0
+  },
+  {
+   "daysAgo": 111,
+   "volume": 41.2,
+   "cost": 74.13,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Shell",
+   "odometer": 51409.0
+  },
+  {
+   "daysAgo": 92,
+   "volume": 35.02,
+   "cost": 61.96,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Total",
+   "odometer": 51927.0
+  },
+  {
+   "daysAgo": 75,
+   "volume": 37.84,
+   "cost": 71.22,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Total",
+   "odometer": 52537.0
+  },
+  {
+   "daysAgo": 58,
+   "volume": 39.17,
+   "cost": 71.82,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Shell",
+   "odometer": 53111.0
+  },
+  {
+   "daysAgo": 45,
+   "volume": 32.89,
+   "cost": 60.25,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Total",
+   "odometer": 53607.0
+  },
+  {
+   "daysAgo": 29,
+   "volume": 32.9,
+   "cost": 58.77,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Total",
+   "odometer": 54103.0
+  },
+  {
+   "daysAgo": 12,
+   "volume": 36.73,
+   "cost": 66.51,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Aral",
+   "odometer": 54633.0
+  }
+ ]
+}

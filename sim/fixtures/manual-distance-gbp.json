@@ -1,0 +1,184 @@
+{
+ "refills": [
+  {
+   "daysAgo": 252,
+   "volume": 34.37,
+   "cost": 51.59,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "BP",
+   "distance": 529.5
+  },
+  {
+   "daysAgo": 236,
+   "volume": 33.89,
+   "cost": 48.93,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Tesco",
+   "distance": 601.4
+  },
+  {
+   "daysAgo": 220,
+   "volume": 22.72,
+   "cost": 32.43,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Tesco",
+   "distance": 392.4
+  },
+  {
+   "daysAgo": 206,
+   "volume": 32.1,
+   "cost": 43.83,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Tesco",
+   "distance": 510.5
+  },
+  {
+   "daysAgo": 192,
+   "volume": 29.95,
+   "cost": 44.82,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Tesco",
+   "distance": 447.1
+  },
+  {
+   "daysAgo": 175,
+   "volume": 32.95,
+   "cost": 48.44,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Tesco",
+   "distance": 571.3
+  },
+  {
+   "daysAgo": 163,
+   "volume": 25.28,
+   "cost": 35.38,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Tesco",
+   "distance": 380.4
+  },
+  {
+   "daysAgo": 151,
+   "volume": 35.05,
+   "cost": 53.64,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "BP",
+   "distance": 589.4
+  },
+  {
+   "daysAgo": 135,
+   "volume": 30.85,
+   "cost": 47.24,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Tesco",
+   "distance": 530.2
+  },
+  {
+   "daysAgo": 121,
+   "volume": 27.25,
+   "cost": 37.93,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Tesco",
+   "distance": 451.7
+  },
+  {
+   "daysAgo": 108,
+   "volume": 23.59,
+   "cost": 34.62,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Tesco",
+   "distance": 395.6
+  },
+  {
+   "daysAgo": 93,
+   "volume": 32.59,
+   "cost": 46.18,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Sainsbury's",
+   "distance": 542.7
+  },
+  {
+   "daysAgo": 79,
+   "volume": 31.85,
+   "cost": 46.03,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Tesco",
+   "distance": 547.1
+  },
+  {
+   "daysAgo": 68,
+   "volume": 29.7,
+   "cost": 45.38,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Sainsbury's",
+   "distance": 441.5
+  },
+  {
+   "daysAgo": 51,
+   "volume": 29.86,
+   "cost": 42.87,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Sainsbury's",
+   "distance": 477.0
+  },
+  {
+   "daysAgo": 36,
+   "volume": 35.75,
+   "cost": 53.13,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "BP",
+   "distance": 581.9
+  },
+  {
+   "daysAgo": 24,
+   "volume": 24.09,
+   "cost": 36.26,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Sainsbury's",
+   "distance": 408.6
+  },
+  {
+   "daysAgo": 11,
+   "volume": 33.56,
+   "cost": 47.2,
+   "currency": "GBP",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Sainsbury's",
+   "distance": 503.0
+  }
+ ]
+}

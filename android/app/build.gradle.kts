@@ -105,3 +105,11 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }
+
+tasks.withType<Test>().configureEach {
+    listOf("sim.dir", "sim.out", "sim.fixtures").forEach { key ->
+        (project.findProperty(key) as String?)?.let { systemProperty(key, it) }
+    }
+    if (project.findProperty("sim.dir") != null) outputs.upToDateWhen { false }
+    maxHeapSize = "3g"
+}

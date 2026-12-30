@@ -1,0 +1,16 @@
+{"id":"explore-fresh","persona":"Baseline walk-through of a fresh install (no history) of the original app.",
+ "setup":{},
+ "steps":[
+  {"do":"see"},
+  {"do":"scroll"},{"do":"see"},
+  {"do":"tap","target":"Dashboard"},{"do":"see"},
+  {"do":"tap","target":"History"},{"do":"see"},
+  {"do":"tap","target":"Settings"},{"do":"see"},
+  {"do":"tap","target":"Log"},
+  {"do":"fill","target":"Fuel filled","text":"42.5"},
+  {"do":"fill","target":"Total cost","text":"74.10"},
+  {"do":"fill","target":"Odometer reading","text":"51234"},
+  {"do":"tap","target":"Save refill"},{"do":"see"},
+  {"do":"tap","target":"History"},{"do":"see"},
+  {"do":"tap","target":"Dashboard"},{"do":"see"}
+ ]}
