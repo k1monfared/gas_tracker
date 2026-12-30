@@ -50,6 +50,7 @@ jobs:
           done
           exit 1
       - name: Commit transcripts and screenshots
+        if: always()
         env:
           OUT: ${{ steps.req.outputs.out }}
           BRANCH: ${{ github.ref_name }}

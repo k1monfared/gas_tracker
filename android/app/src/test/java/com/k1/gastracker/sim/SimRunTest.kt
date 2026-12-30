@@ -175,6 +175,8 @@ class SimRunTest(private val scriptPath: String) {
     private val registry = SimRegistry()
     private val generation = mutableIntStateOf(0)
     private var darkMode = false
+    @Volatile private var lastProgress = System.currentTimeMillis()
+    @Volatile private var currentStep = "start"
 
     @Test
     fun run() {
@@ -194,6 +196,22 @@ class SimRunTest(private val scriptPath: String) {
         log.appendLine("Screen: phone, 393 x 851 dp, font scale ${script.setup.fontScale}, ${if (script.setup.dark) "dark" else "light"} mode. Today is ${LocalDate.now()}.")
         log.appendLine()
 
+        val watchdog = Thread {
+            while (true) {
+                Thread.sleep(5000)
+                if (System.currentTimeMillis() - lastProgress > 120_000) {
+                    val msg = "\nHARNESS STALLED for 2 minutes during: $currentStep\n"
+                    File(outDir, "transcript.md").writeText(log.toString() + msg)
+                    println("[sim] STALLED ${script.id} $currentStep")
+                    Thread.getAllStackTraces().forEach { (t, st) ->
+                        if (t.name.contains("main", true) || t.name.contains("SDK", true)) {
+                            println("[sim] thread ${t.name}:\n" + st.take(30).joinToString("\n") { "    at $it" })
+                        }
+                    }
+                    Runtime.getRuntime().halt(3)
+                }
+            }
+        }.apply { isDaemon = true; start() }
         try {
             prepare(context, script.setup)
             val holder = VmHolder { buildViewModel(context, script.setup) }
@@ -229,6 +247,7 @@ class SimRunTest(private val scriptPath: String) {
             log.appendLine("```")
         } finally {
             File(outDir, "transcript.md").writeText(log.toString())
+            watchdog.interrupt()
         }
     }
 
@@ -308,6 +327,8 @@ class SimRunTest(private val scriptPath: String) {
         }
         log.appendLine(header)
         println("[sim] ${outDir.name} $header")
+        lastProgress = System.currentTimeMillis()
+        currentStep = header
         File(outDir, "transcript.md").writeText(log.toString())
         s.note?.let { log.appendLine("> ${it.replace("\n", " ")}") }
         val result = runCatching { perform(s, holder) }.getOrElse { e ->
