@@ -1,3 +1,5 @@
+import java.time.Duration
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -113,7 +115,7 @@ tasks.withType<Test>().configureEach {
     if (project.findProperty("sim.dir") != null) {
         outputs.upToDateWhen { false }
         testLogging { showStandardStreams = true }
-        timeout.set(java.time.Duration.ofMinutes(40))
+        timeout.set(Duration.ofMinutes(40))
     } else {
         filter { excludeTestsMatching("com.k1.gastracker.sim.*") }
     }

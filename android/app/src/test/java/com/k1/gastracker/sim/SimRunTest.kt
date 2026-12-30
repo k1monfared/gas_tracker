@@ -174,12 +174,14 @@ class SimRunTest(private val scriptPath: String) {
     private lateinit var fixturesDir: File
     private val registry = SimRegistry()
     private val generation = mutableIntStateOf(0)
+    private var darkMode = false
 
     @Test
     fun run() {
         assumeTrue(scriptPath != "none")
         val scriptFile = File(scriptPath)
         val script = json.decodeFromString<SimScript>(scriptFile.readText())
+        darkMode = script.setup.dark
         val outRoot = File(System.getProperty("sim.out").orEmpty().ifBlank { "build/sim-out" })
         outDir = File(outRoot, script.id).also { it.deleteRecursively(); it.mkdirs() }
         fixturesDir = File(System.getProperty("sim.fixtures").orEmpty().ifBlank { scriptFile.parentFile!!.absolutePath })
@@ -669,31 +671,46 @@ class SimRunTest(private val scriptPath: String) {
         }
     }
 
+    @Suppress("UNCHECKED_CAST")
+    private fun windowViews(): List<Pair<android.view.View, android.view.WindowManager.LayoutParams?>> = runCatching {
+        val cls = Class.forName("android.view.WindowManagerGlobal")
+        val global = cls.getMethod("getInstance").invoke(null)
+        val views = cls.getDeclaredField("mViews").apply { isAccessible = true }.get(global) as List<android.view.View>
+        val params = cls.getDeclaredField("mParams").apply { isAccessible = true }.get(global)
+            as List<android.view.WindowManager.LayoutParams>
+        views.mapIndexed { i, v -> v to params.getOrNull(i) }
+    }.getOrDefault(emptyList())
+
     private fun screenshot(): String {
         shots += 1
         val name = "screen-$shots.png"
-        rule.mainClock.autoAdvance = true
         val result = runCatching {
-            val rs = roots()
-            val main = rs.firstOrNull { !isOverlay(it) } ?: rs.first()
-            val base = node(main).captureToImage().asAndroidBitmap().copy(Bitmap.Config.ARGB_8888, true)
-            val canvas = Canvas(base)
-            rs.filter { it.id != main.id && isOverlay(it) }.forEach { r ->
-                val img = node(r).captureToImage().asAndroidBitmap()
-                if (isDialogRoot(r)) {
-                    canvas.drawRect(0f, 0f, base.width.toFloat(), base.height.toFloat(), Paint().apply { color = 0x66000000 })
-                    canvas.drawBitmap(img, (base.width - img.width) / 2f, (base.height - img.height) / 2f, null)
-                } else {
-                    val anchor = lastTapBounds
-                    val x = (anchor?.left ?: 0f).coerceIn(0f, (base.width - img.width).toFloat().coerceAtLeast(0f))
-                    val y = (anchor?.bottom ?: 0f).coerceIn(0f, (base.height - img.height).toFloat().coerceAtLeast(0f))
-                    canvas.drawBitmap(img, x, y, null)
+            val decor = rule.activity.window.decorView
+            val w = decor.width
+            val h = decor.height
+            require(w > 0 && h > 0) { "window has no size" }
+            val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(bmp)
+            canvas.drawColor(if (darkMode) 0xFF1C1B1F.toInt() else 0xFFFFFFFF.toInt())
+            rule.runOnUiThread {
+                decor.draw(canvas)
+                for ((v, p) in windowViews()) {
+                    if (v === decor || v.rootView === decor || !v.isShown || v.width == 0) continue
+                    val dim = p != null && (p.flags and android.view.WindowManager.LayoutParams.FLAG_DIM_BEHIND) != 0
+                    if (dim) canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), Paint().apply { color = 0x88000000.toInt() })
+                    val centered = p == null || (p.gravity and android.view.Gravity.CENTER) == android.view.Gravity.CENTER ||
+                        dim
+                    val x = if (centered) (w - v.width) / 2f else (p?.x ?: 0).toFloat()
+                    val y = if (centered) (h - v.height) / 2f else (p?.y ?: 0).toFloat()
+                    canvas.save()
+                    canvas.translate(x.coerceIn(0f, (w - v.width).toFloat().coerceAtLeast(0f)), y.coerceIn(0f, (h - v.height).toFloat().coerceAtLeast(0f)))
+                    v.draw(canvas)
+                    canvas.restore()
                 }
             }
-            File(outDir, name).outputStream().use { base.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            File(outDir, name).outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
             name
         }.getOrElse { "unavailable (${it::class.simpleName}: ${it.message?.take(120)})" }
-        rule.mainClock.autoAdvance = false
         return result
     }
 }
