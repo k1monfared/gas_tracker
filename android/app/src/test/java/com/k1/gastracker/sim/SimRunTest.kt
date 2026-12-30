@@ -662,7 +662,8 @@ class SimRunTest(private val scriptPath: String) {
     private fun screenshot(): String {
         shots += 1
         val name = "screen-$shots.png"
-        return runCatching {
+        rule.mainClock.autoAdvance = true
+        val result = runCatching {
             val rs = roots()
             val main = rs.firstOrNull { !isOverlay(it) } ?: rs.first()
             val base = node(main).captureToImage().asAndroidBitmap().copy(Bitmap.Config.ARGB_8888, true)
@@ -682,6 +683,8 @@ class SimRunTest(private val scriptPath: String) {
             File(outDir, name).outputStream().use { base.compress(Bitmap.CompressFormat.PNG, 100, it) }
             name
         }.getOrElse { "unavailable (${it::class.simpleName}: ${it.message?.take(120)})" }
+        rule.mainClock.autoAdvance = false
+        return result
     }
 }
 
