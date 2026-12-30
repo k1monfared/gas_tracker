@@ -25,6 +25,9 @@ class Refill:
     station: str | None = None
     odometer: float | None = None
     interpolate_cost: bool = True
+    full_tank: bool = True
+    missed_previous: bool = False
+    note: str | None = None
 
     def __post_init__(self) -> None:
         _require_finite(self.volume, "volume")

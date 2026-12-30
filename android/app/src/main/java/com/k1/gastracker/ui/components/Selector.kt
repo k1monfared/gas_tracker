@@ -25,13 +25,14 @@ fun <T> Selector(
     label: (T) -> String,
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
+    name: String? = null,
 ) {
     var expanded by remember { mutableStateOf(false) }
     Box(modifier) {
         OutlinedButton(
             onClick = { expanded = true },
             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
-            modifier = Modifier.height(48.dp).semantics { contentDescription = label(selected) },
+            modifier = Modifier.height(48.dp).semantics { contentDescription = if (name != null) "$name: ${label(selected)}" else label(selected) },
         ) {
             Text(label(selected), style = MaterialTheme.typography.labelMedium)
         }

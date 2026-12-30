@@ -4,7 +4,7 @@ import datetime as dt
 from dataclasses import dataclass
 from typing import Literal
 
-from .processing import Dataset, Sample, paired_cost_distance, paired_distance_volume
+from .processing import Dataset, Sample, economy_segments, paired_cost_distance, paired_distance_volume
 from .units import km_to_miles, liters_to_gallons
 
 PeriodKind = Literal["week", "month", "year"]
@@ -121,25 +121,36 @@ def summarize(data: Dataset) -> Summary:
 
 
 def efficiency_series(data: Dataset) -> list[EfficiencyPoint]:
+    """One point per full-tank segment, dated at the full tank that closes it."""
     points: list[EfficiencyPoint] = []
-    for s in data.samples:
-        d = s.distance_km
-        if not d:
-            continue
-        km_per_l = d / s.volume_l
-        cost_per_km = s.cost / d if s.cost is not None else None
-        price_per_liter = s.cost / s.volume_l if s.cost is not None else None
+    for g in economy_segments(data.samples):
+        d = g.distance_km
         points.append(
             EfficiencyPoint(
-                date=s.date,
-                l_per_100_km=s.volume_l / d * 100,
-                mpg=km_to_miles(d) / liters_to_gallons(s.volume_l),
-                km_per_l=km_per_l,
-                cost_per_km=cost_per_km,
-                price_per_liter=price_per_liter,
+                date=g.end_date,
+                l_per_100_km=g.volume_l / d * 100,
+                mpg=km_to_miles(d) / liters_to_gallons(g.volume_l),
+                km_per_l=d / g.volume_l,
+                cost_per_km=g.cost / d if g.cost is not None else None,
+                price_per_liter=g.cost / g.volume_l if g.cost is not None else None,
             )
         )
     return points
+
+
+@dataclass(frozen=True, slots=True)
+class PricePoint:
+    date: dt.date
+    price_per_liter: float
+
+
+def price_series(data: Dataset) -> list[PricePoint]:
+    """Price per liter of every priced fill, partial fills included."""
+    return [
+        PricePoint(date=s.date, price_per_liter=s.cost / s.volume_l)
+        for s in data.samples
+        if s.cost is not None
+    ]
 
 
 def _period_start_and_key(date: dt.date, kind: PeriodKind) -> tuple[dt.date, str]:

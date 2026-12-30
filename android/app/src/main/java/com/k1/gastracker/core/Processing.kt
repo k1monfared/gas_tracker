@@ -10,6 +10,16 @@ data class Sample(
     val currency: String = "USD",
     val odometerKm: Double? = null,
     val interpolateCost: Boolean = true,
+    val fullTank: Boolean = true,
+    val missedPrevious: Boolean = false,
+)
+
+data class Segment(
+    val endDate: LocalDate,
+    val distanceKm: Double,
+    val volumeL: Double,
+    val cost: Double?,
+    val fills: Int,
 )
 
 data class Dataset(val samples: List<Sample>) {
@@ -17,16 +27,43 @@ data class Dataset(val samples: List<Sample>) {
         get() = samples.firstOrNull()?.currency
 }
 
+fun economySegments(samples: List<Sample>): List<Segment> {
+    val segments = mutableListOf<Segment>()
+    val group = mutableListOf<Sample>()
+    for (s in samples) {
+        group.add(s)
+        if (!s.fullTank) continue
+        val valid = group.all { it.distanceKm != null } && group.none { it.missedPrevious }
+        if (valid) {
+            val distance = group.sumOf { it.distanceKm!! }
+            if (distance > 0) {
+                val cost = if (group.any { it.cost == null }) null else group.sumOf { it.cost!! }
+                segments.add(
+                    Segment(
+                        endDate = s.date,
+                        distanceKm = distance,
+                        volumeL = group.sumOf { it.volumeL },
+                        cost = cost,
+                        fills = group.size,
+                    )
+                )
+            }
+        }
+        group.clear()
+    }
+    return segments
+}
+
 fun pairedDistanceVolume(samples: List<Sample>): Pair<Double, Double>? {
-    val paired = samples.filter { it.distanceKm != null && it.distanceKm > 0 }
-    if (paired.isEmpty()) return null
-    return paired.sumOf { it.distanceKm!! } to paired.sumOf { it.volumeL }
+    val segments = economySegments(samples)
+    if (segments.isEmpty()) return null
+    return segments.sumOf { it.distanceKm } to segments.sumOf { it.volumeL }
 }
 
 fun pairedCostDistance(samples: List<Sample>): Pair<Double, Double>? {
-    val paired = samples.filter { it.cost != null && it.distanceKm != null && it.distanceKm > 0 }
-    if (paired.isEmpty()) return null
-    return paired.sumOf { it.cost!! } to paired.sumOf { it.distanceKm!! }
+    val priced = economySegments(samples).filter { it.cost != null }
+    if (priced.isEmpty()) return null
+    return priced.sumOf { it.cost!! } to priced.sumOf { it.distanceKm }
 }
 
 private fun canonical(refill: Refill): Sample = Sample(
@@ -37,6 +74,8 @@ private fun canonical(refill: Refill): Sample = Sample(
     currency = refill.currency,
     odometerKm = refill.odometerKm,
     interpolateCost = refill.interpolateCost,
+    fullTank = refill.fullTank,
+    missedPrevious = refill.missedPrevious,
 )
 
 private fun distancesFromOdometer(samples: List<Sample>): List<Sample> {
@@ -77,6 +116,8 @@ fun mergeSameDay(samples: List<Sample>): List<Sample> = samples
             currency = currencies.first(),
             odometerKm = mergedOdometer,
             interpolateCost = group.all { it.interpolateCost },
+            fullTank = group.any { it.fullTank },
+            missedPrevious = group.any { it.missedPrevious },
         )
     }
 
@@ -177,11 +218,9 @@ fun previousOdometerForDate(
 }
 
 fun pastAverageEfficiency(refills: List<Refill>): Double? {
-    val data = buildDataset(refills).samples
-        .filter { it.distanceKm != null && it.distanceKm > 0 }
-    if (data.isEmpty()) return null
-    val efficiencies = data.map { it.volumeL / it.distanceKm!! * 100.0 }
-    return efficiencies.average()
+    val segments = economySegments(buildDataset(refills).samples)
+    if (segments.isEmpty()) return null
+    return segments.map { it.volumeL / it.distanceKm * 100.0 }.average()
 }
 
 fun buildDataset(refills: List<Refill>): Dataset {

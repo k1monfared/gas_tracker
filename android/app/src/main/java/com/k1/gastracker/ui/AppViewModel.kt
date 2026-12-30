@@ -6,12 +6,16 @@ import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.k1.gastracker.core.ConvertedCost
+import com.k1.gastracker.R
 import com.k1.gastracker.core.DistanceUnit
+import com.k1.gastracker.core.EconomyUnit
 import com.k1.gastracker.core.OcrTarget
 import com.k1.gastracker.core.PhotoDraft
 import com.k1.gastracker.core.Refill
 import com.k1.gastracker.core.VolumeUnit
+import com.k1.gastracker.core.buildDataset
 import com.k1.gastracker.core.classifyPhoto
+import com.k1.gastracker.core.economySegments
 import com.k1.gastracker.core.extractOdometer
 import com.k1.gastracker.core.extractVolumeAndCost
 import com.k1.gastracker.core.inferDistanceFromOdometer
@@ -21,6 +25,7 @@ import com.k1.gastracker.data.PhotoCache
 import com.k1.gastracker.data.RefillLoadResult
 import com.k1.gastracker.data.RefillStore
 import com.k1.gastracker.data.TesseractOcr
+import com.k1.gastracker.data.refillsToCsv
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -51,7 +56,25 @@ data class UiState(
     val historyWritable: Boolean = true,
     val recoveredFromBackup: Boolean = false,
     val importMessage: String? = null,
+    val importFailed: Boolean = false,
+    val economyUnit: EconomyUnit = EconomyUnit.L_PER_100_KM,
+    val firstRunDone: Boolean = true,
+    val message: UiMessage? = null,
+    val pendingImport: PendingImport? = null,
+    val navigateToTab: Int? = null,
 )
+
+data class UiMessage(val id: Long, val text: String, val undoDelete: Boolean = false)
+
+data class PendingImport(val text: String, val incoming: Int, val current: Int)
+
+fun segmentLPer100For(refill: Refill, refills: List<Refill>): Double? {
+    if (!refill.fullTank) return null
+    val neutral = refills.map { it.copy(currency = "XXX", cost = null, interpolateCost = false) }
+    val dataset = runCatching { buildDataset(neutral) }.getOrNull() ?: return null
+    val segment = economySegments(dataset.samples).lastOrNull { it.endDate == refill.date } ?: return null
+    return segment.volumeL / segment.distanceKm * 100.0
+}
 
 class AppViewModel internal constructor(
     application: Application,
@@ -68,6 +91,8 @@ class AppViewModel internal constructor(
 
     private val prefs = application.getSharedPreferences("gastracker", Context.MODE_PRIVATE)
     private var fxJob: Job? = null
+    private var messageCounter = 0L
+    private var lastDeleted: Refill? = null
 
     private val _state = MutableStateFlow(
         initialState(
@@ -104,6 +129,41 @@ class AppViewModel internal constructor(
         persistPrefs()
     }
 
+    override fun setEconomyUnit(unit: EconomyUnit) {
+        _state.update { it.copy(economyUnit = unit) }
+        persistPrefs()
+    }
+
+    override fun finishFirstRun() {
+        _state.update { it.copy(firstRunDone = true, lastInputCurrency = it.homeCurrency) }
+        persistPrefs()
+        refreshFx()
+    }
+
+    override fun dismissMessage() {
+        _state.update { it.copy(message = null) }
+    }
+
+    override fun consumeNavigation() {
+        _state.update { it.copy(navigateToTab = null) }
+    }
+
+    override fun undoDelete() {
+        val refill = lastDeleted ?: return
+        if (!_state.value.historyWritable) return
+        lastDeleted = null
+        _state.update { it.copy(refills = it.refills + refill, message = null) }
+        persistRefills()
+        refreshFx()
+    }
+
+    private fun post(text: String, undoDelete: Boolean = false) {
+        messageCounter += 1
+        _state.update { it.copy(message = UiMessage(messageCounter, text, undoDelete)) }
+    }
+
+    private fun str(id: Int, vararg args: Any): String = getApplication<Application>().getString(id, *args)
+
     override fun startEditing(refill: Refill) {
         clearPhotoDrafts()
         _state.update {
@@ -127,6 +187,7 @@ class AppViewModel internal constructor(
 
     override fun saveRefill(refill: Refill) {
         if (!_state.value.historyWritable) return
+        val wasEditing = _state.value.editingRefill != null
         _state.update { current ->
             val old = current.editingRefill
             val list = if (old != null) {
@@ -134,12 +195,28 @@ class AppViewModel internal constructor(
             } else {
                 current.refills + refill
             }
-            current.copy(refills = list, editingRefill = null)
+            current.copy(
+                refills = list,
+                editingRefill = null,
+                firstRunDone = true,
+                navigateToTab = if (old != null) 2 else current.navigateToTab,
+            )
         }
         clearPhotoDrafts()
         persistRefills()
         persistPrefs()
         refreshFx()
+        val s = _state.value
+        val economy = segmentLPer100For(refill, s.refills)
+        val text = when {
+            wasEditing -> str(R.string.msg_updated)
+            economy != null -> str(R.string.msg_saved_economy, formatEconomy(economy, s.economyUnit))
+            !refill.fullTank -> str(R.string.msg_saved_partial)
+            refill.missedPrevious -> str(R.string.msg_saved_missed)
+            s.refills.size == 1 -> str(R.string.msg_saved_first)
+            else -> str(R.string.msg_saved)
+        }
+        post(text)
     }
 
     override fun deleteRefill(refill: Refill) {
@@ -150,8 +227,10 @@ class AppViewModel internal constructor(
                 editingRefill = if (current.editingRefill == refill) null else current.editingRefill,
             )
         }
+        lastDeleted = refill
         persistRefills()
         refreshFx()
+        post(str(R.string.msg_deleted, formatDate(refill.date)), undoDelete = true)
     }
 
     override fun processPhoto(uri: Uri) {
@@ -253,28 +332,79 @@ class AppViewModel internal constructor(
         } else {
             store.rawText() ?: return
         }
-        getApplication<Application>().contentResolver.openOutputStream(uri)?.use { out ->
-            out.write(text.toByteArray())
-        }
+        writeTo(uri, text, R.string.msg_exported)
+    }
+
+    override fun exportCsv(uri: Uri) {
+        writeTo(uri, refillsToCsv(_state.value.refills), R.string.msg_exported_csv)
+    }
+
+    private fun writeTo(uri: Uri, text: String, successMessage: Int) {
+        val ok = runCatching {
+            getApplication<Application>().contentResolver.openOutputStream(uri)?.use { out ->
+                out.write(text.toByteArray())
+            } ?: error("no output")
+        }.isSuccess
+        post(if (ok) str(successMessage, _state.value.refills.size) else str(R.string.msg_export_failed))
     }
 
     override fun importHistory(uri: Uri) {
-        val text = getApplication<Application>().contentResolver.openInputStream(uri)?.use { input ->
-            input.readBytes().decodeToString()
-        } ?: return
+        val text = runCatching {
+            getApplication<Application>().contentResolver.openInputStream(uri)?.use { input ->
+                input.readBytes().decodeToString()
+            }
+        }.getOrNull()
+        if (text == null) {
+            _state.update { it.copy(importMessage = str(R.string.import_unreadable), importFailed = true) }
+            return
+        }
+        when (val parsed = store.parse(text)) {
+            is RefillLoadResult.Loaded -> {
+                val current = _state.value
+                if (current.historyWritable && current.refills.isNotEmpty()) {
+                    _state.update {
+                        it.copy(pendingImport = PendingImport(text, parsed.refills.size, current.refills.size))
+                    }
+                } else {
+                    applyImport(text)
+                }
+            }
+            is RefillLoadResult.Failed, RefillLoadResult.Missing -> {
+                _state.update { it.copy(importMessage = str(R.string.import_failed), importFailed = true) }
+            }
+        }
+    }
+
+    override fun confirmImport() {
+        val pending = _state.value.pendingImport ?: return
+        _state.update { it.copy(pendingImport = null) }
+        applyImport(pending.text)
+    }
+
+    override fun cancelImport() {
+        _state.update { it.copy(pendingImport = null) }
+    }
+
+    private fun applyImport(text: String) {
         val result = store.restoreFromImport(text)
-        applyLoad(result)
         if (result is RefillLoadResult.Loaded) {
-            _state.update { it.copy(importMessage = "Imported ${result.refills.size} refill(s)") }
+            applyLoad(result)
+            _state.update {
+                it.copy(
+                    importMessage = str(R.string.import_done, result.refills.size),
+                    importFailed = false,
+                    firstRunDone = true,
+                )
+            }
             persistPrefs()
             refreshFx()
-        } else if (result is RefillLoadResult.Failed) {
-            _state.update { it.copy(importMessage = result.message) }
+        } else {
+            _state.update { it.copy(importMessage = str(R.string.import_failed), importFailed = true) }
         }
     }
 
     override fun dismissStorageBanner() {
-        _state.update { it.copy(recoveredFromBackup = false, importMessage = null) }
+        _state.update { it.copy(recoveredFromBackup = false, importMessage = null, importFailed = false) }
     }
 
     private fun refreshFx() {
@@ -282,16 +412,24 @@ class AppViewModel internal constructor(
         fxJob = viewModelScope.launch {
             _state.update { it.copy(fxLoading = true, fxError = null) }
             val current = _state.value
-            val result = fxRepo.convertedCosts(current.refills, current.homeCurrency)
+            val result = runCatching { fxRepo.convertedCosts(current.refills, current.homeCurrency) }
             if (!isActive) return@launch
-            _state.update {
-                it.copy(
-                    fxLoading = false,
-                    convertedCosts = result.costs,
-                    fxError = result.error,
-                    fxUnavailableCount = result.unavailableCount,
-                )
-            }
+            result.fold(
+                onSuccess = { conversion ->
+                    _state.update {
+                        it.copy(
+                            fxLoading = false,
+                            convertedCosts = conversion.costs,
+                            fxError = conversion.error,
+                            fxUnavailableCount = conversion.unavailableCount,
+                        )
+                    }
+                },
+                onFailure = { e ->
+                    if (e is kotlinx.coroutines.CancellationException) throw e
+                    _state.update { it.copy(fxLoading = false, fxError = e.message ?: "exchange rates failed") }
+                },
+            )
         }
     }
 
@@ -302,6 +440,8 @@ class AppViewModel internal constructor(
             .putString("distance_unit", s.lastDistanceUnit.name)
             .putString("volume_unit", s.lastVolumeUnit.name)
             .putString("input_currency", s.lastInputCurrency)
+            .putString("economy_unit", s.economyUnit.name)
+            .putBoolean("first_run_done", s.firstRunDone)
             .apply()
     }
 
@@ -321,11 +461,19 @@ private fun initialState(
     photoDrafts: List<PhotoDraft>,
     load: RefillLoadResult,
 ): UiState {
+    val defaults = localeDefaults()
+    val distance = prefs.get("distance_unit", defaults.distance)
+    val volume = prefs.get("volume_unit", defaults.volume)
+    val home = prefs.getString("home_currency", null) ?: defaults.currency
     val base = UiState(
-        homeCurrency = prefs.getString("home_currency", null) ?: "EUR",
-        lastDistanceUnit = prefs.get("distance_unit", DistanceUnit.KM),
-        lastVolumeUnit = prefs.get("volume_unit", VolumeUnit.LITER),
-        lastInputCurrency = prefs.getString("input_currency", null) ?: "EUR",
+        homeCurrency = home,
+        lastDistanceUnit = distance,
+        lastVolumeUnit = volume,
+        lastInputCurrency = prefs.getString("input_currency", null) ?: home,
+        economyUnit = prefs.getString("economy_unit", null)
+            ?.let { runCatching { EconomyUnit.valueOf(it) }.getOrNull() }
+            ?: defaultEconomyUnit(distance, volume),
+        firstRunDone = prefs.getBoolean("first_run_done", false) || prefs.contains("home_currency"),
         photoDrafts = photoDrafts,
     )
     return overlayLoad(base, load)
@@ -334,6 +482,7 @@ private fun initialState(
 private fun overlayLoad(current: UiState, load: RefillLoadResult): UiState = when (load) {
     is RefillLoadResult.Loaded -> current.copy(
         refills = load.refills,
+        firstRunDone = current.firstRunDone || load.refills.isNotEmpty(),
         historyWritable = true,
         storageError = null,
         recoveredFromBackup = load.recoveredFromBackup,
@@ -357,3 +506,16 @@ private fun android.content.SharedPreferences.get(key: String, default: Distance
 
 private fun android.content.SharedPreferences.get(key: String, default: VolumeUnit): VolumeUnit =
     getString(key, null)?.let { runCatching { VolumeUnit.valueOf(it) }.getOrNull() } ?: default
+
+
+data class LocaleDefaults(val distance: DistanceUnit, val volume: VolumeUnit, val currency: String)
+
+fun localeDefaults(locale: java.util.Locale = java.util.Locale.getDefault()): LocaleDefaults {
+    val currency = runCatching { java.util.Currency.getInstance(locale).currencyCode }.getOrNull()
+        ?.takeIf { it in com.k1.gastracker.core.SUPPORTED_CURRENCIES } ?: "EUR"
+    return when (locale.country) {
+        "US" -> LocaleDefaults(DistanceUnit.MILE, VolumeUnit.GALLON, "USD")
+        "GB" -> LocaleDefaults(DistanceUnit.MILE, VolumeUnit.LITER, "GBP")
+        else -> LocaleDefaults(DistanceUnit.KM, VolumeUnit.LITER, currency)
+    }
+}

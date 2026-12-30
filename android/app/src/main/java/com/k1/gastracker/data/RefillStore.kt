@@ -85,6 +85,8 @@ class RefillStore(private val filesDir: File) {
 
     fun exportJson(refills: List<Refill>): String = encode(refills)
 
+    fun parse(text: String): RefillLoadResult = decode(text)
+
     fun rawText(): String? = file.takeIf { it.exists() }?.readText()
 
     fun restoreFromImport(text: String): RefillLoadResult {
@@ -151,6 +153,9 @@ private data class RefillDto(
     val octane: Int? = null,
     val station: String? = null,
     val odometer: Double? = null,
+    val fullTank: Boolean = true,
+    val missedPrevious: Boolean = false,
+    val note: String? = null,
 )
 
 @Serializable
@@ -170,6 +175,9 @@ private fun RefillDto.toDomain() = Refill(
     octane = octane,
     station = station,
     odometer = odometer,
+    fullTank = fullTank,
+    missedPrevious = missedPrevious,
+    note = note,
 )
 
 private fun Refill.toDto() = RefillDto(
@@ -183,4 +191,7 @@ private fun Refill.toDto() = RefillDto(
     octane = octane,
     station = station,
     odometer = odometer,
+    fullTank = fullTank,
+    missedPrevious = missedPrevious,
+    note = note,
 )

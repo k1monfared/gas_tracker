@@ -27,7 +27,7 @@ class ScreenTest {
     @Test
     fun historyShowsEmptyState() {
         rule.setContent { MaterialTheme { HistoryScreen(UiState(), actions) } }
-        rule.onNodeWithText("No refills logged yet.").assertIsDisplayed()
+        rule.onNodeWithText("No fill-ups logged yet. Log one on the Log tab.").assertIsDisplayed()
     }
 
     @Test
@@ -37,30 +37,29 @@ class ScreenTest {
                 HistoryScreen(UiState(storageError = "corrupt", historyWritable = false), actions)
             }
         }
-        rule.onNodeWithText("Refill history is unavailable until storage is repaired or a backup is imported.")
+        rule.onNodeWithText("Your history is unavailable until it is repaired or a backup is restored.")
             .assertIsDisplayed()
     }
 
     @Test
     fun dashboardShowsCurrencyAndHistoryWarning() {
         rule.setContent { MaterialTheme { DashboardScreen(UiState(), actions) } }
-        rule.onNodeWithText("Chart currency").assertIsDisplayed()
-        rule.onNodeWithText("Spend in view").assertIsDisplayed()
+        rule.onNodeWithText("No fill-ups yet").assertIsDisplayed()
     }
 
     @Test
     fun settingsExposesBackupAndRestore() {
         rule.setContent { MaterialTheme { SettingsScreen(UiState(), actions) } }
         rule.onNodeWithText("Backup and restore").performScrollTo().assertIsDisplayed()
-        rule.onNodeWithText("Export history").performScrollTo().assertIsDisplayed()
-        rule.onNodeWithText("Import history").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Export backup").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Restore from backup").performScrollTo().assertIsDisplayed()
     }
 
     @Test
     fun logSaveButtonIsShown() {
         rule.setContent { MaterialTheme { LogScreen(UiState(), actions) } }
-        rule.onNodeWithText("Fuel filled").assertIsDisplayed()
-        rule.onNodeWithText("Save refill").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Fuel amount").assertIsDisplayed()
+        rule.onNodeWithText("Save fill-up").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -73,8 +72,8 @@ class ScreenTest {
                 )
             }
         }
-        rule.onNodeWithText("Could not read refill history").assertIsDisplayed()
+        rule.onNodeWithText("Could not read your fill-up history").assertIsDisplayed()
         rule.onNodeWithText("Retry").assertIsDisplayed()
-        rule.onNodeWithText("Import backup").assertIsDisplayed()
+        rule.onNodeWithText("Restore backup").assertIsDisplayed()
     }
 }

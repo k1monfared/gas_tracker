@@ -112,20 +112,22 @@ fun summarize(data: Dataset): Summary {
     )
 }
 
-fun efficiencySeries(data: Dataset): List<EfficiencyPoint> = data.samples.mapNotNull { s ->
-    val d = s.distanceKm
-    if (d == null || d == 0.0) {
-        null
-    } else {
-        EfficiencyPoint(
-            date = s.date,
-            lPer100Km = s.volumeL / d * 100,
-            mpg = kmToMiles(d) / litersToGallons(s.volumeL),
-            kmPerL = d / s.volumeL,
-            costPerKm = s.cost?.div(d),
-            pricePerVolume = s.cost?.div(s.volumeL),
-        )
-    }
+fun efficiencySeries(data: Dataset): List<EfficiencyPoint> = economySegments(data.samples).map { g ->
+    val d = g.distanceKm
+    EfficiencyPoint(
+        date = g.endDate,
+        lPer100Km = g.volumeL / d * 100,
+        mpg = kmToMiles(d) / litersToGallons(g.volumeL),
+        kmPerL = d / g.volumeL,
+        costPerKm = g.cost?.div(d),
+        pricePerVolume = g.cost?.div(g.volumeL),
+    )
+}
+
+data class PricePoint(val date: LocalDate, val pricePerLiter: Double)
+
+fun priceSeries(data: Dataset): List<PricePoint> = data.samples.mapNotNull { s ->
+    s.cost?.let { PricePoint(s.date, it / s.volumeL) }
 }
 
 private fun periodStartAndKey(date: LocalDate, kind: PeriodKind): Pair<LocalDate, String> = when (kind) {

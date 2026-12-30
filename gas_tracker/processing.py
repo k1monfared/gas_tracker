@@ -17,6 +17,19 @@ class Sample:
     currency: str = "USD"
     odometer_km: float | None = None
     interpolate_cost: bool = True
+    full_tank: bool = True
+    missed_previous: bool = False
+
+
+@dataclass(frozen=True, slots=True)
+class Segment:
+    """Fuel used between two full tanks: every fill since the previous full tank."""
+
+    end_date: dt.date
+    distance_km: float
+    volume_l: float
+    cost: float | None
+    fills: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -30,22 +43,50 @@ class Dataset:
         return self.samples[0].currency
 
 
+def economy_segments(samples: Sequence[Sample]) -> list[Segment]:
+    """Split fills into full-tank segments.
+
+    A segment ends at a full tank and holds every fill since the previous full
+    tank. Its fuel was burnt over its distance. A segment is skipped when any
+    distance in it is unknown, its distance is zero, or one of its fills says the
+    fill before it was never logged.
+    """
+    segments: list[Segment] = []
+    group: list[Sample] = []
+    for s in samples:
+        group.append(s)
+        if not s.full_tank:
+            continue
+        valid = all(g.distance_km is not None for g in group) and not any(g.missed_previous for g in group)
+        if valid:
+            distance = sum(g.distance_km for g in group)
+            if distance > 0:
+                costs = [g.cost for g in group]
+                segments.append(
+                    Segment(
+                        end_date=s.date,
+                        distance_km=distance,
+                        volume_l=sum(g.volume_l for g in group),
+                        cost=None if any(c is None for c in costs) else sum(costs),
+                        fills=len(group),
+                    )
+                )
+        group = []
+    return segments
+
+
 def paired_distance_volume(samples: Sequence[Sample]) -> tuple[float, float] | None:
-    paired = [s for s in samples if s.distance_km is not None and s.distance_km > 0]
-    if not paired:
+    segments = economy_segments(samples)
+    if not segments:
         return None
-    return sum(s.distance_km for s in paired), sum(s.volume_l for s in paired)
+    return sum(g.distance_km for g in segments), sum(g.volume_l for g in segments)
 
 
 def paired_cost_distance(samples: Sequence[Sample]) -> tuple[float, float] | None:
-    paired = [
-        s
-        for s in samples
-        if s.cost is not None and s.distance_km is not None and s.distance_km > 0
-    ]
-    if not paired:
+    priced = [g for g in economy_segments(samples) if g.cost is not None]
+    if not priced:
         return None
-    return sum(s.cost for s in paired), sum(s.distance_km for s in paired)
+    return sum(g.cost for g in priced), sum(g.distance_km for g in priced)
 
 
 def _canonical(refill: Refill) -> Sample:
@@ -57,6 +98,8 @@ def _canonical(refill: Refill) -> Sample:
         currency=refill.currency,
         odometer_km=refill.odometer_km,
         interpolate_cost=refill.interpolate_cost,
+        full_tank=refill.full_tank,
+        missed_previous=refill.missed_previous,
     )
 
 
@@ -104,6 +147,8 @@ def merge_same_day(samples: Sequence[Sample]) -> list[Sample]:
                 currency=currencies.pop(),
                 odometer_km=merged_odometer,
                 interpolate_cost=all(s.interpolate_cost for s in group),
+                full_tank=any(s.full_tank for s in group),
+                missed_previous=any(s.missed_previous for s in group),
             )
         )
     return merged
@@ -173,3 +218,11 @@ def build_dataset(refills: Iterable[Refill]) -> Dataset:
     merged = _interpolate_distances(merged)
     merged = _interpolate_costs(merged)
     return Dataset(samples=tuple(merged))
+
+
+def past_average_efficiency(refills: Iterable[Refill]) -> float | None:
+    """Mean L/100 km over full-tank segments, used to flag implausible new entries."""
+    segments = economy_segments(build_dataset(refills).samples)
+    if not segments:
+        return None
+    return sum(g.volume_l / g.distance_km * 100.0 for g in segments) / len(segments)

@@ -4,8 +4,18 @@
     {
       "id": "partial_distance_first_odometer",
       "refills": [
-        {"date": "2026-01-01", "volume": 40.0, "odometer": 1000.0, "cost": 80.0},
-        {"date": "2026-02-01", "volume": 40.0, "odometer": 1500.0, "cost": 80.0}
+        {
+          "date": "2026-01-01",
+          "volume": 40.0,
+          "odometer": 1000.0,
+          "cost": 80.0
+        },
+        {
+          "date": "2026-02-01",
+          "volume": 40.0,
+          "odometer": 1500.0,
+          "cost": 80.0
+        }
       ],
       "summary": {
         "n_refills": 2,
@@ -18,8 +28,17 @@
     {
       "id": "partial_distance_manual",
       "refills": [
-        {"date": "2026-01-01", "volume": 40.0, "cost": 80.0},
-        {"date": "2026-02-01", "volume": 40.0, "distance": 500.0, "cost": 80.0}
+        {
+          "date": "2026-01-01",
+          "volume": 40.0,
+          "cost": 80.0
+        },
+        {
+          "date": "2026-02-01",
+          "volume": 40.0,
+          "distance": 500.0,
+          "cost": 80.0
+        }
       ],
       "summary": {
         "n_refills": 2,
@@ -31,15 +50,142 @@
     {
       "id": "steady_three_months",
       "refills": [
-        {"date": "2026-06-15", "volume": 40.0, "distance": 500.0, "cost": 80.0},
-        {"date": "2026-07-15", "volume": 40.0, "distance": 500.0, "cost": 80.0},
-        {"date": "2026-08-15", "volume": 40.0, "distance": 500.0, "cost": 80.0}
+        {
+          "date": "2026-06-15",
+          "volume": 40.0,
+          "distance": 500.0,
+          "cost": 80.0
+        },
+        {
+          "date": "2026-07-15",
+          "volume": 40.0,
+          "distance": 500.0,
+          "cost": 80.0
+        },
+        {
+          "date": "2026-08-15",
+          "volume": 40.0,
+          "distance": 500.0,
+          "cost": 80.0
+        }
       ],
       "summary": {
         "n_refills": 3,
         "n_days": 61,
         "total_volume_l": 120.0,
         "total_distance_km": 1500.0,
+        "l_per_100_km": 8.0
+      }
+    },
+    {
+      "id": "partial_fill_folds_into_next_full_tank",
+      "refills": [
+        {
+          "date": "2026-03-01",
+          "volume": 40.0,
+          "odometer": 1000.0,
+          "cost": 80.0
+        },
+        {
+          "date": "2026-03-08",
+          "volume": 20.0,
+          "odometer": 1250.0,
+          "cost": 40.0,
+          "full_tank": false
+        },
+        {
+          "date": "2026-03-15",
+          "volume": 20.0,
+          "odometer": 1500.0,
+          "cost": 40.0
+        }
+      ],
+      "summary": {
+        "n_refills": 3,
+        "total_volume_l": 80.0,
+        "total_distance_km": 500.0,
+        "l_per_100_km": 8.0,
+        "total_cost": 160.0
+      }
+    },
+    {
+      "id": "missed_previous_skips_its_segment",
+      "refills": [
+        {
+          "date": "2026-03-01",
+          "volume": 40.0,
+          "odometer": 1000.0
+        },
+        {
+          "date": "2026-03-15",
+          "volume": 40.0,
+          "odometer": 1500.0
+        },
+        {
+          "date": "2026-04-15",
+          "volume": 40.0,
+          "odometer": 2500.0,
+          "missed_previous": true
+        }
+      ],
+      "summary": {
+        "n_refills": 3,
+        "total_volume_l": 120.0,
+        "total_distance_km": 1500.0,
+        "l_per_100_km": 8.0
+      }
+    },
+    {
+      "id": "trailing_partial_waits_for_next_full_tank",
+      "refills": [
+        {
+          "date": "2026-03-01",
+          "volume": 40.0,
+          "odometer": 1000.0
+        },
+        {
+          "date": "2026-03-15",
+          "volume": 40.0,
+          "odometer": 1500.0
+        },
+        {
+          "date": "2026-03-20",
+          "volume": 15.0,
+          "odometer": 1700.0,
+          "full_tank": false
+        }
+      ],
+      "summary": {
+        "n_refills": 3,
+        "total_volume_l": 95.0,
+        "total_distance_km": 700.0,
+        "l_per_100_km": 8.0
+      }
+    },
+    {
+      "id": "same_day_partial_then_full_merges_to_full",
+      "refills": [
+        {
+          "date": "2026-04-01",
+          "volume": 40.0,
+          "odometer": 1000.0
+        },
+        {
+          "date": "2026-04-02",
+          "volume": 10.0,
+          "odometer": 1200.0,
+          "full_tank": false
+        },
+        {
+          "date": "2026-04-02",
+          "volume": 30.0,
+          "odometer": 1500.0
+        }
+      ],
+      "summary": {
+        "n_refills": 2,
+        "total_volume_l": 80.0,
+        "total_distance_km": 500.0,
         "l_per_100_km": 8.0
       }
     }

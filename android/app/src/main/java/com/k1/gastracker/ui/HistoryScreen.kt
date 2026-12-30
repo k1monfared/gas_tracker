@@ -7,26 +7,30 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.k1.gastracker.R
 import com.k1.gastracker.core.ConvertedCost
 import com.k1.gastracker.core.Refill
-import java.util.Locale
+import com.k1.gastracker.core.buildDataset
+import com.k1.gastracker.core.economySegments
+import java.time.LocalDate
+
+private sealed class HistoryItem {
+    data class Header(val month: LocalDate, val spent: Double?, val currency: String) : HistoryItem()
+    data class Row(val refill: Refill) : HistoryItem()
+}
 
 @Composable
 fun HistoryScreen(state: UiState, actions: GasTrackerActions) {
@@ -50,38 +54,86 @@ fun HistoryScreen(state: UiState, actions: GasTrackerActions) {
         }
         return
     }
-    val sorted = state.refills.sortedByDescending { it.date }
-    var pendingIndex by rememberSaveable { mutableIntStateOf(-1) }
-    val pending = sorted.getOrNull(pendingIndex)
 
-    if (pending != null) {
-        AlertDialog(
-            onDismissRequest = { pendingIndex = -1 },
-            title = { Text(stringResource(R.string.delete_refill_title)) },
-            text = { Text(stringResource(R.string.delete_refill_body)) },
-            confirmButton = {
-                TextButton(onClick = {
-                    actions.deleteRefill(pending)
-                    pendingIndex = -1
-                }) { Text(stringResource(R.string.delete)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { pendingIndex = -1 }) { Text(stringResource(R.string.cancel)) }
-            },
-        )
+    val economyByRefill = remember(state.refills) { economyByEndDate(state.refills) }
+    val home = state.homeCurrency
+    val rows = remember(state.refills, state.convertedCosts, home) {
+        val sorted = state.refills.sortedWith(compareByDescending<Refill> { it.date }.thenByDescending { it.odometer ?: 0.0 })
+        val out = mutableListOf<HistoryItem>()
+        sorted.groupBy { it.date.withDayOfMonth(1) }.forEach { (month, group) ->
+            val amounts = group.map { homeAmount(it, state.convertedCosts, home) }
+            val spent = if (amounts.all { it == null }) null else amounts.filterNotNull().sum()
+            out.add(HistoryItem.Header(month, spent, home))
+            group.forEach { out.add(HistoryItem.Row(it)) }
+        }
+        out
+    }
+    val total = remember(state.refills, state.convertedCosts, home) {
+        val amounts = state.refills.map { homeAmount(it, state.convertedCosts, home) }
+        if (amounts.all { it == null }) null else amounts.filterNotNull().sum()
     }
 
     LazyColumn(
         Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        items(sorted.size) { index ->
-            val refill = sorted[index]
-            RefillRow(
-                refill = refill,
-                state = state,
-                onEdit = { actions.startEditing(refill) },
-                onDelete = { pendingIndex = index },
+        item {
+            Text(
+                stringResource(R.string.history_summary, state.refills.size, formatMoney(total, home)),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            )
+        }
+        items(rows) { item ->
+            when (item) {
+                is HistoryItem.Header -> MonthHeader(item)
+                is HistoryItem.Row -> RefillRow(
+                    refill = item.refill,
+                    state = state,
+                    economyLPer100 = economyByRefill[item.refill],
+                    onEdit = { actions.startEditing(item.refill) },
+                    onDelete = { actions.deleteRefill(item.refill) },
+                )
+            }
+        }
+        item { androidx.compose.foundation.layout.Spacer(Modifier.padding(36.dp)) }
+    }
+}
+
+private fun homeAmount(refill: Refill, converted: Map<Refill, ConvertedCost>, home: String): Double? {
+    val cost = refill.cost ?: return null
+    if (refill.currency == home) return cost
+    return (converted[refill] as? ConvertedCost.Ready)?.amount
+}
+
+private fun economyByEndDate(refills: List<Refill>): Map<Refill, Double> {
+    val neutral = refills.map { it.copy(currency = "XXX", cost = null, interpolateCost = false) }
+    val dataset = runCatching { buildDataset(neutral) }.getOrNull() ?: return emptyMap()
+    val byDate = economySegments(dataset.samples).associate { it.endDate to it.volumeL / it.distanceKm * 100.0 }
+    val out = mutableMapOf<Refill, Double>()
+    refills.groupBy { it.date }.forEach { (date, group) ->
+        val value = byDate[date] ?: return@forEach
+        val owner = group.filter { it.fullTank }.maxByOrNull { it.odometer ?: 0.0 } ?: return@forEach
+        out[owner] = value
+    }
+    return out
+}
+
+@Composable
+private fun MonthHeader(header: HistoryItem.Header) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp, top = 12.dp)
+            .semantics { heading() },
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(formatMonth(header.month), style = MaterialTheme.typography.titleSmall)
+        header.spent?.let {
+            Text(
+                stringResource(R.string.history_month_total, formatMoney(it, header.currency)),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
     }
@@ -91,63 +143,66 @@ fun HistoryScreen(state: UiState, actions: GasTrackerActions) {
 private fun RefillRow(
     refill: Refill,
     state: UiState,
+    economyLPer100: Double?,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
 ) {
     val converted = state.convertedCosts[refill] as? ConvertedCost.Ready
-    val summary = buildString {
-        append(refill.date)
-        append(" ")
-        append(fmtVolume(refill))
-        refill.cost?.let { append(" ").append(trim(it)).append(" ").append(refill.currency) }
-    }
+    val unit = refill.volumeUnit.label
     Card(
         onClick = onEdit,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 4.dp)
-            .semantics { contentDescription = summary },
+            .padding(horizontal = 16.dp, vertical = 2.dp),
     ) {
-        Row(
-            Modifier.padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(refill.date.toString(), style = MaterialTheme.typography.titleSmall)
-                Text(
-                    buildString {
-                        append(fmtVolume(refill))
-                        refill.odometer?.let { append("  ·  ${trim(it)} ${refill.distanceUnit.label}") }
-                        refill.distance?.let { append("  ·  ${trim(it)} ${refill.distanceUnit.label}") }
-                        refill.cost?.let { append("  ·  ${trim(it)} ${refill.currency}") }
-                        converted?.let {
-                            append("  ≈  ${trim(it.amount)} ${state.homeCurrency}")
-                        }
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                val extra = buildString {
-                    refill.octane?.let { append("Octane $it") }
-                    if (refill.octane != null && !refill.station.isNullOrBlank()) append("  ·  ")
-                    refill.station?.let { append(it) }
-                }
-                if (extra.isNotBlank()) {
-                    Text(
-                        extra,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+        Column(Modifier.padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 4.dp)) {
+            Text(formatDate(refill.date), style = MaterialTheme.typography.titleSmall)
+            Text(
+                buildString {
+                    append("${formatNumber(refill.volume, 2)} $unit")
+                    refill.cost?.let { cost ->
+                        append("  ·  ${formatMoney(cost, refill.currency)}")
+                        append("  ·  ${formatNumber(cost / refill.volume, 3)} ${refill.currency}/$unit")
+                    }
+                    converted?.let {
+                        if (refill.currency != state.homeCurrency) append("  ≈  ${formatMoney(it.amount, state.homeCurrency)}")
+                    }
+                },
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            val distanceLine = buildString {
+                refill.odometer?.let { append("Odometer ${formatNumber(it, 0)} ${refill.distanceUnit.label}") }
+                refill.distance?.let {
+                    if (isNotEmpty()) append("  ·  ")
+                    append("${formatNumber(it, 1)} ${refill.distanceUnit.label} driven")
                 }
             }
-            TextButton(onClick = onDelete) {
-                Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error)
+            if (distanceLine.isNotEmpty()) {
+                Text(distanceLine, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            val tags = buildList {
+                economyLPer100?.let { add(formatEconomy(it, state.economyUnit)) }
+                if (!refill.fullTank) add(stringResource(R.string.partial_badge))
+                if (refill.missedPrevious) add(stringResource(R.string.missed_badge))
+                refill.station?.let { add(it) }
+                refill.octane?.let { add("Octane $it") }
+            }
+            if (tags.isNotEmpty()) {
+                Text(
+                    tags.joinToString("  ·  "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            refill.note?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                TextButton(onClick = onEdit) { Text(stringResource(R.string.edit)) }
+                TextButton(onClick = onDelete) {
+                    Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error)
+                }
             }
         }
     }
 }
-
-private fun trim(v: Double): String =
-    if (v == v.toLong().toDouble()) v.toLong().toString() else String.format(Locale.US, "%.2f", v)
-
-private fun fmtVolume(refill: Refill): String = "${trim(refill.volume)} ${refill.volumeUnit.label}"

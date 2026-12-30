@@ -9,8 +9,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -21,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -59,8 +66,47 @@ fun GasTrackerAppContent(state: UiState, actions: GasTrackerActions) {
         if (state.editingRefill != null) tab = 0
     }
 
+    LaunchedEffect(state.navigateToTab) {
+        state.navigateToTab?.let {
+            tab = it
+            actions.consumeNavigation()
+        }
+    }
+
+    val snackbar = remember { SnackbarHostState() }
+    val undoLabel = stringResource(R.string.undo)
+    LaunchedEffect(state.message?.id) {
+        val message = state.message ?: return@LaunchedEffect
+        val result = snackbar.showSnackbar(
+            message = message.text,
+            actionLabel = if (message.undoDelete) undoLabel else null,
+            withDismissAction = true,
+            duration = if (message.undoDelete) SnackbarDuration.Long else SnackbarDuration.Short,
+        )
+        if (result == SnackbarResult.ActionPerformed && message.undoDelete) {
+            actions.undoDelete()
+        } else {
+            actions.dismissMessage()
+        }
+    }
+
+    state.pendingImport?.let { pending ->
+        AlertDialog(
+            onDismissRequest = actions::cancelImport,
+            title = { Text(stringResource(R.string.import_confirm_title)) },
+            text = { Text(stringResource(R.string.import_confirm_body, pending.incoming, pending.current)) },
+            confirmButton = {
+                TextButton(onClick = actions::confirmImport) { Text(stringResource(R.string.import_confirm_replace)) }
+            },
+            dismissButton = {
+                TextButton(onClick = actions::cancelImport) { Text(stringResource(R.string.cancel)) }
+            },
+        )
+    }
+
     Scaffold(
         modifier = Modifier.fillMaxSize().imePadding(),
+        snackbarHost = { SnackbarHost(snackbar) },
     ) { innerPadding ->
         Column(Modifier.padding(innerPadding)) {
             if (state.storageError != null) {
@@ -83,7 +129,7 @@ fun GasTrackerAppContent(state: UiState, actions: GasTrackerActions) {
                 StorageBanner(
                     title = message,
                     body = null,
-                    error = !state.historyWritable,
+                    error = state.importFailed || !state.historyWritable,
                     onDismiss = actions::dismissStorageBanner,
                 )
             }

@@ -87,6 +87,8 @@ data class SimSetup(
     val offline: Boolean = false,
     val corruptHistory: Boolean = false,
     val firstRunDone: Boolean = true,
+    val locale: String? = null,
+    val economyUnit: String? = null,
 )
 
 @Serializable
@@ -122,7 +124,8 @@ data class SeedRefill(
 private val SIM_RATES_PER_USD = mapOf(
     "USD" to 1.0, "EUR" to 0.92, "GBP" to 0.79, "CAD" to 1.37, "CHF" to 0.88, "SEK" to 10.6,
     "NOK" to 10.8, "DKK" to 6.86, "PLN" to 3.98, "CZK" to 23.1, "TRY" to 34.0, "AUD" to 1.52,
-    "JPY" to 151.0, "MXN" to 17.9, "INR" to 83.4,
+    "JPY" to 151.0, "MXN" to 17.9, "INR" to 83.4, "NZD" to 1.66, "HUF" to 362.0, "RON" to 4.58,
+    "BRL" to 5.4, "ZAR" to 18.2,
 )
 
 class SimRegistry : ActivityResultRegistry() {
@@ -235,6 +238,9 @@ class SimRunTest(private val scriptPath: String) {
         s.inputCurrency?.let { add("input currency $it") }
         if (s.offline) add("no internet")
         if (s.corruptHistory) add("damaged history file")
+        s.locale?.let { add("phone language $it") }
+        s.economyUnit?.let { add("economy unit $it") }
+        if (!s.firstRunDone) add("first launch")
     }.joinToString(", ")
 
     private fun prepare(context: Context, setup: SimSetup) {
@@ -243,6 +249,8 @@ class SimRunTest(private val scriptPath: String) {
         setup.distanceUnit?.let { prefs.putString("distance_unit", it) }
         setup.volumeUnit?.let { prefs.putString("volume_unit", it) }
         setup.inputCurrency?.let { prefs.putString("input_currency", it) }
+        setup.economyUnit?.let { prefs.putString("economy_unit", it) }
+        setup.locale?.let { java.util.Locale.setDefault(java.util.Locale.forLanguageTag(it)) }
         if (setup.firstRunDone) prefs.putBoolean("first_run_done", true)
         prefs.commit()
         val files = context.filesDir
@@ -699,4 +707,7 @@ fun seedToRefill(r: SeedRefill, today: LocalDate): Refill = Refill(
     octane = r.octane,
     station = r.station,
     odometer = r.odometer,
+    fullTank = r.fullTank,
+    missedPrevious = r.missedPrevious,
+    note = r.note,
 )

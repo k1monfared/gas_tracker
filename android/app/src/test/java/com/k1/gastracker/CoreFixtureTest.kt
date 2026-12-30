@@ -45,6 +45,8 @@ private data class FixtureRefill(
     val distance: Double? = null,
     val cost: Double? = null,
     val odometer: Double? = null,
+    val full_tank: Boolean = true,
+    val missed_previous: Boolean = false,
 )
 
 @Serializable
@@ -63,4 +65,6 @@ private fun FixtureRefill.toDomain() = Refill(
     distance = distance,
     cost = cost,
     odometer = odometer,
+    fullTank = full_tank,
+    missedPrevious = missed_previous,
 )

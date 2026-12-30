@@ -196,3 +196,45 @@ def test_fx_unavailable_cost_is_not_interpolated():
     assert data.samples[0].cost == pytest.approx(100)
     assert data.samples[2].cost == pytest.approx(130)
 
+
+
+from datetime import date
+
+
+def test_partial_fill_counts_toward_next_full_tank():
+    from gas_tracker import economy_segments
+
+    refills = [
+        Refill(date=date(2026, 3, 1), volume=40.0, odometer=1000.0),
+        Refill(date=date(2026, 3, 8), volume=20.0, odometer=1250.0, full_tank=False),
+        Refill(date=date(2026, 3, 15), volume=20.0, odometer=1500.0),
+    ]
+    segments = economy_segments(build_dataset(refills).samples)
+    assert len(segments) == 1
+    assert segments[0].distance_km == pytest.approx(500.0)
+    assert segments[0].volume_l == pytest.approx(40.0)
+    assert segments[0].fills == 2
+
+
+def test_missed_previous_fill_is_not_used_for_consumption():
+    from gas_tracker import economy_segments
+
+    refills = [
+        Refill(date=date(2026, 3, 1), volume=40.0, odometer=1000.0),
+        Refill(date=date(2026, 3, 15), volume=40.0, odometer=1500.0),
+        Refill(date=date(2026, 4, 15), volume=40.0, odometer=2500.0, missed_previous=True),
+    ]
+    segments = economy_segments(build_dataset(refills).samples)
+    assert [s.end_date for s in segments] == [date(2026, 3, 15)]
+
+
+def test_past_average_efficiency_uses_segments():
+    from gas_tracker import past_average_efficiency
+
+    refills = [
+        Refill(date=date(2026, 3, 1), volume=40.0, odometer=1000.0),
+        Refill(date=date(2026, 3, 8), volume=10.0, odometer=1250.0, full_tank=False),
+        Refill(date=date(2026, 3, 15), volume=30.0, odometer=1500.0),
+        Refill(date=date(2026, 3, 30), volume=50.0, odometer=2000.0),
+    ]
+    assert past_average_efficiency(refills) == pytest.approx(9.0)
