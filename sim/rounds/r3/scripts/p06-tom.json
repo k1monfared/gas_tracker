@@ -1,0 +1,248 @@
+{
+ "id": "p06-tom",
+ "persona": "45, lives in Vancouver, home currency CAD, on a road trip through Washington and Oregon paying in USD per gallon at US pumps. Sometimes has no data signal. Wants to log a US fill-up correctly and see his trip costs in CAD.",
+ "setup": {
+  "seed": "commuter-km-cad.json",
+  "homeCurrency": "CAD",
+  "inputCurrency": "CAD",
+  "distanceUnit": "KM",
+  "volumeUnit": "LITER",
+  "economyUnit": "L_PER_100_KM",
+  "locale": "en-CA"
+ },
+ "steps": [
+  {
+   "do": "note",
+   "note": "Tom here. Chevron in Centralia, Washington, day two of the road trip. Paid in US dollars, pump counts US gallons. My odometer is in km and read 108,695 at my last Costco fill back home; now it says 109,310."
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "fill",
+   "target": "Odometer",
+   "text": "109310"
+  },
+  {
+   "do": "note",
+   "note": "Pump says 10.6 gallons at 3.899 a gallon, 41.33 USD. The form is in litres and CAD. Let me switch the fuel unit for this one."
+  },
+  {
+   "do": "tap",
+   "target": "L"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "gal"
+  },
+  {
+   "do": "fill",
+   "target": "Fuel amount",
+   "text": "10.6"
+  },
+  {
+   "do": "fill",
+   "target": "Price per",
+   "text": "3.899"
+  },
+  {
+   "do": "tap",
+   "target": "CAD"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "USD"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "fill",
+   "target": "Station",
+   "text": "Chevron"
+  },
+  {
+   "do": "tap",
+   "target": "More details"
+  },
+  {
+   "do": "fill",
+   "target": "Octane",
+   "text": "87"
+  },
+  {
+   "do": "fill",
+   "target": "Note",
+   "text": "Road trip, Centralia WA"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Save fill-up"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "615 km on 10.6 US gallons, that's about 40 litres, so roughly 6.5 L/100 km. Let's see if it agrees."
+  },
+  {
+   "do": "tap",
+   "target": "History"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "I want to see this one in Canadian dollars, about 56 or 57 CAD at today's rate, and ideally the 41.33 USD I actually paid too."
+  },
+  {
+   "do": "tap",
+   "target": "Dashboard"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Spent this month was 77 and change before the trip. Now it should be around 134 CAD, not 77 + 41."
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Log"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Next stop, Oregon. Did the form remember gallons and USD, or is it back to litres and CAD? Both would be fine as long as it is obvious."
+  },
+  {
+   "do": "fill",
+   "target": "Odometer",
+   "text": "109792"
+  },
+  {
+   "do": "fill",
+   "target": "Fuel amount",
+   "text": "11.9"
+  },
+  {
+   "do": "fill",
+   "target": "Total paid",
+   "text": "50.57"
+  },
+  {
+   "do": "fill",
+   "target": "Station",
+   "text": "Shell"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "If I were up in the Cascades with no signal right now I'd expect it to still save this in USD and tell me plainly which costs it couldn't convert yet. I can't test that today, I have bars here."
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "tap",
+   "target": "Save fill-up"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "History"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "What did the trip cost in US dollars? I'll change home currency to USD in Settings, then back to CAD. The totals should come back exactly where they were."
+  },
+  {
+   "do": "tap",
+   "target": "Settings"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "CAD"
+  },
+  {
+   "do": "tap",
+   "target": "USD"
+  },
+  {
+   "do": "tap",
+   "target": "Dashboard"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Settings"
+  },
+  {
+   "do": "tap",
+   "target": "USD"
+  },
+  {
+   "do": "tap",
+   "target": "CAD"
+  },
+  {
+   "do": "tap",
+   "target": "Dashboard"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Same CAD numbers as before I switched? That's what I'm checking."
+  },
+  {
+   "do": "tap",
+   "target": "Log"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "At home I'll want litres and CAD again. Is it obvious which units the form is on now?"
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "id": "p07-grace",
+ "persona": "71, retired teacher in Ottawa, uses very large text on her phone (font scale 1.6). Not confident with apps, reads every word, gives up if a button is cut off or a word is unclear. Her daughter installed the app. She wants to record today's fill-up.",
+ "setup": {
+  "firstRunDone": false,
+  "locale": "en-CA",
+  "fontScale": 1.6
+ },
+ "steps": [
+  {
+   "do": "note",
+   "note": "This is Grace. My daughter put this on my phone. I want to write down the gas I bought today at the Petro-Canada on Bank Street. I have my text set very large so I can read it."
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "It says Welcome to Gas Tracker and to pick the units. We use kilometres and litres and Canadian dollars. Let me read each one carefully."
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "I don't understand the fuel economy one. I'll tap it to see what the choices mean."
+  },
+  {
+   "do": "tap",
+   "target": "100 km"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "I'll keep litres per 100 kilometres, that's what the car's little screen says."
+  },
+  {
+   "do": "tap",
+   "target": "L/100 km"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "scroll",
+   "text": "up"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Save and start"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Now the form. The odometer on my car says 87,452."
+  },
+  {
+   "do": "fill",
+   "target": "Odometer",
+   "text": "87452"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "The receipt says 38.6 litres. It was 61.38 dollars."
+  },
+  {
+   "do": "fill",
+   "target": "Fuel amount",
+   "text": "38.6"
+  },
+  {
+   "do": "fill",
+   "target": "Total paid",
+   "text": "$61.38"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "I typed the dollar sign out of habit. Did it take it? I'll put it without the sign to be safe."
+  },
+  {
+   "do": "fill",
+   "target": "Total paid",
+   "text": "61.38"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "'Filled the tank' is on. I did fill it all the way. I'll leave that. The other box about forgetting, I didn't forget anything, I'll leave it alone."
+  },
+  {
+   "do": "fill",
+   "target": "Station",
+   "text": "Petro-Canada"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "I'm looking for the button to save. I hope it isn't cut off."
+  },
+  {
+   "do": "tap",
+   "target": "Save fill-up"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "I want to see it say clearly that it was saved."
+  },
+  {
+   "do": "tap",
+   "target": "Date"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Just checking how the calendar looks with my big letters. I'm not changing it."
+  },
+  {
+   "do": "tap",
+   "target": "Cancel"
+  },
+  {
+   "do": "tap",
+   "target": "Dashboard"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "History"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "There it is, I hope. 38.6 litres and 61.38."
+  },
+  {
+   "do": "tap",
+   "target": "Settings"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Lots of words here. I'll not touch the backup things, my daughter can do that."
+  },
+  {
+   "do": "tap",
+   "target": "Log"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "I'll check the top of the tabs too. Are all four words fully showing: Log, Dashboard, History, Settings?"
+  }
+ ]
+}

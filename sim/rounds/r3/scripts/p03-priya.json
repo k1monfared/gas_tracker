@@ -1,0 +1,178 @@
+{
+ "id": "p03-priya",
+ "persona": "Priya, 27, Manchester student on a tight budget, puts in a fixed 20 pounds, uses the trip meter, thinks in miles and UK mpg.",
+ "setup": {
+  "seed": "manual-distance-gbp.json",
+  "homeCurrency": "GBP",
+  "inputCurrency": "GBP",
+  "distanceUnit": "MILE",
+  "volumeUnit": "LITER",
+  "economyUnit": "MPG_UK",
+  "locale": "en-GB"
+ },
+ "steps": [
+  {
+   "do": "note",
+   "note": "Put £20 in at Sainsbury's like usual. I don't fill the tank, can't afford it. Trip meter says 187 miles since I last filled. Pump said 142.9 a litre."
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "I never use the odometer box, I reset the trip meter every time. There's 'Distance since last fill-up', I'll use that."
+  },
+  {
+   "do": "fill",
+   "target": "Distance since last fill-up",
+   "text": "187"
+  },
+  {
+   "do": "note",
+   "note": "I didn't look at the litres, just the price and the £20. It says fill in any two."
+  },
+  {
+   "do": "fill",
+   "target": "Price per",
+   "text": "142.9"
+  },
+  {
+   "do": "fill",
+   "target": "Total paid",
+   "text": "20"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Hang on, how many litres did it work out? That looks wrong. Oh, the pump says pence, the box wants pounds."
+  },
+  {
+   "do": "fill",
+   "target": "Price per",
+   "text": "1.429"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "That should be about 14 litres. 20 divided by 1.429 is 13.99."
+  },
+  {
+   "do": "note",
+   "note": "And I didn't fill the tank, so I'll switch that off."
+  },
+  {
+   "do": "tap",
+   "target": "Filled the tank"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Sainsbury"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Save fill-up"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "What did it say? I want to be sure the £20 still counts toward what I spend even though it's not a full tank."
+  },
+  {
+   "do": "tap",
+   "target": "Dashboard"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "I want to see miles per gallon, the UK kind, and pounds. Not km."
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Cost per mile in pounds would be really useful for my budget."
+  },
+  {
+   "do": "tap",
+   "target": "Weekly"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "I budget weekly. How much does petrol cost me a week?"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "History"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Is today's one marked as a partial fill? And are the distances in miles? My last one was 312 miles on the trip meter."
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Edit",
+   "n": 0
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Checking it kept 187 miles and about 14 litres."
+  },
+  {
+   "do": "tap",
+   "target": "History"
+  },
+  {
+   "do": "tap",
+   "target": "Settings"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Just making sure it's set to miles, litres, pounds and UK mpg."
+  }
+ ]
+}
