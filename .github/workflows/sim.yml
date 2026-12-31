@@ -28,7 +28,23 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.m2/repository/org/robolectric
-          key: robolectric-${{ hashFiles('android/gradle/libs.versions.toml') }}
+          # Its own key: the CI workflow's cache lacks the SDK 34 jar the rig needs.
+          key: robolectric-sim-${{ hashFiles('android/gradle/libs.versions.toml') }}
+          restore-keys: robolectric-
+      - name: Fetch the Robolectric SDK 34 jar with retries
+        # Maven Central rate-limits runners (HTTP 429). Fetch the one large jar the
+        # rig needs up front, with long back-off, so the test runs never download it.
+        run: |
+          v=14-robolectric-10818077-i7
+          dir="$HOME/.m2/repository/org/robolectric/android-all-instrumented/$v"
+          jar="$dir/android-all-instrumented-$v.jar"
+          if [ ! -s "$jar" ]; then
+            mkdir -p "$dir"
+            curl -fsSL --retry 10 --retry-delay 30 --retry-all-errors -o "$jar.part" \
+              "https://repo1.maven.org/maven2/org/robolectric/android-all-instrumented/$v/android-all-instrumented-$v.jar"
+            mv "$jar.part" "$jar"
+          fi
+          ls -l "$jar"
       - name: Read run request
         id: req
         run: |
