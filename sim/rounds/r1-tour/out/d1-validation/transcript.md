@@ -1,7 +1,7 @@
 # Simulated session: d1-validation
 
 Setup: seed=few-refills.json, home currency EUR, input currency EUR, phone language en-IE
-Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2026-12-30.
+Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2026-12-31.
 
 ### Step 0: look
 Screen now:
@@ -11,7 +11,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Wed, 30 Dec 2026
+[button] Date: Thu, 31 Dec 2026
 [field] Odometer | last logged: 13,337 km = ""
 [button] km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""

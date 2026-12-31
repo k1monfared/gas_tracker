@@ -3,7 +3,7 @@
 Persona: Developer smoke test of logging, partial fill, warning dialog, edit, delete and undo.
 
 Setup: seed=few-refills.json, home currency EUR, distance unit KM, volume unit LITER, input currency EUR, phone language en-IE
-Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2026-12-30.
+Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2026-12-31.
 
 ### Step 0: look
 Screen now:
@@ -13,7 +13,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Wed, 30 Dec 2026
+[button] Date: Thu, 31 Dec 2026
 [field] Odometer | last logged: 13,337 km = ""
 [button] km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -36,7 +36,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Wed, 30 Dec 2026
+[button] Date: Thu, 31 Dec 2026
 [field] Odometer | last logged: 13,337 km = "13900" (focused)
 [button] km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "563"
@@ -59,7 +59,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Wed, 30 Dec 2026
+[button] Date: Thu, 31 Dec 2026
 [field] Odometer | last logged: 13,337 km = "13900"
 [button] km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "563"
@@ -82,7 +82,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Wed, 30 Dec 2026
+[button] Date: Thu, 31 Dec 2026
 [field] Odometer | last logged: 13,337 km = "13900"
 [button] km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "563"
@@ -330,17 +330,17 @@ Screen now: (unchanged)
 Screenshot: screen-3.png
 
 ### Step 16: tap "Go back"
-Result: NOT FOUND: nothing tappable labelled "Go back". Tappable things: "Log"; "Dashboard"; "History"; "Settings"; "Date: Wed, 30 Dec 2026"; "Odometer | last logged: 14,200 km"; "km"; "Distance since last fill-up | filled in "; "Fuel amount"; "L"; "Price per L | optional, fill in any two "; "Total paid | optional"; "EUR"; "Filled the tank | Turn off if you did no"; "I forgot to log a fill-up before this on"; "Station | optional"; "Shell"; "More details"; "Save fill-up"; "Read numbers from a photo (experimental)"; "Dismiss"
+Result: NOT FOUND: nothing tappable labelled "Go back". Tappable things: "Log"; "Dashboard"; "History"; "Settings"; "Date: Thu, 31 Dec 2026"; "Odometer | last logged: 14,200 km"; "km"; "Distance since last fill-up | filled in "; "Fuel amount"; "L"; "Price per L | optional, fill in any two "; "Total paid | optional"; "EUR"; "Filled the tank | Turn off if you did no"; "I forgot to log a fill-up before this on"; "Station | optional"; "Shell"; "More details"; "Save fill-up"; "Read numbers from a photo (experimental)"; "Dismiss"
 Screen now: (unchanged)
 Screenshot: screen-4.png
 
 ### Step 17: tap "Date"
-Result: tapped button "Date: Wed, 30 Dec 2026"
+Result: tapped button "Date: Thu, 31 Dec 2026"
 Screen now:
 ```
 == Dialog (covers the screen) ==
 Select date
-Current selection: Wednesday, December 30, 2026 | Dec 30, 2026
+Current selection: Thursday, December 31, 2026 | Dec 31, 2026
 [button] Switch to text input mode
 [button] December 2026 | Switch to selecting a year
 [button] Change to previous month
@@ -381,8 +381,8 @@ Saturday
 [button] Sunday, December 27, 2026
 [button] Monday, December 28, 2026
 [button] Tuesday, December 29, 2026
-[button] Today, Wednesday, December 30, 2026 (selected)
-[button] Thursday, December 31, 2026 (disabled)
+[button] Wednesday, December 30, 2026
+[button] Today, Thursday, December 31, 2026 (selected)
 [button] Cancel
 [button] OK
 == Behind it ==
@@ -390,7 +390,7 @@ Saturday
 [tab] Dashboard
 [tab] History
 [tab] Settings
-[button] Date: Wed, 30 Dec 2026
+[button] Date: Thu, 31 Dec 2026
 [field] Odometer | last logged: 14,200 km = ""
 [button] km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -417,7 +417,7 @@ Screen now:
 [tab] Dashboard
 [tab] History
 [tab] Settings
-[button] Date: Wed, 30 Dec 2026
+[button] Date: Thu, 31 Dec 2026
 [field] Odometer | last logged: 14,200 km = ""
 [button] km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -443,21 +443,21 @@ Screen now:
 6 fill-ups · 269.04 EUR
 December 2026
 162.32 EUR spent
-[tappable] Wed, 30 Dec 2026 | 40 L | Odometer 14,200 km  ·  100 km driven | 10.8 L/100 km
+[tappable] Thu, 31 Dec 2026 | 40 L | Odometer 14,200 km  ·  100 km driven | 10.8 L/100 km
 [button] Edit
 [button] Delete
-[tappable] Wed, 30 Dec 2026 | 15 L  ·  27.00 EUR  ·  1.8 EUR/L | Odometer 14,100 km  ·  200 km driven | Partial fill
+[tappable] Thu, 31 Dec 2026 | 15 L  ·  27.00 EUR  ·  1.8 EUR/L | Odometer 14,100 km  ·  200 km driven | Partial fill
 [button] Edit
 [button] Delete
-[tappable] Wed, 30 Dec 2026 | 38 L  ·  68.36 EUR  ·  1.799 EUR/L | Odometer 13,900 km  ·  563 km driven
+[tappable] Thu, 31 Dec 2026 | 38 L  ·  68.36 EUR  ·  1.799 EUR/L | Odometer 13,900 km  ·  563 km driven
 [button] Edit
 [button] Delete
-[tappable] Sat, 5 Dec 2026 | 37.02 L  ·  66.96 EUR  ·  1.809 EUR/L | Odometer 13,337 km | 7.3 L/100 km  ·  Shell
+[tappable] Sun, 6 Dec 2026 | 37.02 L  ·  66.96 EUR  ·  1.809 EUR/L | Odometer 13,337 km | 7.3 L/100 km  ·  Shell
 [button] Edit
 [button] Delete
 November 2026
-53.72 EUR spent
-[tappable] Tue, 17 Nov 2026 | 29.23 L  ·  53.72 EUR  ·  1.838 EUR/L | Odometer 12,833 km | 7.4 L/100 km  ·  Shell
+106.72 EUR spent
+[tappable] Wed, 18 Nov 2026 | 29.23 L  ·  53.72 EUR  ·  1.838 EUR/L | Odometer 12,833 km | 7.4 L/100 km  ·  Shell
 [button] Edit
 [button] Delete
 ```
@@ -477,24 +477,24 @@ Screen now:
 5 fill-ups · 269.04 EUR
 December 2026
 162.32 EUR spent
-[tappable] Wed, 30 Dec 2026 | 15 L  ·  27.00 EUR  ·  1.8 EUR/L | Odometer 14,100 km  ·  200 km driven | Partial fill
+[tappable] Thu, 31 Dec 2026 | 15 L  ·  27.00 EUR  ·  1.8 EUR/L | Odometer 14,100 km  ·  200 km driven | Partial fill
 [button] Edit
 [button] Delete
-[tappable] Wed, 30 Dec 2026 | 38 L  ·  68.36 EUR  ·  1.799 EUR/L | Odometer 13,900 km  ·  563 km driven | 6.9 L/100 km
+[tappable] Thu, 31 Dec 2026 | 38 L  ·  68.36 EUR  ·  1.799 EUR/L | Odometer 13,900 km  ·  563 km driven | 6.9 L/100 km
 [button] Edit
 [button] Delete
-[tappable] Sat, 5 Dec 2026 | 37.02 L  ·  66.96 EUR  ·  1.809 EUR/L | Odometer 13,337 km | 7.3 L/100 km  ·  Shell
+[tappable] Sun, 6 Dec 2026 | 37.02 L  ·  66.96 EUR  ·  1.809 EUR/L | Odometer 13,337 km | 7.3 L/100 km  ·  Shell
 [button] Edit
 [button] Delete
 November 2026
-53.72 EUR spent
-[tappable] Tue, 17 Nov 2026 | 29.23 L  ·  53.72 EUR  ·  1.838 EUR/L | Odometer 12,833 km | 7.4 L/100 km  ·  Shell
+106.72 EUR spent
+[tappable] Wed, 18 Nov 2026 | 29.23 L  ·  53.72 EUR  ·  1.838 EUR/L | Odometer 12,833 km | 7.4 L/100 km  ·  Shell
 [button] Edit
 [button] Delete
-October 2026
-53.00 EUR spent
-[tappable] Sat, 31 Oct 2026 | 30.67 L  ·  53.00 EUR  ·  1.728 EUR/L | Odometer 12,437 km | Shell
-Deleted the fill-up from Wed, 30 Dec 2026.
+[tappable] Sun, 1 Nov 2026 | 30.67 L  ·  53.00 EUR  ·  1.728 EUR/L | Odometer 12,437 km | Shell
+[button] Edit
+[button] Delete
+Deleted the fill-up from Thu, 31 Dec 2026.
 [button] Dismiss
 [button] Undo
 ```
@@ -514,21 +514,21 @@ Screen now:
 6 fill-ups · 269.04 EUR
 December 2026
 162.32 EUR spent
-[tappable] Wed, 30 Dec 2026 | 40 L | Odometer 14,200 km  ·  100 km driven | 10.8 L/100 km
+[tappable] Thu, 31 Dec 2026 | 40 L | Odometer 14,200 km  ·  100 km driven | 10.8 L/100 km
 [button] Edit
 [button] Delete
-[tappable] Wed, 30 Dec 2026 | 15 L  ·  27.00 EUR  ·  1.8 EUR/L | Odometer 14,100 km  ·  200 km driven | Partial fill
+[tappable] Thu, 31 Dec 2026 | 15 L  ·  27.00 EUR  ·  1.8 EUR/L | Odometer 14,100 km  ·  200 km driven | Partial fill
 [button] Edit
 [button] Delete
-[tappable] Wed, 30 Dec 2026 | 38 L  ·  68.36 EUR  ·  1.799 EUR/L | Odometer 13,900 km  ·  563 km driven
+[tappable] Thu, 31 Dec 2026 | 38 L  ·  68.36 EUR  ·  1.799 EUR/L | Odometer 13,900 km  ·  563 km driven
 [button] Edit
 [button] Delete
-[tappable] Sat, 5 Dec 2026 | 37.02 L  ·  66.96 EUR  ·  1.809 EUR/L | Odometer 13,337 km | 7.3 L/100 km  ·  Shell
+[tappable] Sun, 6 Dec 2026 | 37.02 L  ·  66.96 EUR  ·  1.809 EUR/L | Odometer 13,337 km | 7.3 L/100 km  ·  Shell
 [button] Edit
 [button] Delete
 November 2026
-53.72 EUR spent
-[tappable] Tue, 17 Nov 2026 | 29.23 L  ·  53.72 EUR  ·  1.838 EUR/L | Odometer 12,833 km | 7.4 L/100 km  ·  Shell
+106.72 EUR spent
+[tappable] Wed, 18 Nov 2026 | 29.23 L  ·  53.72 EUR  ·  1.838 EUR/L | Odometer 12,833 km | 7.4 L/100 km  ·  Shell
 [button] Edit
 [button] Delete
 ```
@@ -545,8 +545,8 @@ Screen now:
 [tab] Dashboard
 [tab] History
 [tab] Settings
-Editing the fill-up from Wed, 30 Dec 2026
-[button] Date: Wed, 30 Dec 2026
+Editing the fill-up from Thu, 31 Dec 2026
+[button] Date: Thu, 31 Dec 2026
 [field] Odometer | last logged: 14,100 km = "14200"
 [button] km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "100"
@@ -598,7 +598,7 @@ System: the system save dialog is open, suggested file name "gas-tracker.csv" (u
 Screen now: (unchanged)
 
 ### Step 30: pick file=gas.csv
-Result: saved the file as "gas.csv" (457 characters). Start of file: date,odometer,distance,distance_unit,volume,volume_unit,cost,currency,price_per_unit,full_tank,missed_previous,octane,station,note\n2026-10-31,12437,,km,30.67,L,53,EUR,1.728,yes,no,,Shell,\n2026-11-17,12833,,km,29.23,L,53.72,EUR,1.838,yes,no,,Shell,\n2026-12-05,13337,,km,37.02,L,66.96,EUR,1.809,yes,no,
+Result: saved the file as "gas.csv" (457 characters). Start of file: date,odometer,distance,distance_unit,volume,volume_unit,cost,currency,price_per_unit,full_tank,missed_previous,octane,station,note\n2026-11-01,12437,,km,30.67,L,53,EUR,1.728,yes,no,,Shell,\n2026-11-18,12833,,km,29.23,L,53.72,EUR,1.838,yes,no,,Shell,\n2026-12-06,13337,,km,37.02,L,66.96,EUR,1.809,yes,no,
 Screen now:
 ```
 [tab] Log
