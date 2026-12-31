@@ -161,3 +161,20 @@ def test_rate_ignores_the_first_fill_in_view():
     assert result.can_extrapolate
     assert result.distance_per_day == 50.0
     assert result.cost_per_day == 8.0
+
+
+def test_no_projection_when_the_car_has_not_been_filled_for_months():
+    import datetime as dt
+    from gas_tracker import Refill, build_dataset
+    from gas_tracker.window import recent_window
+
+    data = build_dataset(
+        [
+            Refill(date=dt.date(2026, 7, 30), volume=40, odometer=1000, cost=60, currency="EUR"),
+            Refill(date=dt.date(2026, 8, 19), volume=40, odometer=1500, cost=60, currency="EUR"),
+        ]
+    )
+    w = recent_window(list(data.samples), dt.date(2026, 12, 31), primary_days=90, expanded_days=180)
+    assert w.n_refills == 2
+    assert not w.can_extrapolate
+    assert w.cost_per_day is None

@@ -8,6 +8,9 @@ const val DAYS_PER_MONTH = 28.0
 const val DAYS_PER_YEAR = 365.25
 const val MIN_RATE_REFILLS = 2
 const val MIN_RATE_COVERAGE_DAYS = 7
+
+/** No projection when the last fill-up is older than this, or than the span the rate is measured over. */
+const val STALE_AFTER_MIN_DAYS = 28
 const val MIN_YEARLY_EXTRAPOLATION_DAYS = 28
 
 data class WindowResult(
@@ -99,7 +102,9 @@ fun recentWindow(
 
     val coverageDays = spanDays(chosen.minOf { it.date }, today)
     val basis = rateBasis(chosen)
-    val canExtrapolate = chosen.size >= MIN_RATE_REFILLS && basis.days >= MIN_RATE_COVERAGE_DAYS
+    val daysSinceLast = ChronoUnit.DAYS.between(chosen.maxOf { it.date }, today).toInt()
+    val stale = daysSinceLast > maxOf(basis.days, STALE_AFTER_MIN_DAYS)
+    val canExtrapolate = chosen.size >= MIN_RATE_REFILLS && basis.days >= MIN_RATE_COVERAGE_DAYS && !stale
     val distances = chosen.mapNotNull { it.distanceKm }
     val costs = chosen.mapNotNull { it.cost }
     val totalDistance = if (distances.isEmpty()) null else distances.sum()

@@ -248,3 +248,18 @@ def test_mixed_currencies_do_not_break_past_average():
         Refill(date=date(2026, 3, 15), volume=40.0, odometer=1500.0, cost=50.0, currency="USD"),
     ]
     assert past_average_efficiency(refills) == pytest.approx(8.0)
+
+
+def test_two_full_tanks_on_one_long_day_stay_separate():
+    from gas_tracker import economy_segments
+
+    data = build_dataset(
+        [
+            Refill(date=dt.date(2026, 4, 1), volume=40, odometer=1000),
+            Refill(date=dt.date(2026, 4, 10), volume=45.05, odometer=2097),
+            Refill(date=dt.date(2026, 4, 10), volume=40.13, odometer=1615),
+        ]
+    )
+    segments = economy_segments(data.samples)
+    assert [round(g.volume_l / g.distance_km * 100, 1) for g in segments] == [6.5, 9.3]
+    assert [g.end_odometer_km for g in segments] == [1615, 2097]

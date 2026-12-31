@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -63,9 +64,9 @@ fun BarChart(
                     size = Size(barWidth, h),
                 )
             }
-            drawAxisText(formatAxis(maxY), 0f, top + 8.dp.toPx(), labelColor)
+            drawAxisText(formatAxis(maxY, axisDecimalsFor(maxY)), 0f, top + 8.dp.toPx(), labelColor)
         }
-        AxisLabels(labels, labelColor)
+        AxisLabels(labels, labelColor) { i, n, width -> width / n * (i + 0.5f) }
     }
 }
 
@@ -104,7 +105,10 @@ fun LineChart(
                 }
             }
         }
-        AxisLabels(labels, labelColor)
+        AxisLabels(labels, labelColor) { i, n, width ->
+            val start = padStart.toPx()
+            if (n <= 1) width / 2 else start + (width - start - 12.dp.toPx()) * i / (n - 1)
+        }
     }
 }
 
@@ -133,7 +137,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSinglePoint(
     drawLine(axisColor, Offset(padStart, bottom), Offset(size.width - 12.dp.toPx(), bottom), 2f)
     drawLine(axisColor, Offset(padStart, top), Offset(padStart, bottom), 2f)
     drawCircle(lineColor, radius = 5.dp.toPx(), center = Offset(centerX, y))
-    drawAxisText(formatAxis(value), 0f, top + 8.dp.toPx(), labelColor)
+    drawAxisText(formatAxis(value, axisDecimalsFor(value)), 0f, top + 8.dp.toPx(), labelColor)
 }
 
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMultiLine(
@@ -146,12 +150,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMultiLine(
     val minV = values.min()
     val maxV = values.max()
     val span = (maxV - minV).takeIf { it > 1e-9 } ?: 1.0
-    axisDecimals = when {
-        span < 0.2 -> 3
-        span < 2.0 -> 2
-        span < 50.0 -> 1
-        else -> 0
-    }
+    val decimals = axisDecimalsFor(span)
     val padEnd = 12.dp.toPx()
     val top = 10.dp.toPx()
     val bottom = size.height - 16.dp.toPx()
@@ -176,26 +175,35 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMultiLine(
     values.indices.forEach { i ->
         drawCircle(lineColor, radius = 3.dp.toPx(), center = point(i, values[i]))
     }
-    drawAxisText(formatAxis(maxV), 0f, top + 8.dp.toPx(), labelColor)
-    drawAxisText(formatAxis(minV), 0f, bottom, labelColor)
-    drawAxisText(formatAxis((maxV + minV) / 2), 0f, (top + bottom) / 2, labelColor)
+    drawAxisText(formatAxis(maxV, decimals), 0f, top + 8.dp.toPx(), labelColor)
+    drawAxisText(formatAxis(minV, decimals), 0f, bottom, labelColor)
+    drawAxisText(formatAxis((maxV + minV) / 2, decimals), 0f, (top + bottom) / 2, labelColor)
 }
 
+/**
+ * Date labels drawn under the chart at the same x as their points, so a label
+ * always sits under its own point. The first and last labels are kept inside
+ * the chart so they are never cut off.
+ */
 @Composable
-private fun AxisLabels(labels: List<String>, color: Color) {
+private fun AxisLabels(
+    labels: List<String>,
+    color: Color,
+    xFor: androidx.compose.ui.unit.Density.(index: Int, count: Int, width: Float) -> Float,
+) {
     if (labels.isEmpty()) return
-    Row(Modifier.fillMaxWidth().clearAndSetSemantics { }) {
-        labels.forEach { l ->
-            Text(
-                l,
-                fontSize = 12.sp,
-                color = color,
-                textAlign = TextAlign.Center,
-                maxLines = 1,
-                softWrap = false,
-                overflow = androidx.compose.ui.text.style.TextOverflow.Visible,
-                modifier = Modifier.weight(1f),
-            )
+    Canvas(Modifier.fillMaxWidth().height(18.dp).clearAndSetSemantics { }) {
+        val paint = android.graphics.Paint().apply {
+            this.color = color.toArgb()
+            textSize = 12.sp.toPx()
+            isAntiAlias = true
+        }
+        labels.forEachIndexed { i, label ->
+            if (label.isBlank()) return@forEachIndexed
+            val textWidth = paint.measureText(label)
+            val center = xFor(i, labels.size, size.width)
+            val x = (center - textWidth / 2).coerceIn(0f, (size.width - textWidth).coerceAtLeast(0f))
+            drawContext.canvas.nativeCanvas.drawText(label, x, 13.sp.toPx(), paint)
         }
     }
 }
@@ -214,6 +222,11 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawAxisText(
     drawContext.canvas.nativeCanvas.drawText(text, x, y, paint)
 }
 
-private var axisDecimals = 1
+private fun axisDecimalsFor(range: Double): Int = when {
+    range < 0.2 -> 3
+    range < 2.0 -> 2
+    range < 20.0 -> 1
+    else -> 0
+}
 
-private fun formatAxis(v: Double): String = String.format(Locale.getDefault(), "%.${axisDecimals}f", v)
+private fun formatAxis(v: Double, decimals: Int): String = String.format(Locale.getDefault(), "%.${decimals}f", v)

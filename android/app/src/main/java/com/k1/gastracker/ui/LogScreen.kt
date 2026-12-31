@@ -351,7 +351,10 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
         val source = editing ?: return@LaunchedEffect
         dateIso = source.date.toString()
         odometerText = source.odometer?.let { fieldNumber(it, 1) } ?: ""
-        distanceText = source.distance?.let { fieldNumber(it, 1) } ?: ""
+        val prevOdo = previousOdometerForDate(source.date, source.distanceUnit, state.refills - source)
+        distanceText = source.distance?.let { fieldNumber(it, 1) }
+            ?: source.odometer?.let { odo -> prevOdo?.takeIf { odo >= it }?.let { fieldNumber(odo - it, 1) } }
+            ?: ""
         volumeText = fieldNumber(source.volume, 3)
         costText = source.cost?.let { fieldNumber(it, 2) } ?: ""
         priceText = source.cost?.let { fieldNumber(it / source.volume, 3) } ?: ""
@@ -587,6 +590,13 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
+        if (priceLooksHigh) {
+            val suggested = fieldNumber(enteredPrice!! / 100.0, 3)
+            TextButton(onClick = {
+                priceText = suggested
+                recompute(FIELD_PRICE)
+            }) { Text(stringResource(R.string.price_use_suggested, suggested)) }
+        }
         OutlinedTextField(
             value = costText,
             onValueChange = {

@@ -202,7 +202,7 @@
     <string name="import_combined">Added %1$d fill-ups from the backup. %2$d were already here.</string>
     <string name="duplicate_title">Already logged?</string>
     <string name="duplicate_body">You already have a fill-up on %1$s with the same amount. Save this one too?</string>
-    <string name="price_looks_high">That looks like cents. Did you mean %1$s?</string>
+    <string name="price_looks_high">That looks like cents or pence. Did you mean %1$s?</string>
     <string name="unit_name_distance">Distance unit</string>
     <string name="unit_name_volume">Fuel amount unit</string>
     <string name="unit_name_currency">Currency</string>
@@ -222,4 +222,7 @@
     <string name="history_octane">Octane %1$s</string>
     <string name="edit_fillup_from">Edit fill-up from %1$s</string>
     <string name="delete_fillup_from">Delete fill-up from %1$s</string>
+    <string name="window_since">since %1$s · %2$s</string>
+    <string name="missed_in_period">A fill-up was marked as missed in this period, so spending here is lower than it really was.</string>
+    <string name="price_use_suggested">Use %1$s</string>
 </resources>

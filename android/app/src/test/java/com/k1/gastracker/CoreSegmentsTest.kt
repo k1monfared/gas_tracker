@@ -74,6 +74,29 @@ class CoreSegmentsTest {
     }
 
     @Test
+    fun twoFullTanksOnOneLongDayStaySeparate() {
+        val refills = listOf(
+            Refill(date = d("2026-04-01"), volume = 40.0, odometer = 1000.0),
+            Refill(date = d("2026-04-10"), volume = 45.05, odometer = 2097.0),
+            Refill(date = d("2026-04-10"), volume = 40.13, odometer = 1615.0),
+        )
+        val segments = economySegments(buildDataset(refills).samples)
+        assertEquals(listOf(6.5, 9.3), segments.map { Math.round(it.volumeL / it.distanceKm * 1000) / 10.0 })
+        assertEquals(listOf(1615.0, 2097.0), segments.map { it.endOdometerKm })
+    }
+
+    @Test
+    fun noProjectionWhenTheCarHasNotBeenFilledForMonths() {
+        val samples = listOf(
+            com.k1.gastracker.core.Sample(d("2026-07-30"), 40.0, 500.0, 60.0),
+            com.k1.gastracker.core.Sample(d("2026-08-19"), 40.0, 500.0, 60.0),
+        )
+        val result = com.k1.gastracker.core.recentWindow(samples, d("2026-12-31"), primaryDays = 90, expandedDays = 180)
+        assertEquals(2, result.nRefills)
+        assertEquals(false, result.canExtrapolate)
+    }
+
+    @Test
     fun mixedCurrenciesDoNotBreakPastAverage() {
         val refills = listOf(
             Refill(date = d("2026-03-01"), volume = 40.0, odometer = 1000.0, cost = 60.0, currency = "CAD"),

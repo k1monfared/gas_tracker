@@ -29,8 +29,7 @@ import com.k1.gastracker.core.fromKm
 import com.k1.gastracker.core.fromLiters
 import com.k1.gastracker.core.toKm
 import com.k1.gastracker.core.toLiters
-import com.k1.gastracker.core.buildDataset
-import com.k1.gastracker.core.economySegments
+import com.k1.gastracker.core.economyByRefill
 import java.time.LocalDate
 
 private sealed class HistoryItem {
@@ -61,10 +60,17 @@ fun HistoryScreen(state: UiState, actions: GasTrackerActions) {
         return
     }
 
-    val economyByRefill = remember(state.refills) { economyByEndDate(state.refills) }
+    val economyByRefill = remember(state.refills) { economyByRefill(state.refills) }
     val home = state.homeCurrency
     val rows = remember(state.refills, state.convertedCosts, home) {
-        val sorted = state.refills.sortedWith(compareByDescending<Refill> { it.date }.thenByDescending { it.odometer ?: 0.0 })
+        // Newest first; within a day, the fill-up logged last comes first.
+        val sorted = state.refills.withIndex()
+            .sortedWith(
+                compareByDescending<IndexedValue<Refill>> { it.value.date }
+                    .thenByDescending { it.value.odometer ?: 0.0 }
+                    .thenByDescending { it.index },
+            )
+            .map { it.value }
         val out = mutableListOf<HistoryItem>()
         sorted.groupBy { it.date.withDayOfMonth(1) }.forEach { (month, group) ->
             val amounts = group.map { homeAmount(it, state.convertedCosts, home) }
@@ -111,19 +117,6 @@ private fun homeAmount(refill: Refill, converted: Map<Refill, ConvertedCost>, ho
     val cost = refill.cost ?: return null
     if (refill.currency == home) return cost
     return (converted[refill] as? ConvertedCost.Ready)?.amount
-}
-
-private fun economyByEndDate(refills: List<Refill>): Map<Refill, Double> {
-    val neutral = refills.map { it.copy(currency = "XXX", cost = null, interpolateCost = false) }
-    val dataset = runCatching { buildDataset(neutral) }.getOrNull() ?: return emptyMap()
-    val byDate = economySegments(dataset.samples).associate { it.endDate to it.volumeL / it.distanceKm * 100.0 }
-    val out = mutableMapOf<Refill, Double>()
-    refills.groupBy { it.date }.forEach { (date, group) ->
-        val value = byDate[date] ?: return@forEach
-        val owner = group.filter { it.fullTank }.maxByOrNull { it.odometer ?: 0.0 } ?: return@forEach
-        out[owner] = value
-    }
-    return out
 }
 
 @Composable

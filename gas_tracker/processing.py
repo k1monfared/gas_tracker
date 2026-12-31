@@ -31,6 +31,7 @@ class Segment:
     volume_l: float
     cost: float | None
     fills: int
+    end_odometer_km: float | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -73,6 +74,7 @@ def economy_segments(samples: Sequence[Sample]) -> list[Segment]:
                         volume_l=sum(g.volume_l for g in group),
                         cost=None if any(c is None for c in costs) else sum(costs),
                         fills=len(group),
+                        end_odometer_km=s.odometer_km,
                     )
                 )
         group = []
@@ -150,23 +152,47 @@ def _merge_group(date: dt.date, group: list[Sample]) -> Sample:
     )
 
 
+SAME_DAY_SPLIT_KM = 100.0
+"""Two full tanks on one day count as separate tanks only this far apart."""
+
+
+def _split_at_last_full(date: dt.date, group: list[Sample]) -> list[Sample]:
+    last_full = max((i for i, s in enumerate(group) if s.full_tank), default=None)
+    if last_full is None or last_full == len(group) - 1:
+        return [_merge_group(date, group)]
+    return [_merge_group(date, group[: last_full + 1]), _merge_group(date, group[last_full + 1 :])]
+
+
 def merge_same_day(samples: Sequence[Sample]) -> list[Sample]:
-    """Merge fills logged on the same day, in the order they were logged.
+    """Merge fills logged on the same day.
 
     Fills up to and including the day's last full tank become one full-tank
-    sample. Partial fills logged after that full tank become a second, partial
-    sample on the same day, so their fuel counts toward the next full tank.
+    sample, and partial fills logged after it become a second, partial sample,
+    so their fuel counts toward the next full tank. A top-up straight after a
+    fill is folded into it this way.
+
+    When every fill that day has an odometer reading, fills are taken in
+    odometer order, and a full tank followed by another fill at least
+    SAME_DAY_SPLIT_KM further on closes its own tank. A long trip with two
+    fill-ups in one day then keeps one fuel-economy figure per tank.
     """
     ordered = sorted(samples, key=lambda s: s.date)
     merged: list[Sample] = []
     for date, group_iter in itertools.groupby(ordered, key=lambda s: s.date):
         group = list(group_iter)
-        last_full = max((i for i, s in enumerate(group) if s.full_tank), default=None)
-        if last_full is None or last_full == len(group) - 1:
-            merged.append(_merge_group(date, group))
+        if len(group) > 1 and all(s.odometer_km is not None for s in group):
+            group.sort(key=lambda s: s.odometer_km)
+            chunk: list[Sample] = []
+            for i, s in enumerate(group):
+                chunk.append(s)
+                nxt = group[i + 1] if i + 1 < len(group) else None
+                if s.full_tank and nxt is not None and nxt.odometer_km - s.odometer_km >= SAME_DAY_SPLIT_KM:
+                    merged.append(_merge_group(date, chunk))
+                    chunk = []
+            if chunk:
+                merged.extend(_split_at_last_full(date, chunk))
         else:
-            merged.append(_merge_group(date, group[: last_full + 1]))
-            merged.append(_merge_group(date, group[last_full + 1 :]))
+            merged.extend(_split_at_last_full(date, group))
     return merged
 
 

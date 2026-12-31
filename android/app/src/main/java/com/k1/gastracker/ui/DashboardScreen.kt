@@ -272,15 +272,32 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
                 )
             }
         }
+        if (ratioSamples.any { it.missedPrevious }) {
+            Text(
+                stringResource(R.string.missed_in_period),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             StatCard(
                 stringResource(R.string.dash_economy_period),
                 formatEconomy(ratios.lPer100Km, economyUnit),
                 Modifier.weight(1f),
             )
+            // Use the same basis as the spend and distance cards above, so the three always agree.
+            val costPerKm = when {
+                periodIndex == 2 && yearly.actualCost != null && (yearly.actualDistanceKm ?: 0.0) > 0 ->
+                    yearly.actualCost!! / yearly.actualDistanceKm!!
+                periodIndex != 2 && window.canExtrapolate && window.costPerDay != null && (window.distancePerDay ?: 0.0) > 0 ->
+                    window.costPerDay!! / window.distancePerDay!!
+                periodIndex != 2 && !window.canExtrapolate && window.totalCost != null && (window.totalDistanceKm ?: 0.0) > 0 ->
+                    window.totalCost!! / window.totalDistanceKm!!
+                else -> ratios.costPerKm
+            }
             StatCard(
                 stringResource(R.string.dash_cost_per_distance, distanceUnit.label),
-                formatCostPerDistance(ratios.costPerKm, chartCurrency, distanceUnit),
+                formatCostPerDistance(costPerKm, chartCurrency, distanceUnit),
                 Modifier.weight(1f),
             )
         }
@@ -352,13 +369,8 @@ private fun windowCaption(window: WindowResult, today: LocalDate, yearly: Boolea
     }
     val start = window.start ?: return stringResource(R.string.window_none_recent)
     val refills = if (window.nRefills == 1) stringResource(R.string.one_refill) else stringResource(R.string.n_refills, window.nRefills)
-    val days = ChronoUnit.DAYS.between(start, today).toInt() + 1
-    return when {
-        days == 1 -> stringResource(R.string.window_today, refills)
-        days <= 28 -> stringResource(R.string.window_last_days, days, refills)
-        days <= 90 -> stringResource(R.string.window_three_months, refills)
-        else -> stringResource(R.string.window_six_months, refills)
-    }
+    if (start == today) return stringResource(R.string.window_today, refills)
+    return stringResource(R.string.window_since, chartDateLabel(start), refills)
 }
 
 @Composable

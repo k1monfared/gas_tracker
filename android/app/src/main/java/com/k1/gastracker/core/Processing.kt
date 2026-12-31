@@ -21,6 +21,7 @@ data class Segment(
     val volumeL: Double,
     val cost: Double?,
     val fills: Int,
+    val endOdometerKm: Double? = null,
 )
 
 data class Dataset(val samples: List<Sample>) {
@@ -46,6 +47,7 @@ fun economySegments(samples: List<Sample>): List<Segment> {
                         volumeL = group.sumOf { it.volumeL },
                         cost = cost,
                         fills = group.size,
+                        endOdometerKm = s.odometerKm,
                     )
                 )
             }
@@ -119,18 +121,48 @@ private fun mergeGroup(date: LocalDate, group: List<Sample>): Sample {
     )
 }
 
+/** Two full tanks on one day count as separate tanks only this far apart. */
+const val SAME_DAY_SPLIT_KM = 100.0
+
+private fun splitAtLastFull(date: LocalDate, group: List<Sample>): List<Sample> {
+    val lastFull = group.indexOfLast { it.fullTank }
+    return if (lastFull == -1 || lastFull == group.size - 1) {
+        listOf(mergeGroup(date, group))
+    } else {
+        listOf(
+            mergeGroup(date, group.subList(0, lastFull + 1)),
+            mergeGroup(date, group.subList(lastFull + 1, group.size)),
+        )
+    }
+}
+
+/**
+ * Merge fills logged on the same day. Mirrors merge_same_day in the Python core:
+ * a top-up straight after a fill folds into it, partial fills after the day's last
+ * full tank count toward the next one, and when every fill has an odometer reading,
+ * a full tank followed by another fill at least [SAME_DAY_SPLIT_KM] further on
+ * closes its own tank.
+ */
 fun mergeSameDay(samples: List<Sample>): List<Sample> = samples
     .sortedBy { it.date }
     .groupBy { it.date }
     .flatMap { (date, group) ->
-        val lastFull = group.indexOfLast { it.fullTank }
-        if (lastFull == -1 || lastFull == group.size - 1) {
-            listOf(mergeGroup(date, group))
+        if (group.size > 1 && group.all { it.odometerKm != null }) {
+            val byOdo = group.sortedBy { it.odometerKm!! }
+            val out = mutableListOf<Sample>()
+            val chunk = mutableListOf<Sample>()
+            byOdo.forEachIndexed { i, s ->
+                chunk.add(s)
+                val next = byOdo.getOrNull(i + 1)
+                if (s.fullTank && next != null && next.odometerKm!! - s.odometerKm!! >= SAME_DAY_SPLIT_KM) {
+                    out.add(mergeGroup(date, chunk.toList()))
+                    chunk.clear()
+                }
+            }
+            if (chunk.isNotEmpty()) out.addAll(splitAtLastFull(date, chunk.toList()))
+            out
         } else {
-            listOf(
-                mergeGroup(date, group.subList(0, lastFull + 1)),
-                mergeGroup(date, group.subList(lastFull + 1, group.size)),
-            )
+            splitAtLastFull(date, group)
         }
     }
 
@@ -269,4 +301,27 @@ fun applyConvertedCost(refill: Refill, converted: ConvertedCost?, targetCurrency
             interpolateCost = false,
         )
     }
+}
+
+/**
+ * Fuel economy (L/100 km) for each full-tank fill-up that ends a valid segment,
+ * keyed by the fill-up itself. Costs and currencies are ignored, so mixed
+ * currencies never get in the way.
+ */
+fun economyByRefill(refills: List<Refill>): Map<Refill, Double> {
+    val neutral = refills.map { it.copy(currency = "XXX", cost = null, interpolateCost = false) }
+    val dataset = runCatching { buildDataset(neutral) }.getOrNull() ?: return emptyMap()
+    val fullByDate = refills.filter { it.fullTank }.groupBy { it.date }
+    val out = mutableMapOf<Refill, Double>()
+    for (segment in economySegments(dataset.samples)) {
+        val candidates = fullByDate[segment.endDate] ?: continue
+        val endOdo = segment.endOdometerKm
+        val owner = if (endOdo != null) {
+            candidates.firstOrNull { r -> r.odometer?.let { kotlin.math.abs(toKm(it, r.distanceUnit) - endOdo) < 1e-6 } == true }
+        } else {
+            null
+        } ?: candidates.lastOrNull { it !in out } ?: continue
+        out[owner] = segment.volumeL / segment.distanceKm * 100.0
+    }
+    return out
 }

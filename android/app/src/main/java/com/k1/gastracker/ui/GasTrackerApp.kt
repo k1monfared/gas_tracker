@@ -21,7 +21,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
-import androidx.compose.material3.ScrollableTabRow
+import androidx.compose.material3.TabRow
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -111,7 +115,8 @@ fun GasTrackerAppContent(state: UiState, actions: GasTrackerActions) {
 
     Scaffold(
         modifier = Modifier.fillMaxSize().imePadding(),
-        snackbarHost = { SnackbarHost(snackbar) },
+        // On the Log tab, keep messages above the fixed Save bar.
+        snackbarHost = { SnackbarHost(snackbar, Modifier.padding(bottom = if (tab == 0) 72.dp else 0.dp)) },
     ) { innerPadding ->
         Column(Modifier.padding(innerPadding)) {
             if (state.storageError != null) {
@@ -138,12 +143,31 @@ fun GasTrackerAppContent(state: UiState, actions: GasTrackerActions) {
                     onDismiss = actions::dismissStorageBanner,
                 )
             }
-            ScrollableTabRow(selectedTabIndex = tab, edgePadding = 0.dp) {
+            // All four tabs always fit on screen. At large text sizes the labels
+            // shrink just enough to fit instead of scrolling off the edge.
+            val tabStyle = MaterialTheme.typography.titleSmall
+            val measurer = rememberTextMeasurer()
+            val density = LocalDensity.current
+            val screenWidth = LocalConfiguration.current.screenWidthDp.dp
+            val labelSize = remember(tabs, screenWidth, density, tabStyle) {
+                val available = with(density) { (screenWidth / tabs.size - 24.dp).toPx() }
+                var size = tabStyle.fontSize
+                while (size.value > 9f &&
+                    tabs.any { measurer.measure(it, tabStyle.copy(fontSize = size), maxLines = 1, softWrap = false).size.width > available }
+                ) {
+                    size = (size.value - 0.5f).sp
+                }
+                size
+            }
+            TabRow(selectedTabIndex = tab) {
                 tabs.forEachIndexed { i, label ->
                     Tab(
                         selected = tab == i,
-                        onClick = { tab = i },
-                        text = { Text(label, maxLines = 1, softWrap = false) },
+                        onClick = {
+                            if (tab == 0 && i != 0 && state.editingRefill != null) actions.cancelEditing()
+                            tab = i
+                        },
+                        text = { Text(label, maxLines = 1, softWrap = false, style = tabStyle.copy(fontSize = labelSize)) },
                     )
                 }
             }

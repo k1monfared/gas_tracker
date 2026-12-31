@@ -11,6 +11,9 @@ DAYS_PER_MONTH = 28.0
 DAYS_PER_YEAR = 365.25
 MIN_RATE_REFILLS = 2
 MIN_RATE_COVERAGE_DAYS = 7
+STALE_AFTER_MIN_DAYS = 28
+"""No projection when the last fill-up is older than this, or than the span
+the rate is measured over, whichever is longer: the car may not be in use."""
 MIN_YEARLY_EXTRAPOLATION_DAYS = 28
 
 
@@ -107,7 +110,11 @@ def recent_window(
 
     coverage_days = _span_days(min(s.date for s in chosen), today)
     rate_days, rate_distance, rate_cost = _rate_basis(chosen)
-    can_extrapolate = len(chosen) >= MIN_RATE_REFILLS and rate_days >= MIN_RATE_COVERAGE_DAYS
+    days_since_last = (today - chosen[-1].date).days
+    stale = days_since_last > max(rate_days, STALE_AFTER_MIN_DAYS)
+    can_extrapolate = (
+        len(chosen) >= MIN_RATE_REFILLS and rate_days >= MIN_RATE_COVERAGE_DAYS and not stale
+    )
     distances = [s.distance_km for s in chosen if s.distance_km is not None]
     costs = [s.cost for s in chosen if s.cost is not None]
     total_distance = sum(distances) if distances else None

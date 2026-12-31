@@ -15,6 +15,7 @@ import com.k1.gastracker.core.Refill
 import com.k1.gastracker.core.VolumeUnit
 import com.k1.gastracker.core.buildDataset
 import com.k1.gastracker.core.classifyPhoto
+import com.k1.gastracker.core.economyByRefill
 import com.k1.gastracker.core.economySegments
 import com.k1.gastracker.core.extractOdometer
 import com.k1.gastracker.core.extractVolumeAndCost
@@ -70,13 +71,8 @@ data class UiMessage(val id: Long, val text: String, val undoDelete: Boolean = f
 
 data class PendingImport(val text: String, val incoming: Int, val current: Int)
 
-fun segmentLPer100For(refill: Refill, refills: List<Refill>): Double? {
-    if (!refill.fullTank) return null
-    val neutral = refills.map { it.copy(currency = "XXX", cost = null, interpolateCost = false) }
-    val dataset = runCatching { buildDataset(neutral) }.getOrNull() ?: return null
-    val segment = economySegments(dataset.samples).lastOrNull { it.endDate == refill.date } ?: return null
-    return segment.volumeL / segment.distanceKm * 100.0
-}
+fun segmentLPer100For(refill: Refill, refills: List<Refill>): Double? =
+    if (!refill.fullTank) null else economyByRefill(refills)[refill]
 
 class AppViewModel internal constructor(
     application: Application,
@@ -113,7 +109,8 @@ class AppViewModel internal constructor(
     }
 
     override fun setHomeCurrency(currency: String) {
-        _state.update { it.copy(homeCurrency = currency) }
+        // New fill-ups are usually paid in the home currency, so the log form follows it.
+        _state.update { it.copy(homeCurrency = currency, lastInputCurrency = if (it.editingRefill == null) currency else it.lastInputCurrency) }
         persistPrefs()
         refreshFx()
     }
