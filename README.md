@@ -6,28 +6,32 @@
 
 [Website](http://k1monfared.com/gas_tracker/) | [Download APK](https://github.com/k1monfared/gas_tracker/releases/latest) | [Changelog](CHANGELOG.md)
 
-**Status**: POC | **Version**: 0.3.0 | **License**: GPL-3.0 | **Min Android**: 10.0+
+**Status**: POC | **Version**: 0.4.0 | **License**: GPL-3.0 | **Min Android**: 10.0+
 
 ---
 
 ## What is Gas Tracker?
 
-Gas Tracker is a simple, private Android app for tracking how much fuel your car uses and how much it costs. It assumes you fill the tank at every refill, so efficiency and cost-per-distance calculations are straightforward.
+Gas Tracker is a simple, private Android app for tracking how much fuel your car uses and how much it costs. Log each fill-up in a few seconds; the app works out fuel economy per tank, what you spend per week, month and year, and what driving costs you per km or mile. Partial fills and forgotten fill-ups are handled without spoiling your averages.
 
 All data stays on your device and the app works fully offline. There are no ads and no accounts. Two optional cloud touches, both avoidable:
 
-- Currency conversion rates are fetched from frankfurter.dev only when you log a refill in a currency other than your home currency, and cached locally.
+- Currency conversion rates are fetched from frankfurter.dev only when you log a fill-up in a currency other than your home currency, and cached locally.
 - Android's automatic cloud backup can include your refill history, settings, and cached rates. This follows your device's backup setting, so you can turn it off entirely in Android's backup settings. Receipt photos are never backed up.
 
 ---
 
 ## Features
 
-### Manual or odometer entry
+### Logging a fill-up
 
-- Enter distance driven since the last refill, or just type the current odometer reading and let the app compute the distance.
-- Volume, cost, date, octane, and station fields.
-- Remembers your preferred distance, volume, and currency units.
+- Type the odometer reading and the distance since the last fill-up is filled in, or type a trip reading instead.
+- Enter any two of fuel amount, price per unit and total paid; the third is worked out.
+- Mark a partial fill ("Filled the tank" off): its fuel counts toward the next full tank.
+- Mark a forgotten fill-up ("I forgot to log a fill-up before this one"): that stretch is left out of fuel economy.
+- Recent stations are one tap away; octane and a note are under "More details".
+- Warnings for an unusually high or low consumption, a likely duplicate, and a price typed in cents or pence (with a one-tap fix).
+- Units follow your phone's region on first run (km or miles, litres or US gallons, currency), and can be changed any time.
 
 ### Photo / OCR entry
 
@@ -39,11 +43,13 @@ All data stays on your device and the app works fully offline. There are no ads 
 
 ### Dashboard and history
 
-- Dashboard with recent metrics: cost per period, efficiency (L/100 km and MPG), average price per liter, and more.
-- Ratios only combine values that are actually known: efficiency uses fuel paired with a known distance, average price per liter is computed over priced refills only, and cost per km uses refills that have both cost and distance. Sparse history does not invent a monthly or yearly run rate.
-- History list with edit and delete, plus JSON export and import in Settings.
-- Foreign costs are converted to your home currency using ECB reference rates cached locally. Missing rates stay blank instead of being estimated.
-- Refill history is versioned JSON with a backup copy. A damaged file is never treated as an empty log.
+- Fuel economy all time and per tank, in L/100 km, km/L, mpg (US) or mpg (UK).
+- Weekly, monthly and yearly spend and distance, projected from recent fill-ups when there are enough, with the real totals otherwise. The caption says exactly which fill-ups it is based on. Cost per km or mile always matches the spend and distance shown beside it.
+- Charts of cost per month, fuel economy per tank and price per unit.
+- History grouped by month, with each month's spend, the tank's fuel economy, partial and missed tags, and Edit and Delete on every row. Delete can be undone.
+- Backup to a JSON file, restore that either adds the backup to your history or replaces it, and export to a spreadsheet (CSV) with trip distance and L/100 km per tank.
+- Foreign costs are converted to your home currency using ECB reference rates cached locally, and the rate used is shown. Missing rates stay blank instead of being estimated.
+- Fill-up history is versioned JSON with a backup copy. A damaged file is never treated as an empty log.
 
 ---
 
@@ -67,25 +73,16 @@ For automatic updates, point [Obtainium](https://github.com/ImranR98/Obtainium) 
 
 ## Known issues and to do
 
-Decided 2026-08-24 after the v0.3.0 review. Decision rationale lives in `readme.log`.
+Fixed in v0.4.0 from the v0.3.0 list: a failed import is now reported as a failure; the FX refresh is guarded against errors; window captions use string resources.
 
-Critical, accepted for now:
+Still open:
 
-- A failed import is reported as success: importing a corrupt file with previously loaded history shows "Imported N refill(s)" with the old count, and shows nothing at all on first launch. Data is never written on a failed import. Explicitly accepted.
-- The FX refresh path runs without an exception guard. A disk error, or a rename race during rapid currency switching, can crash the app and leave the loading indicator stuck. Explicitly accepted.
-- OCR is not doing its work. Tesseract accuracy on real pump, odometer, and receipt photos is inadequate, so photo entry is unreliable in practice. An LLM-based replacement will be tested before further investment in OCR heuristics.
-- Stored photo drafts are the only surviving copy of the photo and are capped at 1600 px JPEG quality 85. Analyze the fidelity tradeoff.
-- The empty-window case reports 90 days (the expanded window consulted) on both cores. Analyze which value is most meaningful to report there.
-
-Smaller items:
-
-- Dead code: `pendingVolume` in the log form, unused window-caption string resources, unreachable `Missing` branches in `RefillStore`.
-- Window captions ("last N days") are hardcoded English even though equivalent string resources exist.
+- OCR is not doing its work. Tesseract accuracy on real pump, odometer, and receipt photos is inadequate, so photo entry is unreliable in practice and is marked experimental in the app. An LLM-based replacement will be tested before further investment in OCR heuristics.
+- Stored photo drafts are the only surviving copy of the photo and are capped at 1600 px JPEG quality 85.
+- One car only.
 - `TessdataInstaller` first-run race: two overlapping first OCR runs share a temp path and can publish a truncated model.
-- Test gaps: failed import with previously good history, direct coverage of the priced-only average price, `canExtrapolate` boundary values (exactly 2 refills, exactly 7 days, the 28-day yearly threshold).
 - Export, import, and history load run on the main thread. Files are small, so this is a convention note.
-
-Decided against for now: a per-call cap on FX rate fetches.
+- Simulated-user findings not yet addressed are listed in `sim/rounds/r3/issues.json` (see "Testing with simulated users" below).
 
 ---
 
@@ -98,7 +95,7 @@ The project has two mirrored cores:
 - `gas_tracker/`: Python reference implementation and tests.
 - `android/app/src/main/java/com/k1/gastracker/core/`: Kotlin port used by the Android app.
 
-Both cores implement the same processing pipeline: canonicalize units, merge same-day refills, interpolate missing distances, compute windowed metrics, and convert costs via cached FX rates. Shared numeric cases live in `tests/fixtures/core_cases.json`.
+Both cores implement the same processing pipeline: canonicalize units, merge same-day fill-ups, work out distances from odometer readings, interpolate missing distances (marking them as estimated), split fill-ups into full-tank segments for fuel economy, compute windowed metrics, and convert costs via cached FX rates. Shared numeric cases live in `tests/fixtures/core_cases.json`.
 
 The Android UI is built with Jetpack Compose. State is held in `AppViewModel` and persisted with:
 
@@ -142,6 +139,15 @@ Android (from `android/`, JDK 21):
 ```
 
 Use JDK 17 or 21 to run Gradle, not Android Studio's bundled JBR 25. CI pins Temurin 21.
+
+### Testing with simulated users
+
+`sim/` holds a test rig that drives the real app screens (Robolectric, JVM only) from JSON scripts, and records what a screen reader would announce after every step plus screenshots. Personas in `sim/personas.json` each write a script for what they want to do (Pass A), the rig runs it, and they review the transcript and screenshots in character (Pass B). The method is in `sim/AGENT-BRIEF.md`.
+
+- Scripts: `sim/rounds/<round>/scripts/*.json`. Seed histories: `sim/fixtures/` (generated by `python3 sim/make_fixtures.py`).
+- To run a round on GitHub Actions, edit `sim/run-request.json` (`scripts`, `out`, `label`) and push. The "Simulated users" workflow runs each script and commits the transcripts and screenshots to `out`.
+- To run locally (needs the Android SDK), from `android/`, with absolute paths: `./gradlew :app:testDebugUnitTest --tests 'com.k1.gastracker.sim.SimRunTest' -Psim.dir=$PWD/../sim/rounds/r3/scripts -Psim.out=$PWD/../sim/rounds/r3/out -Psim.fixtures=$PWD/../sim/fixtures`. Without `-Psim.dir` the regular test run skips the rig.
+- Each round's feedback is in `out/<persona>/feedback.md`, and all issues of a round are in `sim/rounds/<round>/issues.json`.
 
 Debug APK output:
 
