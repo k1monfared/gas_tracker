@@ -59,7 +59,8 @@ class ScreenTest {
     fun logSaveButtonIsShown() {
         rule.setContent { MaterialTheme { LogScreen(UiState(), actions) } }
         rule.onNodeWithText("Fuel amount").assertIsDisplayed()
-        rule.onNodeWithText("Save fill-up").performScrollTo().assertIsDisplayed()
+        // The save button sits in a fixed bar under the form, so it is on screen without scrolling.
+        rule.onNodeWithText("Save fill-up").assertIsDisplayed()
     }
 
     @Test
