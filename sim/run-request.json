@@ -1,1 +1,1 @@
-{"scripts": "sim/rounds/r1/scripts", "out": "sim/rounds/r1/out", "label": "round 1, 10 simulated users", "attempt": 1}
+{"scripts": "sim/rounds/r2/scripts", "out": "sim/rounds/r2/out", "label": "round 2, round 1 scripts replayed on the fixed build plus a tour", "attempt": 1}

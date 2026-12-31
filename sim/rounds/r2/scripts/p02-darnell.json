@@ -1,0 +1,192 @@
+{
+ "id": "p02-darnell",
+ "persona": "Darnell, 41, Ohio electrician, just installed the app, miles/US gallons/dollars, thinks in mpg, impatient with setup.",
+ "setup": {
+  "firstRunDone": false,
+  "locale": "en-US"
+ },
+ "steps": [
+  {
+   "do": "note",
+   "note": "Just installed this. At the pump at the Speedway, F-150. Don't want to read a manual. Let's go."
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Welcome thing. mi, gal, USD, mpg (US). That's already what I use. Just hit the button."
+  },
+  {
+   "do": "tap",
+   "target": "Save and start"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Odometer reads 87,412. Pump says 19.842 gallons, $59.33."
+  },
+  {
+   "do": "fill",
+   "target": "Odometer",
+   "text": "87412"
+  },
+  {
+   "do": "fill",
+   "target": "Fuel amount",
+   "text": "19.842"
+  },
+  {
+   "do": "fill",
+   "target": "Total paid",
+   "text": "59.33"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "It figured out the price per gallon. Should be about $2.99, which is what the sign says."
+  },
+  {
+   "do": "tap",
+   "target": "Save fill-up"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "OK did that work? What does it say?"
+  },
+  {
+   "do": "tap",
+   "target": "Dashboard"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "First fill-up so I don't expect mpg yet. Does it at least tell me what it needs, or just a bunch of dashes?"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "History"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Wait. I write the odometer on my receipts for work mileage. Last Monday's receipt is in the truck: 87,061 miles, 21.317 gallons, $65.23. If I put that in I should get my mpg right away."
+  },
+  {
+   "do": "tap",
+   "target": "Log"
+  },
+  {
+   "do": "tap",
+   "target": "Date"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "December 21"
+  },
+  {
+   "do": "tap",
+   "target": "OK"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "fill",
+   "target": "Odometer",
+   "text": "87061"
+  },
+  {
+   "do": "fill",
+   "target": "Fuel amount",
+   "text": "21.317"
+  },
+  {
+   "do": "fill",
+   "target": "Total paid",
+   "text": "65.23"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Hope it doesn't yell at me because the odometer is lower than the one I just put in. It's an older date."
+  },
+  {
+   "do": "tap",
+   "target": "Save fill-up"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Dashboard"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "351 miles on 19.842 gallons should be about 17.7 mpg. Let's see if it says that."
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "History"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Both should be there, Monday's below today's, and today's should show the mpg."
+  },
+  {
+   "do": "tap",
+   "target": "Settings"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "That's enough. If it shows mpg I'll keep using it."
+  }
+ ]
+}
