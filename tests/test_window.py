@@ -91,9 +91,9 @@ def test_yearly_view_extrapolates():
     assert view.n_refills == 2
     assert view.actual_cost == 160
     assert view.actual_distance_km == 1000
-    coverage = (today - dt.date(2026, 7, 21)).days + 1
-    assert view.extrapolated_cost == 160 / coverage * view.period_days
-    assert view.extrapolated_distance_km == 1000 / coverage * view.period_days
+    span = (dt.date(2026, 8, 21) - dt.date(2026, 7, 21)).days
+    assert view.extrapolated_cost == 80 / span * view.period_days
+    assert view.extrapolated_distance_km == 500 / span * view.period_days
 
 
 def test_yearly_view_empty():
@@ -148,3 +148,16 @@ def test_negative_octane_rejected():
         assert False
     except ValueError:
         pass
+
+
+def test_rate_ignores_the_first_fill_in_view():
+    today = dt.date(2026, 8, 30)
+    samples = [
+        s("2026-08-01", 40, 500, 80),
+        s("2026-08-11", 40, 500, 80),
+        s("2026-08-21", 40, 500, 80),
+    ]
+    result = recent_window(samples, today)
+    assert result.can_extrapolate
+    assert result.distance_per_day == 50.0
+    assert result.cost_per_day == 8.0

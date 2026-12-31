@@ -19,6 +19,7 @@ class Sample:
     interpolate_cost: bool = True
     full_tank: bool = True
     missed_previous: bool = False
+    distance_estimated: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,8 +49,8 @@ def economy_segments(samples: Sequence[Sample]) -> list[Segment]:
 
     A segment ends at a full tank and holds every fill since the previous full
     tank. Its fuel was burnt over its distance. A segment is skipped when any
-    distance in it is unknown, its distance is zero, or one of its fills says the
-    fill before it was never logged.
+    distance in it is unknown or was estimated by interpolation, its distance is
+    zero, or one of its fills says the fill before it was never logged.
     """
     segments: list[Segment] = []
     group: list[Sample] = []
@@ -57,7 +58,10 @@ def economy_segments(samples: Sequence[Sample]) -> list[Segment]:
         group.append(s)
         if not s.full_tank:
             continue
-        valid = all(g.distance_km is not None for g in group) and not any(g.missed_previous for g in group)
+        valid = (
+            all(g.distance_km is not None and not g.distance_estimated for g in group)
+            and not any(g.missed_previous for g in group)
+        )
         if valid:
             distance = sum(g.distance_km for g in group)
             if distance > 0:
@@ -119,38 +123,50 @@ def _distances_from_odometer(samples: list[Sample]) -> list[Sample]:
     return out
 
 
+def _merge_group(date: dt.date, group: list[Sample]) -> Sample:
+    currencies = {s.currency for s in group}
+    if len(currencies) > 1:
+        raise ValueError(f"mixed currencies on {date}: {sorted(currencies)}")
+
+    def coalesce(field: str) -> float | None:
+        values = [getattr(s, field) for s in group]
+        if any(v is None for v in values):
+            return None
+        return sum(values)
+
+    odometers = [s.odometer_km for s in group if s.odometer_km is not None]
+    merged_odometer = max(odometers) if odometers else None
+    merged_distance = None if merged_odometer is not None else coalesce("distance_km")
+    return Sample(
+        date=date,
+        volume_l=sum(s.volume_l for s in group),
+        distance_km=merged_distance,
+        cost=coalesce("cost"),
+        currency=currencies.pop(),
+        odometer_km=merged_odometer,
+        interpolate_cost=all(s.interpolate_cost for s in group),
+        full_tank=any(s.full_tank for s in group),
+        missed_previous=any(s.missed_previous for s in group),
+    )
+
+
 def merge_same_day(samples: Sequence[Sample]) -> list[Sample]:
+    """Merge fills logged on the same day, in the order they were logged.
+
+    Fills up to and including the day's last full tank become one full-tank
+    sample. Partial fills logged after that full tank become a second, partial
+    sample on the same day, so their fuel counts toward the next full tank.
+    """
     ordered = sorted(samples, key=lambda s: s.date)
     merged: list[Sample] = []
     for date, group_iter in itertools.groupby(ordered, key=lambda s: s.date):
         group = list(group_iter)
-        currencies = {s.currency for s in group}
-        if len(currencies) > 1:
-            raise ValueError(f"mixed currencies on {date}: {sorted(currencies)}")
-
-        def coalesce(field: str) -> float | None:
-            values = [getattr(s, field) for s in group]
-            if any(v is None for v in values):
-                return None
-            return sum(values)
-
-        odometers = [s.odometer_km for s in group if s.odometer_km is not None]
-        merged_odometer = max(odometers) if odometers else None
-        merged_distance = None if merged_odometer is not None else coalesce("distance_km")
-
-        merged.append(
-            Sample(
-                date=date,
-                volume_l=sum(s.volume_l for s in group),
-                distance_km=merged_distance,
-                cost=coalesce("cost"),
-                currency=currencies.pop(),
-                odometer_km=merged_odometer,
-                interpolate_cost=all(s.interpolate_cost for s in group),
-                full_tank=any(s.full_tank for s in group),
-                missed_previous=any(s.missed_previous for s in group),
-            )
-        )
+        last_full = max((i for i, s in enumerate(group) if s.full_tank), default=None)
+        if last_full is None or last_full == len(group) - 1:
+            merged.append(_merge_group(date, group))
+        else:
+            merged.append(_merge_group(date, group[: last_full + 1]))
+            merged.append(_merge_group(date, group[last_full + 1 :]))
     return merged
 
 
@@ -178,7 +194,11 @@ def _interpolate_distances(samples: list[Sample]) -> list[Sample]:
         else:
             distances.append(c - prev)
             prev = c
-    return [replace(s, distance_km=d) for s, d in zip(samples, distances)]
+    out: list[Sample] = []
+    for s, d in zip(samples, distances):
+        changed = d is not None and (s.distance_km is None or abs(d - s.distance_km) > 1e-9)
+        out.append(replace(s, distance_km=d, distance_estimated=s.distance_estimated or changed))
+    return out
 
 
 def _interpolate_costs(samples: list[Sample]) -> list[Sample]:
@@ -222,7 +242,8 @@ def build_dataset(refills: Iterable[Refill]) -> Dataset:
 
 def past_average_efficiency(refills: Iterable[Refill]) -> float | None:
     """Mean L/100 km over full-tank segments, used to flag implausible new entries."""
-    segments = economy_segments(build_dataset(refills).samples)
+    neutral = [replace(r, currency="XXX", cost=None, interpolate_cost=False) for r in refills]
+    segments = economy_segments(build_dataset(neutral).samples)
     if not segments:
         return None
     return sum(g.volume_l / g.distance_km * 100.0 for g in segments) / len(segments)

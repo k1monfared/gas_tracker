@@ -43,6 +43,19 @@ data class YearlyView(
 private fun spanDays(start: LocalDate, end: LocalDate): Int =
     maxOf(ChronoUnit.DAYS.between(start, end).toInt() + 1, 1)
 
+private data class RateBasis(val days: Int, val distance: Double?, val cost: Double?)
+
+private fun rateBasis(samples: List<Sample>): RateBasis {
+    if (samples.size < 2) return RateBasis(0, null, null)
+    val later = samples.drop(1)
+    val days = ChronoUnit.DAYS.between(samples.first().date, samples.last().date).toInt()
+    val distances = later.mapNotNull { it.distanceKm }
+    val distance = if (distances.size == later.size) distances.sum() else null
+    val costs = later.mapNotNull { it.cost }
+    val cost = if (costs.size == later.size) costs.sum() else null
+    return RateBasis(days, distance, cost)
+}
+
 fun recentWindow(
     samples: List<Sample>,
     today: LocalDate,
@@ -85,7 +98,8 @@ fun recentWindow(
     }
 
     val coverageDays = spanDays(chosen.minOf { it.date }, today)
-    val canExtrapolate = chosen.size >= MIN_RATE_REFILLS && coverageDays >= MIN_RATE_COVERAGE_DAYS
+    val basis = rateBasis(chosen)
+    val canExtrapolate = chosen.size >= MIN_RATE_REFILLS && basis.days >= MIN_RATE_COVERAGE_DAYS
     val distances = chosen.mapNotNull { it.distanceKm }
     val costs = chosen.mapNotNull { it.cost }
     val totalDistance = if (distances.isEmpty()) null else distances.sum()
@@ -98,8 +112,8 @@ fun recentWindow(
         totalDistanceKm = totalDistance,
         totalVolumeL = chosen.sumOf { it.volumeL },
         totalCost = totalCost,
-        distancePerDay = if (totalDistance != null && canExtrapolate) totalDistance / coverageDays else null,
-        costPerDay = if (totalCost != null && canExtrapolate) totalCost / coverageDays else null,
+        distancePerDay = if (basis.distance != null && canExtrapolate) basis.distance / basis.days else null,
+        costPerDay = if (basis.cost != null && canExtrapolate) basis.cost / basis.days else null,
         coverageDays = coverageDays,
         canExtrapolate = canExtrapolate,
     )
@@ -147,17 +161,17 @@ fun yearlyView(
     val costs = inYear.mapNotNull { it.cost }
     val totalDistance = if (distances.isEmpty()) null else distances.sum()
     val totalCost = if (costs.isEmpty()) null else costs.sum()
-    val coverageDays = spanDays(inYear.minOf { it.date }, today)
-    val canExtrapolate = inYear.size >= MIN_RATE_REFILLS && coverageDays >= MIN_YEARLY_EXTRAPOLATION_DAYS
+    val basis = rateBasis(inYear)
+    val canExtrapolate = inYear.size >= MIN_RATE_REFILLS && basis.days >= MIN_YEARLY_EXTRAPOLATION_DAYS
 
     return YearlyView(
         periodDays = yearDays,
         nRefills = inYear.size,
         actualCost = totalCost,
         actualDistanceKm = totalDistance,
-        extrapolatedCost = if (canExtrapolate) flowValue(totalCost?.div(coverageDays), yearDays.toDouble()) else null,
+        extrapolatedCost = if (canExtrapolate) flowValue(basis.cost?.div(basis.days), yearDays.toDouble()) else null,
         extrapolatedDistanceKm = if (canExtrapolate) {
-            flowValue(totalDistance?.div(coverageDays), yearDays.toDouble())
+            flowValue(basis.distance?.div(basis.days), yearDays.toDouble())
         } else {
             null
         },

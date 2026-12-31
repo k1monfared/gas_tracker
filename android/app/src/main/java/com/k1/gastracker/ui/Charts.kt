@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
@@ -145,6 +146,12 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMultiLine(
     val minV = values.min()
     val maxV = values.max()
     val span = (maxV - minV).takeIf { it > 1e-9 } ?: 1.0
+    axisDecimals = when {
+        span < 0.2 -> 3
+        span < 2.0 -> 2
+        span < 50.0 -> 1
+        else -> 0
+    }
     val padEnd = 12.dp.toPx()
     val top = 10.dp.toPx()
     val bottom = size.height - 16.dp.toPx()
@@ -177,7 +184,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMultiLine(
 @Composable
 private fun AxisLabels(labels: List<String>, color: Color) {
     if (labels.isEmpty()) return
-    Row(Modifier.fillMaxWidth()) {
+    Row(Modifier.fillMaxWidth().clearAndSetSemantics { }) {
         labels.forEach { l ->
             Text(
                 l,
@@ -185,6 +192,8 @@ private fun AxisLabels(labels: List<String>, color: Color) {
                 color = color,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
+                softWrap = false,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Visible,
                 modifier = Modifier.weight(1f),
             )
         }
@@ -205,4 +214,6 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawAxisText(
     drawContext.canvas.nativeCanvas.drawText(text, x, y, paint)
 }
 
-private fun formatAxis(v: Double): String = String.format(Locale.US, "%.1f", v)
+private var axisDecimals = 1
+
+private fun formatAxis(v: Double): String = String.format(Locale.getDefault(), "%.${axisDecimals}f", v)

@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -63,8 +64,8 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
         stringResource(R.string.period_monthly),
         stringResource(R.string.period_yearly),
     )
-    val distanceUnit = state.lastDistanceUnit
-    val volumeUnit = state.lastVolumeUnit
+    val distanceUnit = state.displayDistanceUnit
+    val volumeUnit = state.displayVolumeUnit
     val economyUnit = state.economyUnit
 
     var chartCurrency by rememberSaveable { mutableStateOf(state.homeCurrency) }
@@ -86,7 +87,9 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
     val periodLabel = periodLabels[periodIndex]
     val periodDays = PERIOD_DAYS[periodIndex]
 
-    val window = remember(dataset, today) { recentWindow(dataset.samples, today) }
+    val window = remember(dataset, today, periodIndex) {
+        recentWindow(dataset.samples, today, primaryDays = if (periodIndex == 0) 28 else 90, expandedDays = 180)
+    }
     val ratioSamples = remember(dataset, today, periodIndex) {
         if (periodIndex == 2) {
             val cutoff = today.minusDays(364)
@@ -148,12 +151,13 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
                 options = SUPPORTED_CURRENCIES,
                 label = { it },
                 onSelect = { chartCurrency = it },
+                name = stringResource(R.string.dash_currency),
             )
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             StatCard(
-                stringResource(R.string.dash_economy),
+                stringResource(R.string.dash_economy_all),
                 formatEconomy(allTime.lPer100Km, economyUnit),
                 Modifier.weight(1f),
             )
@@ -191,31 +195,19 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
             }
         }
         Text(
-            stringResource(R.string.based_on, windowCaption(window, today, periodIndex == 2)),
+            stringResource(R.string.based_on, windowCaption(window, today, periodIndex == 2, yearly.nRefills)),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
         if (periodIndex == 2) {
+            val firstInYear = dataset.samples.filter { it.date >= today.minusDays(364) }.minOfOrNull { it.date }
+            val fullYear = firstInYear != null && ChronoUnit.DAYS.between(firstInYear, today) >= 330
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatCard(
-                    stringResource(R.string.yearly_average_spend),
-                    formatMoney(yearly.extrapolatedCost, chartCurrency),
-                    Modifier.weight(1f),
-                    estimated = yearly.extrapolatedCost != null,
-                )
                 StatCard(
                     stringResource(R.string.past_year_spend),
                     formatMoney(yearly.actualCost, chartCurrency),
                     Modifier.weight(1f),
-                )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatCard(
-                    stringResource(R.string.yearly_average_distance),
-                    formatDistance(yearly.extrapolatedDistanceKm, distanceUnit),
-                    Modifier.weight(1f),
-                    estimated = yearly.extrapolatedDistanceKm != null,
                 )
                 StatCard(
                     stringResource(R.string.past_year_distance),
@@ -223,7 +215,23 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
                     Modifier.weight(1f),
                 )
             }
-            if (yearly.extrapolatedCost == null && yearly.nRefills > 0) {
+            if (!fullYear && yearly.extrapolatedCost != null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    StatCard(
+                        stringResource(R.string.yearly_average_spend),
+                        formatMoney(yearly.extrapolatedCost, chartCurrency),
+                        Modifier.weight(1f),
+                        estimated = true,
+                    )
+                    StatCard(
+                        stringResource(R.string.yearly_average_distance),
+                        formatDistance(yearly.extrapolatedDistanceKm, distanceUnit),
+                        Modifier.weight(1f),
+                        estimated = yearly.extrapolatedDistanceKm != null,
+                    )
+                }
+            }
+            if (yearly.extrapolatedCost == null && yearly.nRefills > 0 && !fullYear) {
                 Text(
                     stringResource(R.string.too_little_history, periodLabel.lowercase(Locale.getDefault())),
                     style = MaterialTheme.typography.bodySmall,
@@ -266,7 +274,7 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             StatCard(
-                stringResource(R.string.dash_economy),
+                stringResource(R.string.dash_economy_period),
                 formatEconomy(ratios.lPer100Km, economyUnit),
                 Modifier.weight(1f),
             )
@@ -281,7 +289,7 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
         ChartSection(title = stringResource(R.string.cost_per_month_chart) + " ($chartCurrency)") {
             LineChart(
                 values = monthly.map { it.cost ?: 0.0 },
-                labels = monthly.map { monthShort(it.start) },
+                labels = sparseLabels(monthly.map { monthShort(it.start) }),
                 modifier = Modifier.fillMaxWidth().height(180.dp),
                 padStart = 32.dp,
                 contentDescription = stringResource(
@@ -293,12 +301,12 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
             )
         }
 
-        val economyRecent = economyPoints.takeLast(12)
+        val economyRecent = economyPoints.takeLast(26)
         val economyValues = economyRecent.map { economyFromLPer100Km(it.lPer100Km, economyUnit) }
         ChartSection(title = stringResource(R.string.dash_economy_chart, economyUnit.label)) {
             LineChart(
                 values = economyValues,
-                labels = economyRecent.map { dayShort(it.date) },
+                labels = sparseLabels(economyRecent.map { chartDateLabel(it.date) }, 4),
                 modifier = Modifier.fillMaxWidth().height(180.dp),
                 padStart = 32.dp,
                 emptyLabel = stringResource(R.string.no_distance_data),
@@ -311,12 +319,12 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
             )
         }
 
-        val prices = priceSeries(dataset).takeLast(12)
+        val prices = priceSeries(dataset).takeLast(26)
         val priceTitle = stringResource(R.string.dash_price_chart, volumeUnit.label, chartCurrency)
         ChartSection(title = priceTitle) {
             LineChart(
                 values = prices.map { pricePerUnitFromLiters(it.pricePerLiter, volumeUnit) },
-                labels = prices.map { dayShort(it.date) },
+                labels = sparseLabels(prices.map { chartDateLabel(it.date) }, 4),
                 modifier = Modifier.fillMaxWidth().height(180.dp),
                 padStart = 32.dp,
                 emptyLabel = stringResource(R.string.no_cost_data),
@@ -334,18 +342,22 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
 private fun monthShort(date: LocalDate): String =
     date.month.getDisplayName(java.time.format.TextStyle.SHORT, Locale.getDefault())
 
-private fun dayShort(date: LocalDate): String = "${date.monthValue}/${date.dayOfMonth}"
 
 @Composable
-private fun windowCaption(window: WindowResult, today: LocalDate, yearly: Boolean): String {
-    val start = window.start ?: return stringResource(R.string.window_no_data)
+private fun windowCaption(window: WindowResult, today: LocalDate, yearly: Boolean, yearlyCount: Int): String {
+    if (yearly) {
+        if (yearlyCount == 0) return stringResource(R.string.window_none_year)
+        val count = if (yearlyCount == 1) stringResource(R.string.one_refill) else stringResource(R.string.n_refills, yearlyCount)
+        return stringResource(R.string.window_last_year, count)
+    }
+    val start = window.start ?: return stringResource(R.string.window_none_recent)
     val refills = if (window.nRefills == 1) stringResource(R.string.one_refill) else stringResource(R.string.n_refills, window.nRefills)
-    if (yearly) return stringResource(R.string.window_last_year, refills)
     val days = ChronoUnit.DAYS.between(start, today).toInt() + 1
     return when {
+        days == 1 -> stringResource(R.string.window_today, refills)
         days <= 28 -> stringResource(R.string.window_last_days, days, refills)
         days <= 90 -> stringResource(R.string.window_three_months, refills)
-        else -> stringResource(R.string.window_last_year, refills)
+        else -> stringResource(R.string.window_six_months, refills)
     }
 }
 
@@ -374,10 +386,13 @@ private fun StatCard(
         if (estimated) append(", estimated")
         caption?.let { append(", ").append(it) }
     }
-    Card(modifier.semantics(mergeDescendants = true) { contentDescription = description }) {
+    Card(modifier.clearAndSetSemantics { contentDescription = description }) {
         Column(Modifier.padding(12.dp)) {
             Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(value, style = MaterialTheme.typography.titleMedium)
+            Text(
+                if (value == "-") stringResource(R.string.not_enough_data) else value,
+                style = if (value == "-") MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleMedium,
+            )
             if (estimated && value != "-") {
                 Text(
                     stringResource(R.string.metric_estimated),

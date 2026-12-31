@@ -3,7 +3,7 @@
   {
    "daysAgo": 360,
    "volume": 11.84,
-   "cost": 10.72,
+   "cost": 40.59,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -13,7 +13,7 @@
   {
    "daysAgo": 348,
    "volume": 13.56,
-   "cost": 11.74,
+   "cost": 44.45,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -23,7 +23,7 @@
   {
    "daysAgo": 337,
    "volume": 13.3,
-   "cost": 12.56,
+   "cost": 47.53,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -33,7 +33,7 @@
   {
    "daysAgo": 322,
    "volume": 13.63,
-   "cost": 13.08,
+   "cost": 49.51,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -43,7 +43,7 @@
   {
    "daysAgo": 308,
    "volume": 11.78,
-   "cost": 10.7,
+   "cost": 40.49,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -53,7 +53,7 @@
   {
    "daysAgo": 294,
    "volume": 14.65,
-   "cost": 14.22,
+   "cost": 53.84,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -63,7 +63,7 @@
   {
    "daysAgo": 283,
    "volume": 15.87,
-   "cost": 14.19,
+   "cost": 53.73,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -73,7 +73,7 @@
   {
    "daysAgo": 269,
    "volume": 15.98,
-   "cost": 15.21,
+   "cost": 57.56,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -83,7 +83,7 @@
   {
    "daysAgo": 257,
    "volume": 15.08,
-   "cost": 14.65,
+   "cost": 55.45,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -93,7 +93,7 @@
   {
    "daysAgo": 246,
    "volume": 10.4,
-   "cost": 9.25,
+   "cost": 35.0,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -103,7 +103,7 @@
   {
    "daysAgo": 234,
    "volume": 15.92,
-   "cost": 14.5,
+   "cost": 54.9,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -113,7 +113,7 @@
   {
    "daysAgo": 221,
    "volume": 12.63,
-   "cost": 11.74,
+   "cost": 44.44,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -123,7 +123,7 @@
   {
    "daysAgo": 207,
    "volume": 15.27,
-   "cost": 13.67,
+   "cost": 51.76,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -133,7 +133,7 @@
   {
    "daysAgo": 193,
    "volume": 15.08,
-   "cost": 13.59,
+   "cost": 51.43,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -143,7 +143,7 @@
   {
    "daysAgo": 180,
    "volume": 14.27,
-   "cost": 12.67,
+   "cost": 47.97,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -153,7 +153,7 @@
   {
    "daysAgo": 169,
    "volume": 11.46,
-   "cost": 10.99,
+   "cost": 41.61,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -163,7 +163,7 @@
   {
    "daysAgo": 160,
    "volume": 11.83,
-   "cost": 11.4,
+   "cost": 43.16,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -173,7 +173,7 @@
   {
    "daysAgo": 149,
    "volume": 12.87,
-   "cost": 11.3,
+   "cost": 42.78,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -183,7 +183,7 @@
   {
    "daysAgo": 136,
    "volume": 14.95,
-   "cost": 13.89,
+   "cost": 52.59,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -193,7 +193,7 @@
   {
    "daysAgo": 125,
    "volume": 14.3,
-   "cost": 12.86,
+   "cost": 48.66,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -203,7 +203,7 @@
   {
    "daysAgo": 116,
    "volume": 13.34,
-   "cost": 11.83,
+   "cost": 44.77,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -213,7 +213,7 @@
   {
    "daysAgo": 105,
    "volume": 13.61,
-   "cost": 11.84,
+   "cost": 44.81,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -223,7 +223,7 @@
   {
    "daysAgo": 94,
    "volume": 12.03,
-   "cost": 11.55,
+   "cost": 43.73,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -233,7 +233,7 @@
   {
    "daysAgo": 82,
    "volume": 15.65,
-   "cost": 15.03,
+   "cost": 56.91,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -243,7 +243,7 @@
   {
    "daysAgo": 69,
    "volume": 11.51,
-   "cost": 10.98,
+   "cost": 41.58,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -253,7 +253,7 @@
   {
    "daysAgo": 57,
    "volume": 14.71,
-   "cost": 14.24,
+   "cost": 53.89,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -263,7 +263,7 @@
   {
    "daysAgo": 46,
    "volume": 13.69,
-   "cost": 11.85,
+   "cost": 44.87,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -273,7 +273,7 @@
   {
    "daysAgo": 33,
    "volume": 12.1,
-   "cost": 11.25,
+   "cost": 42.58,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -283,7 +283,7 @@
   {
    "daysAgo": 24,
    "volume": 14.05,
-   "cost": 12.7,
+   "cost": 48.08,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",
@@ -293,7 +293,7 @@
   {
    "daysAgo": 11,
    "volume": 15.23,
-   "cost": 13.2,
+   "cost": 49.98,
    "currency": "USD",
    "distanceUnit": "MILE",
    "volumeUnit": "GALLON",

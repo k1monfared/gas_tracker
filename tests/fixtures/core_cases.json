@@ -188,6 +188,68 @@
         "total_distance_km": 500.0,
         "l_per_100_km": 8.0
       }
+    },
+    {
+      "id": "same_day_partial_after_full_tank_counts_toward_next_tank",
+      "refills": [
+        {
+          "date": "2026-04-01",
+          "volume": 40.0,
+          "odometer": 1000.0
+        },
+        {
+          "date": "2026-04-10",
+          "volume": 40.0,
+          "odometer": 1500.0
+        },
+        {
+          "date": "2026-04-10",
+          "volume": 10.0,
+          "odometer": 1500.0,
+          "full_tank": false
+        },
+        {
+          "date": "2026-04-20",
+          "volume": 30.0,
+          "odometer": 1900.0
+        }
+      ],
+      "summary": {
+        "n_refills": 4,
+        "total_volume_l": 120.0,
+        "total_distance_km": 900.0,
+        "l_per_100_km": 8.88888888888889
+      }
+    },
+    {
+      "id": "fill_without_distance_skips_estimated_tanks",
+      "refills": [
+        {
+          "date": "2026-05-01",
+          "volume": 40.0,
+          "distance": 500.0
+        },
+        {
+          "date": "2026-05-10",
+          "volume": 40.0
+        },
+        {
+          "date": "2026-05-20",
+          "volume": 40.0,
+          "distance": 500.0
+        },
+        {
+          "date": "2026-05-30",
+          "volume": 40.0,
+          "distance": 500.0
+        }
+      ],
+      "summary": {
+        "n_refills": 4,
+        "total_volume_l": 160.0,
+        "total_distance_km": 1500.0,
+        "l_per_100_km": 8.0
+      }
     }
   ]
 }

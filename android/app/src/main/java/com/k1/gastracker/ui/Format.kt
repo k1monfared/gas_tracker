@@ -27,8 +27,38 @@ fun plainNumber(v: Double, maxDecimals: Int): String {
 }
 
 fun parseNumber(s: String): Double? {
-    val v = s.trim().replace(" ", "").replace(',', '.').toDoubleOrNull() ?: return null
+    val cleaned = s.filter { it.isDigit() || it == '.' || it == ',' || it == '-' }
+    if (cleaned.isEmpty()) return null
+    val normalized = if (cleaned.contains('.') && cleaned.contains(',')) {
+        if (cleaned.lastIndexOf(',') > cleaned.lastIndexOf('.')) {
+            cleaned.replace(".", "").replace(',', '.')
+        } else {
+            cleaned.replace(",", "")
+        }
+    } else {
+        cleaned.replace(',', '.')
+    }
+    val v = normalized.toDoubleOrNull() ?: return null
     return v.takeIf { it.isFinite() }
+}
+
+fun fieldNumber(v: Double, maxDecimals: Int): String {
+    val sep = java.text.DecimalFormatSymbols.getInstance(Locale.getDefault()).decimalSeparator
+    return plainNumber(v, maxDecimals).replace('.', sep)
+}
+
+fun volumeChoiceLabel(unit: VolumeUnit): String = when (unit) {
+    VolumeUnit.LITER -> "L"
+    VolumeUnit.GALLON -> "gal (US)"
+}
+
+fun chartDateLabel(date: LocalDate): String =
+    date.format(DateTimeFormatter.ofPattern("d MMM", Locale.getDefault()))
+
+fun sparseLabels(labels: List<String>, maxShown: Int = 6): List<String> {
+    if (labels.size <= maxShown) return labels
+    val step = (labels.size + maxShown - 1) / maxShown
+    return labels.mapIndexed { i, l -> if ((labels.size - 1 - i) % step == 0) l else "" }
 }
 
 fun formatMoney(v: Double?, currency: String): String =

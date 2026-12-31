@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -71,6 +72,7 @@ import com.k1.gastracker.core.fromKm
 import com.k1.gastracker.core.pastAverageEfficiency
 import com.k1.gastracker.core.previousOdometerForDate
 import com.k1.gastracker.ui.components.Selector
+import kotlinx.coroutines.launch
 import java.io.File
 import java.time.Instant
 import java.time.LocalDate
@@ -128,6 +130,8 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
     var octaneError by rememberSaveable { mutableStateOf<String?>(null) }
     var appliedDraftCount by rememberSaveable { mutableIntStateOf(0) }
 
+    val scroll = rememberScrollState()
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     val editing = state.editingRefill
     val date = runCatching { LocalDate.parse(dateIso) }.getOrDefault(today)
     val relevantRefills = editing?.let { state.refills - it } ?: state.refills
@@ -151,6 +155,23 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
             .entries.sortedByDescending { it.value }
             .map { it.key }
             .take(4)
+    }
+
+    val typicalPrice = remember(state.refills, state.lastInputCurrency, state.lastVolumeUnit) {
+        val prices = state.refills
+            .filter { it.currency == state.lastInputCurrency && it.volumeUnit == state.lastVolumeUnit && it.cost != null }
+            .map { it.cost!! / it.volume }
+        if (prices.isEmpty()) null else prices.sorted()[prices.size / 2]
+    }
+    val enteredPrice = parseNumber(priceText)
+    val priceLooksHigh = enteredPrice != null && autoField != FIELD_PRICE &&
+        ((typicalPrice != null && enteredPrice > typicalPrice * 5) || (typicalPrice == null && enteredPrice > 30))
+
+    fun isDuplicate(refill: Refill): Boolean = relevantRefills.any { other ->
+        other.date == refill.date && (
+            (refill.odometer != null && other.odometer == refill.odometer) ||
+                (other.volume == refill.volume && other.cost == refill.cost)
+            )
     }
 
     fun textOf(field: String): String = when (field) {
@@ -196,9 +217,9 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
             }
         } ?: return
         val value = when (target) {
-            FIELD_COST -> plainNumber(v!! * p!!, 2)
-            FIELD_PRICE -> plainNumber(c!! / v!!, 3)
-            else -> plainNumber(c!! / p!!, 2)
+            FIELD_COST -> fieldNumber(v!! * p!!, 2)
+            FIELD_PRICE -> fieldNumber(c!! / v!!, 3)
+            else -> fieldNumber(c!! / p!!, 2)
         }
         setText(target, value)
         autoField = target
@@ -207,7 +228,7 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
     fun syncFromDistance() {
         val distance = parseNumber(distanceText)
         if (distance != null && distance >= 0 && previousOdometer != null) {
-            odometerText = plainNumber(previousOdometer + distance, 1)
+            odometerText = fieldNumber(previousOdometer + distance, 1)
             odometerError = null
         }
     }
@@ -220,7 +241,7 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
                 distanceText = ""
             } else {
                 odometerError = null
-                distanceText = plainNumber(odometer - previousOdometer, 1)
+                distanceText = fieldNumber(odometer - previousOdometer, 1)
             }
         } else {
             odometerError = null
@@ -250,18 +271,18 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
 
     fun applyDraft(draft: PhotoDraft) {
         draft.volume?.let {
-            volumeText = plainNumber(it, 2)
+            volumeText = fieldNumber(it, 2)
             recompute(FIELD_VOLUME)
         }
         draft.cost?.let {
-            costText = plainNumber(it, 2)
+            costText = fieldNumber(it, 2)
             recompute(FIELD_COST)
         }
         draft.odometer?.let { odo ->
-            odometerText = plainNumber(odo, 1)
+            odometerText = fieldNumber(odo, 1)
             syncFromOdometer()
         }
-        draft.distanceKm?.let { distanceText = plainNumber(fromKm(it, state.lastDistanceUnit), 1) }
+        draft.distanceKm?.let { distanceText = fieldNumber(fromKm(it, state.lastDistanceUnit), 1) }
     }
 
     fun buildRefill(markMissed: Boolean): Refill? {
@@ -277,6 +298,7 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
         costError = if (costText.isNotBlank() && (cost == null || cost < 0)) costInvalid else null
         octaneError = if (octaneText.isNotBlank() && (octane == null || octane < 0)) octaneInvalid else null
         if (dateError != null || volumeError != null || odometerError != null || costError != null || octaneError != null) {
+            scope.launch { scroll.animateScrollTo(0) }
             return null
         }
         return Refill(
@@ -296,8 +318,12 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
         )
     }
 
-    fun save(force: Boolean, markMissed: Boolean) {
+    fun save(force: Boolean, markMissed: Boolean, allowDuplicate: Boolean = false) {
         val refill = buildRefill(markMissed) ?: return
+        if (!allowDuplicate && !force && isDuplicate(refill)) {
+            warning = "duplicate"
+            return
+        }
         if (!force && refill.fullTank && !refill.missedPrevious) {
             val current = segmentLPer100For(refill, relevantRefills + refill)
             val average = pastAverageEfficiency(relevantRefills)
@@ -324,11 +350,11 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
     LaunchedEffect(editing) {
         val source = editing ?: return@LaunchedEffect
         dateIso = source.date.toString()
-        odometerText = source.odometer?.let { plainNumber(it, 1) } ?: ""
-        distanceText = source.distance?.let { plainNumber(it, 1) } ?: ""
-        volumeText = plainNumber(source.volume, 3)
-        costText = source.cost?.let { plainNumber(it, 2) } ?: ""
-        priceText = source.cost?.let { plainNumber(it / source.volume, 3) } ?: ""
+        odometerText = source.odometer?.let { fieldNumber(it, 1) } ?: ""
+        distanceText = source.distance?.let { fieldNumber(it, 1) } ?: ""
+        volumeText = fieldNumber(source.volume, 3)
+        costText = source.cost?.let { fieldNumber(it, 2) } ?: ""
+        priceText = source.cost?.let { fieldNumber(it / source.volume, 3) } ?: ""
         autoField = if (source.cost != null) FIELD_PRICE else ""
         fullTank = source.fullTank
         missedPrevious = source.missedPrevious
@@ -381,7 +407,23 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
         }
     }
 
-    if (warning.isNotEmpty()) {
+    if (warning == "duplicate") {
+        AlertDialog(
+            onDismissRequest = { warning = "" },
+            title = { Text(stringResource(R.string.duplicate_title)) },
+            text = { Text(stringResource(R.string.duplicate_body, formatDate(date))) },
+            confirmButton = {
+                TextButton(onClick = { save(force = false, markMissed = false, allowDuplicate = true) }) {
+                    Text(stringResource(R.string.save_anyway))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { warning = "" }) { Text(stringResource(R.string.go_back)) }
+            },
+        )
+    }
+
+    if (warning == "high" || warning == "low") {
         val currentText = formatEconomy(warningCurrent, state.economyUnit)
         val averageText = formatEconomy(warningAverage, state.economyUnit)
         val high = warning == "high"
@@ -413,10 +455,12 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
         )
     }
 
+    Column(Modifier.fillMaxSize()) {
     Column(
         Modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
+            .weight(1f)
+            .verticalScroll(scroll)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -475,6 +519,7 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
                     options = DistanceUnit.entries,
                     label = { it.label },
                     onSelect = { actions.setDistanceUnit(it) },
+                    name = stringResource(R.string.unit_name_distance),
                 )
             },
         )
@@ -511,8 +556,9 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
                 Selector(
                     selected = state.lastVolumeUnit,
                     options = VolumeUnit.entries,
-                    label = { it.label },
+                    label = { volumeChoiceLabel(it) },
                     onSelect = { actions.setVolumeUnit(it) },
+                    name = stringResource(R.string.unit_name_volume),
                 )
             },
         )
@@ -523,12 +569,16 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
                 recompute(FIELD_PRICE)
             },
             label = { Text(stringResource(R.string.price_label, state.lastVolumeUnit.label)) },
+            isError = priceLooksHigh,
             supportingText = {
                 Text(
-                    if (autoField == FIELD_PRICE) {
-                        stringResource(R.string.price_auto)
-                    } else {
-                        stringResource(R.string.price_supporting)
+                    when {
+                        priceLooksHigh -> stringResource(
+                            R.string.price_looks_high,
+                            fieldNumber(enteredPrice!! / 100.0, 3),
+                        )
+                        autoField == FIELD_PRICE -> stringResource(R.string.price_auto)
+                        else -> stringResource(R.string.price_supporting)
                     },
                 )
             },
@@ -564,6 +614,7 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
                     options = SUPPORTED_CURRENCIES,
                     label = { it },
                     onSelect = { actions.setInputCurrency(it) },
+                    name = stringResource(R.string.unit_name_currency),
                 )
             },
         )
@@ -632,25 +683,6 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
             )
         }
 
-        Button(
-            enabled = state.historyWritable,
-            onClick = { save(force = false, markMissed = false) },
-            modifier = Modifier.fillMaxWidth().height(52.dp),
-        ) {
-            Text(stringResource(if (editing != null) R.string.save_changes else R.string.save_fillup))
-        }
-        if (editing != null) {
-            OutlinedButton(
-                onClick = {
-                    actions.cancelEditing()
-                    clearForm()
-                },
-                modifier = Modifier.fillMaxWidth().height(48.dp),
-            ) {
-                Text(stringResource(R.string.cancel_editing))
-            }
-        }
-
         if (editing == null) {
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
             TextButton(onClick = { showPhotos = !showPhotos }) {
@@ -701,7 +733,33 @@ fun LogScreen(state: UiState, actions: GasTrackerActions) {
                 }
             }
         }
-        Spacer(Modifier.height(72.dp))
+        Spacer(Modifier.height(24.dp))
+    }
+    androidx.compose.material3.Surface(tonalElevation = 3.dp, shadowElevation = 6.dp) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            if (editing != null) {
+                OutlinedButton(
+                    onClick = {
+                        actions.cancelEditing()
+                        clearForm()
+                    },
+                    modifier = Modifier.weight(1f).height(52.dp),
+                ) {
+                    Text(stringResource(R.string.cancel_editing))
+                }
+            }
+            Button(
+                enabled = state.historyWritable,
+                onClick = { save(force = false, markMissed = false) },
+                modifier = Modifier.weight(1f).height(52.dp),
+            ) {
+                Text(stringResource(if (editing != null) R.string.save_changes else R.string.save_fillup))
+            }
+        }
+    }
     }
 }
 
@@ -743,19 +801,37 @@ private fun FirstRunCard(state: UiState, actions: GasTrackerActions) {
             Text(stringResource(R.string.first_run_title), style = MaterialTheme.typography.titleLarge)
             Text(stringResource(R.string.first_run_body), style = MaterialTheme.typography.bodyMedium)
             SetupRow(stringResource(R.string.first_run_distance)) {
-                Selector(state.lastDistanceUnit, DistanceUnit.entries, { it.label }, { actions.setDistanceUnit(it) })
+                Selector(
+                    state.displayDistanceUnit,
+                    DistanceUnit.entries,
+                    { it.label },
+                    { actions.setDisplayDistanceUnit(it) },
+                    name = stringResource(R.string.first_run_distance),
+                )
             }
             SetupRow(stringResource(R.string.first_run_volume)) {
-                Selector(state.lastVolumeUnit, VolumeUnit.entries, { it.label }, { actions.setVolumeUnit(it) })
+                Selector(
+                    state.displayVolumeUnit,
+                    VolumeUnit.entries,
+                    { volumeChoiceLabel(it) },
+                    { actions.setDisplayVolumeUnit(it) },
+                    name = stringResource(R.string.first_run_volume),
+                )
             }
             SetupRow(stringResource(R.string.first_run_currency)) {
                 Selector(state.homeCurrency, SUPPORTED_CURRENCIES, { it }, {
                     actions.setHomeCurrency(it)
                     actions.setInputCurrency(it)
-                })
+                }, name = stringResource(R.string.first_run_currency))
             }
             SetupRow(stringResource(R.string.first_run_economy)) {
-                Selector(state.economyUnit, EconomyUnit.entries, { it.label }, { actions.setEconomyUnit(it) })
+                Selector(
+                    state.economyUnit,
+                    EconomyUnit.entries,
+                    { it.label },
+                    { actions.setEconomyUnit(it) },
+                    name = stringResource(R.string.first_run_economy),
+                )
             }
             Button(onClick = actions::finishFirstRun, modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.first_run_done))

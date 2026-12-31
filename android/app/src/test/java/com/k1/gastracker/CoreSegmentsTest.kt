@@ -61,6 +61,28 @@ class CoreSegmentsTest {
     }
 
     @Test
+    fun rateIgnoresTheFirstFillInView() {
+        val samples = listOf(
+            com.k1.gastracker.core.Sample(d("2026-08-01"), 40.0, 500.0, 80.0),
+            com.k1.gastracker.core.Sample(d("2026-08-11"), 40.0, 500.0, 80.0),
+            com.k1.gastracker.core.Sample(d("2026-08-21"), 40.0, 500.0, 80.0),
+        )
+        val result = com.k1.gastracker.core.recentWindow(samples, d("2026-08-30"))
+        assertEquals(true, result.canExtrapolate)
+        assertEquals(50.0, result.distancePerDay!!, 1e-9)
+        assertEquals(8.0, result.costPerDay!!, 1e-9)
+    }
+
+    @Test
+    fun mixedCurrenciesDoNotBreakPastAverage() {
+        val refills = listOf(
+            Refill(date = d("2026-03-01"), volume = 40.0, odometer = 1000.0, cost = 60.0, currency = "CAD"),
+            Refill(date = d("2026-03-15"), volume = 40.0, odometer = 1500.0, cost = 50.0, currency = "USD"),
+        )
+        assertEquals(8.0, pastAverageEfficiency(refills)!!, 1e-9)
+    }
+
+    @Test
     fun economyUnits() {
         assertEquals(8.0, economyFromLPer100Km(8.0, EconomyUnit.L_PER_100_KM), 1e-9)
         assertEquals(12.5, economyFromLPer100Km(8.0, EconomyUnit.KM_PER_L), 1e-9)

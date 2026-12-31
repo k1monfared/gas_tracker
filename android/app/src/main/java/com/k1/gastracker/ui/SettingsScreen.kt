@@ -31,8 +31,9 @@ import com.k1.gastracker.ui.components.Selector
 
 @Composable
 fun SettingsScreen(state: UiState, actions: GasTrackerActions) {
-    val exportName = stringResource(R.string.export_filename)
-    val csvName = stringResource(R.string.export_csv_filename)
+    val stamp = java.time.LocalDate.now().toString()
+    val exportName = stringResource(R.string.export_filename_dated, stamp)
+    val csvName = stringResource(R.string.export_csv_filename_dated, stamp)
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) actions.exportHistory(uri)
     }
@@ -53,16 +54,16 @@ fun SettingsScreen(state: UiState, actions: GasTrackerActions) {
         Text(stringResource(R.string.settings), style = MaterialTheme.typography.headlineSmall)
         Text(stringResource(R.string.settings_units), style = MaterialTheme.typography.titleSmall)
         SettingRow(label = stringResource(R.string.home_currency)) {
-            Selector(state.homeCurrency, SUPPORTED_CURRENCIES, { it }, { actions.setHomeCurrency(it) })
+            Selector(state.homeCurrency, SUPPORTED_CURRENCIES, { it }, { actions.setHomeCurrency(it) }, name = stringResource(R.string.home_currency))
         }
         SettingRow(label = stringResource(R.string.default_distance_unit)) {
-            Selector(state.lastDistanceUnit, DistanceUnit.entries, { it.label }, { actions.setDistanceUnit(it) })
+            Selector(state.displayDistanceUnit, DistanceUnit.entries, { it.label }, { actions.setDisplayDistanceUnit(it) }, name = stringResource(R.string.default_distance_unit))
         }
         SettingRow(label = stringResource(R.string.default_volume_unit)) {
-            Selector(state.lastVolumeUnit, VolumeUnit.entries, { it.label }, { actions.setVolumeUnit(it) })
+            Selector(state.displayVolumeUnit, VolumeUnit.entries, { volumeChoiceLabel(it) }, { actions.setDisplayVolumeUnit(it) }, name = stringResource(R.string.default_volume_unit))
         }
         SettingRow(label = stringResource(R.string.economy_unit)) {
-            Selector(state.economyUnit, EconomyUnit.entries, { it.label }, { actions.setEconomyUnit(it) })
+            Selector(state.economyUnit, EconomyUnit.entries, { it.label }, { actions.setEconomyUnit(it) }, name = stringResource(R.string.economy_unit))
         }
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

@@ -14,6 +14,8 @@ interface GasTrackerActions {
     fun setVolumeUnit(unit: VolumeUnit)
     fun setInputCurrency(currency: String)
     fun setEconomyUnit(unit: EconomyUnit)
+    fun setDisplayDistanceUnit(unit: DistanceUnit)
+    fun setDisplayVolumeUnit(unit: VolumeUnit)
     fun finishFirstRun()
     fun startEditing(refill: Refill)
     fun cancelEditing()
@@ -31,7 +33,7 @@ interface GasTrackerActions {
     fun exportHistory(uri: Uri)
     fun exportCsv(uri: Uri)
     fun importHistory(uri: Uri)
-    fun confirmImport()
+    fun confirmImport(combine: Boolean)
     fun cancelImport()
     fun dismissStorageBanner()
 }
@@ -42,6 +44,8 @@ open class NoOpGasTrackerActions : GasTrackerActions {
     override fun setVolumeUnit(unit: VolumeUnit) {}
     override fun setInputCurrency(currency: String) {}
     override fun setEconomyUnit(unit: EconomyUnit) {}
+    override fun setDisplayDistanceUnit(unit: DistanceUnit) {}
+    override fun setDisplayVolumeUnit(unit: VolumeUnit) {}
     override fun finishFirstRun() {}
     override fun startEditing(refill: Refill) {}
     override fun cancelEditing() {}
@@ -59,7 +63,7 @@ open class NoOpGasTrackerActions : GasTrackerActions {
     override fun exportHistory(uri: Uri) {}
     override fun exportCsv(uri: Uri) {}
     override fun importHistory(uri: Uri) {}
-    override fun confirmImport() {}
+    override fun confirmImport(combine: Boolean) {}
     override fun cancelImport() {}
     override fun dismissStorageBanner() {}
 }

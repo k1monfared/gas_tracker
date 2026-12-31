@@ -33,7 +33,8 @@ def history(seed, n, gap, start_odo, l_per_100, price, currency, dunit="KM", vun
         r = {
             "daysAgo": days,
             "volume": round(vol_out, 2),
-            "cost": round(vol_out * p, 2),
+            # price is per litre, so the cost is right whatever unit the volume is in
+            "cost": round(vol_l * p, 2),
             "currency": currency,
             "distanceUnit": dunit,
             "volumeUnit": vunit,
@@ -61,7 +62,7 @@ def main():
         "us-miles-usd.json": history(3, 30, 12, 50000, 10.2, 0.92, "USD", dunit="MILE", vunit="GALLON", stations=("Costco", "Chevron", "Arco")),
         "few-refills.json": history(4, 3, 20, 12000, 7.5, 1.75, "EUR"),
         "trip-km-aud.json": history(6, 30, 12, 0, 7.9, 1.95, "AUD", use_odometer=False, stations=("Ampol", "BP", "7-Eleven")),
-        "manual-distance-gbp.json": history(5, 18, 14, 0, 6.2, 1.45, "GBP", use_odometer=False, stations=("Tesco", "Sainsbury's", "BP")),
+        "manual-distance-gbp.json": history(5, 18, 14, 0, 6.2, 1.45, "GBP", dunit="MILE", use_odometer=False, stations=("Tesco", "Sainsbury's", "BP")),
     }
     for name, data in seeds.items():
         (OUT / name).write_text(json.dumps(data, indent=1) + "\n")

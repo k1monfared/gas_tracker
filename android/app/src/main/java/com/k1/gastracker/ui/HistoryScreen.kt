@@ -17,12 +17,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.k1.gastracker.R
 import com.k1.gastracker.core.ConvertedCost
 import com.k1.gastracker.core.Refill
+import com.k1.gastracker.core.VolumeUnit
+import com.k1.gastracker.core.fromKm
+import com.k1.gastracker.core.fromLiters
+import com.k1.gastracker.core.toKm
+import com.k1.gastracker.core.toLiters
 import com.k1.gastracker.core.buildDataset
 import com.k1.gastracker.core.economySegments
 import java.time.LocalDate
@@ -79,7 +85,8 @@ fun HistoryScreen(state: UiState, actions: GasTrackerActions) {
     ) {
         item {
             Text(
-                stringResource(R.string.history_summary, state.refills.size, formatMoney(total, home)),
+                if (state.refills.size == 1) stringResource(R.string.history_summary_one, formatMoney(total, home))
+                else stringResource(R.string.history_summary, state.refills.size, formatMoney(total, home)),
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
@@ -148,7 +155,12 @@ private fun RefillRow(
     onDelete: () -> Unit,
 ) {
     val converted = state.convertedCosts[refill] as? ConvertedCost.Ready
-    val unit = refill.volumeUnit.label
+    val vUnit = state.displayVolumeUnit
+    val dUnit = state.displayDistanceUnit
+    val liters = toLiters(refill.volume, refill.volumeUnit)
+    val shownVolume = fromLiters(liters, vUnit)
+    val volumeDecimals = if (vUnit == VolumeUnit.GALLON) 3 else 2
+    val dateText = formatDate(refill.date)
     Card(
         onClick = onEdit,
         modifier = Modifier
@@ -156,25 +168,36 @@ private fun RefillRow(
             .padding(horizontal = 16.dp, vertical = 2.dp),
     ) {
         Column(Modifier.padding(start = 12.dp, end = 4.dp, top = 10.dp, bottom = 4.dp)) {
-            Text(formatDate(refill.date), style = MaterialTheme.typography.titleSmall)
+            Text(dateText, style = MaterialTheme.typography.titleSmall)
             Text(
                 buildString {
-                    append("${formatNumber(refill.volume, 2)} $unit")
+                    append("${formatNumber(shownVolume, volumeDecimals)} ${vUnit.label}")
                     refill.cost?.let { cost ->
                         append("  ·  ${formatMoney(cost, refill.currency)}")
-                        append("  ·  ${formatNumber(cost / refill.volume, 3)} ${refill.currency}/$unit")
-                    }
-                    converted?.let {
-                        if (refill.currency != state.homeCurrency) append("  ≈  ${formatMoney(it.amount, state.homeCurrency)}")
+                        if (liters > 0) append("  ·  ${formatPricePerVolume(cost / liters, refill.currency, vUnit)}")
                     }
                 },
                 style = MaterialTheme.typography.bodyMedium,
             )
+            if (converted != null && refill.currency != state.homeCurrency && refill.cost != null && refill.cost > 0) {
+                val rate = converted.amount / refill.cost
+                Text(
+                    stringResource(
+                        R.string.history_converted,
+                        formatMoney(converted.amount, state.homeCurrency),
+                        "1 ${refill.currency} = ${formatNumber(rate, 4, 2)} ${state.homeCurrency}",
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             val distanceLine = buildString {
-                refill.odometer?.let { append("Odometer ${formatNumber(it, 0)} ${refill.distanceUnit.label}") }
+                refill.odometer?.let {
+                    append(stringResource(R.string.history_odometer, "${formatNumber(fromKm(toKm(it, refill.distanceUnit), dUnit), 0)} ${dUnit.label}"))
+                }
                 refill.distance?.let {
                     if (isNotEmpty()) append("  ·  ")
-                    append("${formatNumber(it, 1)} ${refill.distanceUnit.label} driven")
+                    append(stringResource(R.string.history_driven, "${formatNumber(fromKm(toKm(it, refill.distanceUnit), dUnit), 1)} ${dUnit.label}"))
                 }
             }
             if (distanceLine.isNotEmpty()) {
@@ -185,7 +208,7 @@ private fun RefillRow(
                 if (!refill.fullTank) add(stringResource(R.string.partial_badge))
                 if (refill.missedPrevious) add(stringResource(R.string.missed_badge))
                 refill.station?.let { add(it) }
-                refill.octane?.let { add("Octane $it") }
+                refill.octane?.let { add(stringResource(R.string.history_octane, it.toString())) }
             }
             if (tags.isNotEmpty()) {
                 Text(
@@ -197,9 +220,13 @@ private fun RefillRow(
             refill.note?.let {
                 Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
+            val editLabel = stringResource(R.string.edit_fillup_from, dateText)
+            val deleteLabel = stringResource(R.string.delete_fillup_from, dateText)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = onEdit) { Text(stringResource(R.string.edit)) }
-                TextButton(onClick = onDelete) {
+                TextButton(onClick = onEdit, modifier = Modifier.semantics { contentDescription = editLabel }) {
+                    Text(stringResource(R.string.edit))
+                }
+                TextButton(onClick = onDelete, modifier = Modifier.semantics { contentDescription = deleteLabel }) {
                     Text(stringResource(R.string.delete), color = MaterialTheme.colorScheme.error)
                 }
             }

@@ -43,6 +43,8 @@ data class UiState(
     val homeCurrency: String = "EUR",
     val lastDistanceUnit: DistanceUnit = DistanceUnit.KM,
     val lastVolumeUnit: VolumeUnit = VolumeUnit.LITER,
+    val displayDistanceUnit: DistanceUnit = DistanceUnit.KM,
+    val displayVolumeUnit: VolumeUnit = VolumeUnit.LITER,
     val lastInputCurrency: String = "EUR",
     val editingRefill: Refill? = null,
     val photoDrafts: List<PhotoDraft> = emptyList(),
@@ -93,6 +95,8 @@ class AppViewModel internal constructor(
     private var fxJob: Job? = null
     private var messageCounter = 0L
     private var lastDeleted: Refill? = null
+    private var lastDeletedIndex = -1
+    private var preEditUnits: Triple<DistanceUnit, VolumeUnit, String>? = null
 
     private val _state = MutableStateFlow(
         initialState(
@@ -129,6 +133,16 @@ class AppViewModel internal constructor(
         persistPrefs()
     }
 
+    override fun setDisplayDistanceUnit(unit: DistanceUnit) {
+        _state.update { it.copy(displayDistanceUnit = unit, lastDistanceUnit = unit) }
+        persistPrefs()
+    }
+
+    override fun setDisplayVolumeUnit(unit: VolumeUnit) {
+        _state.update { it.copy(displayVolumeUnit = unit, lastVolumeUnit = unit) }
+        persistPrefs()
+    }
+
     override fun setEconomyUnit(unit: EconomyUnit) {
         _state.update { it.copy(economyUnit = unit) }
         persistPrefs()
@@ -152,7 +166,11 @@ class AppViewModel internal constructor(
         val refill = lastDeleted ?: return
         if (!_state.value.historyWritable) return
         lastDeleted = null
-        _state.update { it.copy(refills = it.refills + refill, message = null) }
+        _state.update {
+            val list = it.refills.toMutableList()
+            list.add(lastDeletedIndex.coerceIn(0, list.size), refill)
+            it.copy(refills = list, message = null)
+        }
         persistRefills()
         refreshFx()
     }
@@ -166,6 +184,10 @@ class AppViewModel internal constructor(
 
     override fun startEditing(refill: Refill) {
         clearPhotoDrafts()
+        if (_state.value.editingRefill == null) {
+            val s = _state.value
+            preEditUnits = Triple(s.lastDistanceUnit, s.lastVolumeUnit, s.lastInputCurrency)
+        }
         _state.update {
             it.copy(
                 editingRefill = refill,
@@ -179,6 +201,15 @@ class AppViewModel internal constructor(
     override fun cancelEditing() {
         clearPhotoDrafts()
         _state.update { it.copy(editingRefill = null) }
+        restorePreEditUnits()
+    }
+
+    private fun restorePreEditUnits() {
+        val units = preEditUnits ?: return
+        preEditUnits = null
+        _state.update {
+            it.copy(lastDistanceUnit = units.first, lastVolumeUnit = units.second, lastInputCurrency = units.third)
+        }
     }
 
     override suspend fun convertedCosts(targetCurrency: String): Map<Refill, ConvertedCost> {
@@ -203,6 +234,7 @@ class AppViewModel internal constructor(
             )
         }
         clearPhotoDrafts()
+        if (wasEditing) restorePreEditUnits()
         persistRefills()
         persistPrefs()
         refreshFx()
@@ -221,6 +253,7 @@ class AppViewModel internal constructor(
 
     override fun deleteRefill(refill: Refill) {
         if (!_state.value.historyWritable) return
+        lastDeletedIndex = _state.value.refills.indexOf(refill)
         _state.update { current ->
             current.copy(
                 refills = current.refills - refill,
@@ -375,10 +408,24 @@ class AppViewModel internal constructor(
         }
     }
 
-    override fun confirmImport() {
+    override fun confirmImport(combine: Boolean) {
         val pending = _state.value.pendingImport ?: return
         _state.update { it.copy(pendingImport = null) }
-        applyImport(pending.text)
+        if (!combine) {
+            applyImport(pending.text)
+            return
+        }
+        val incoming = (store.parse(pending.text) as? RefillLoadResult.Loaded)?.refills ?: run {
+            _state.update { it.copy(importMessage = str(R.string.import_failed), importFailed = true) }
+            return
+        }
+        val current = _state.value.refills
+        val added = incoming.filter { it !in current }
+        _state.update { it.copy(refills = current + added, firstRunDone = true) }
+        persistRefills()
+        persistPrefs()
+        refreshFx()
+        post(str(R.string.import_combined, added.size, incoming.size - added.size))
     }
 
     override fun cancelImport() {
@@ -389,15 +436,10 @@ class AppViewModel internal constructor(
         val result = store.restoreFromImport(text)
         if (result is RefillLoadResult.Loaded) {
             applyLoad(result)
-            _state.update {
-                it.copy(
-                    importMessage = str(R.string.import_done, result.refills.size),
-                    importFailed = false,
-                    firstRunDone = true,
-                )
-            }
+            _state.update { it.copy(importMessage = null, importFailed = false, firstRunDone = true) }
             persistPrefs()
             refreshFx()
+            post(str(R.string.import_done, result.refills.size))
         } else {
             _state.update { it.copy(importMessage = str(R.string.import_failed), importFailed = true) }
         }
@@ -441,6 +483,8 @@ class AppViewModel internal constructor(
             .putString("volume_unit", s.lastVolumeUnit.name)
             .putString("input_currency", s.lastInputCurrency)
             .putString("economy_unit", s.economyUnit.name)
+            .putString("display_distance_unit", s.displayDistanceUnit.name)
+            .putString("display_volume_unit", s.displayVolumeUnit.name)
             .putBoolean("first_run_done", s.firstRunDone)
             .apply()
     }
@@ -465,14 +509,18 @@ private fun initialState(
     val distance = prefs.get("distance_unit", defaults.distance)
     val volume = prefs.get("volume_unit", defaults.volume)
     val home = prefs.getString("home_currency", null) ?: defaults.currency
+    val displayDistance = prefs.get("display_distance_unit", distance)
+    val displayVolume = prefs.get("display_volume_unit", volume)
     val base = UiState(
         homeCurrency = home,
         lastDistanceUnit = distance,
         lastVolumeUnit = volume,
+        displayDistanceUnit = displayDistance,
+        displayVolumeUnit = displayVolume,
         lastInputCurrency = prefs.getString("input_currency", null) ?: home,
         economyUnit = prefs.getString("economy_unit", null)
             ?.let { runCatching { EconomyUnit.valueOf(it) }.getOrNull() }
-            ?: defaultEconomyUnit(distance, volume),
+            ?: defaultEconomyUnit(displayDistance, displayVolume),
         firstRunDone = prefs.getBoolean("first_run_done", false) || prefs.contains("home_currency"),
         photoDrafts = photoDrafts,
     )

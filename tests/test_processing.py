@@ -238,3 +238,13 @@ def test_past_average_efficiency_uses_segments():
         Refill(date=date(2026, 3, 30), volume=50.0, odometer=2000.0),
     ]
     assert past_average_efficiency(refills) == pytest.approx(9.0)
+
+
+def test_mixed_currencies_do_not_break_past_average():
+    from gas_tracker import past_average_efficiency
+
+    refills = [
+        Refill(date=date(2026, 3, 1), volume=40.0, odometer=1000.0, cost=60.0, currency="CAD"),
+        Refill(date=date(2026, 3, 15), volume=40.0, odometer=1500.0, cost=50.0, currency="USD"),
+    ]
+    assert past_average_efficiency(refills) == pytest.approx(8.0)

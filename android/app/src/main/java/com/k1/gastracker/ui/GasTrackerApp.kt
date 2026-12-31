@@ -21,7 +21,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
-import androidx.compose.material3.TabRow
+import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -94,12 +94,17 @@ fun GasTrackerAppContent(state: UiState, actions: GasTrackerActions) {
         AlertDialog(
             onDismissRequest = actions::cancelImport,
             title = { Text(stringResource(R.string.import_confirm_title)) },
-            text = { Text(stringResource(R.string.import_confirm_body, pending.incoming, pending.current)) },
+            text = { Text(stringResource(R.string.import_confirm_body_v2, pending.incoming, pending.current)) },
             confirmButton = {
-                TextButton(onClick = actions::confirmImport) { Text(stringResource(R.string.import_confirm_replace)) }
-            },
-            dismissButton = {
-                TextButton(onClick = actions::cancelImport) { Text(stringResource(R.string.cancel)) }
+                Column(horizontalAlignment = androidx.compose.ui.Alignment.End) {
+                    TextButton(onClick = { actions.confirmImport(combine = true) }) {
+                        Text(stringResource(R.string.import_confirm_combine))
+                    }
+                    TextButton(onClick = { actions.confirmImport(combine = false) }) {
+                        Text(stringResource(R.string.import_confirm_replace))
+                    }
+                    TextButton(onClick = actions::cancelImport) { Text(stringResource(R.string.cancel)) }
+                }
             },
         )
     }
@@ -133,13 +138,12 @@ fun GasTrackerAppContent(state: UiState, actions: GasTrackerActions) {
                     onDismiss = actions::dismissStorageBanner,
                 )
             }
-            TabRow(selectedTabIndex = tab) {
+            ScrollableTabRow(selectedTabIndex = tab, edgePadding = 0.dp) {
                 tabs.forEachIndexed { i, label ->
                     Tab(
                         selected = tab == i,
                         onClick = { tab = i },
-                        text = { Text(label, fontSize = 13.sp) },
-                        modifier = Modifier.semantics { contentDescription = label },
+                        text = { Text(label, maxLines = 1, softWrap = false) },
                     )
                 }
             }

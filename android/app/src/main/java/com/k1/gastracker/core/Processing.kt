@@ -12,6 +12,7 @@ data class Sample(
     val interpolateCost: Boolean = true,
     val fullTank: Boolean = true,
     val missedPrevious: Boolean = false,
+    val distanceEstimated: Boolean = false,
 )
 
 data class Segment(
@@ -33,7 +34,7 @@ fun economySegments(samples: List<Sample>): List<Segment> {
     for (s in samples) {
         group.add(s)
         if (!s.fullTank) continue
-        val valid = group.all { it.distanceKm != null } && group.none { it.missedPrevious }
+        val valid = group.all { it.distanceKm != null && !it.distanceEstimated } && group.none { it.missedPrevious }
         if (valid) {
             val distance = group.sumOf { it.distanceKm!! }
             if (distance > 0) {
@@ -94,31 +95,43 @@ private fun distancesFromOdometer(samples: List<Sample>): List<Sample> {
     return out
 }
 
+private fun mergeGroup(date: LocalDate, group: List<Sample>): Sample {
+    val currencies = group.map { it.currency }.toSet()
+    require(currencies.size == 1) { "mixed currencies on $date: ${currencies.sorted()}" }
+
+    fun coalesce(field: (Sample) -> Double?): Double? =
+        if (group.any { field(it) == null }) null else group.sumOf { field(it)!! }
+
+    val odometers = group.mapNotNull { it.odometerKm }
+    val mergedOdometer = if (odometers.isEmpty()) null else odometers.max()
+    val mergedDistance = if (mergedOdometer != null) null else coalesce { it.distanceKm }
+
+    return Sample(
+        date = date,
+        volumeL = group.sumOf { it.volumeL },
+        distanceKm = mergedDistance,
+        cost = coalesce { it.cost },
+        currency = currencies.first(),
+        odometerKm = mergedOdometer,
+        interpolateCost = group.all { it.interpolateCost },
+        fullTank = group.any { it.fullTank },
+        missedPrevious = group.any { it.missedPrevious },
+    )
+}
+
 fun mergeSameDay(samples: List<Sample>): List<Sample> = samples
     .sortedBy { it.date }
     .groupBy { it.date }
-    .map { (date, group) ->
-        val currencies = group.map { it.currency }.toSet()
-        require(currencies.size == 1) { "mixed currencies on $date: ${currencies.sorted()}" }
-
-        fun coalesce(field: (Sample) -> Double?): Double? =
-            if (group.any { field(it) == null }) null else group.sumOf { field(it)!! }
-
-        val odometers = group.mapNotNull { it.odometerKm }
-        val mergedOdometer = if (odometers.isEmpty()) null else odometers.max()
-        val mergedDistance = if (mergedOdometer != null) null else coalesce { it.distanceKm }
-
-        Sample(
-            date = date,
-            volumeL = group.sumOf { it.volumeL },
-            distanceKm = mergedDistance,
-            cost = coalesce { it.cost },
-            currency = currencies.first(),
-            odometerKm = mergedOdometer,
-            interpolateCost = group.all { it.interpolateCost },
-            fullTank = group.any { it.fullTank },
-            missedPrevious = group.any { it.missedPrevious },
-        )
+    .flatMap { (date, group) ->
+        val lastFull = group.indexOfLast { it.fullTank }
+        if (lastFull == -1 || lastFull == group.size - 1) {
+            listOf(mergeGroup(date, group))
+        } else {
+            listOf(
+                mergeGroup(date, group.subList(0, lastFull + 1)),
+                mergeGroup(date, group.subList(lastFull + 1, group.size)),
+            )
+        }
     }
 
 private fun interpolateDistances(samples: List<Sample>): List<Sample> {
@@ -150,9 +163,10 @@ private fun interpolateDistances(samples: List<Sample>): List<Sample> {
         if (c == null) {
             s
         } else {
-            val out = s.copy(distanceKm = c - prev)
+            val d = c - prev
             prev = c
-            out
+            val changed = s.distanceKm == null || kotlin.math.abs(d - s.distanceKm) > 1e-9
+            s.copy(distanceKm = d, distanceEstimated = s.distanceEstimated || changed)
         }
     }
 }
@@ -218,7 +232,8 @@ fun previousOdometerForDate(
 }
 
 fun pastAverageEfficiency(refills: List<Refill>): Double? {
-    val segments = economySegments(buildDataset(refills).samples)
+    val neutral = refills.map { it.copy(currency = "XXX", cost = null, interpolateCost = false) }
+    val segments = economySegments(buildDataset(neutral).samples)
     if (segments.isEmpty()) return null
     return segments.map { it.volumeL / it.distanceKm * 100.0 }.average()
 }

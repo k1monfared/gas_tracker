@@ -555,9 +555,13 @@ class SimRunTest(private val scriptPath: String) {
     private fun back(): String {
         val before = overlayRoots().size
         if (before > 0) {
-            runCatching {
-                androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
-                    .sendKeyDownUpSync(android.view.KeyEvent.KEYCODE_BACK)
+            // Send Back to the topmost window (the pop-up), the way the system would.
+            val top = windowViews().lastOrNull()?.first
+            rule.runOnUiThread {
+                val target = top ?: rule.activity.window.decorView
+                val now = android.os.SystemClock.uptimeMillis()
+                target.dispatchKeyEvent(android.view.KeyEvent(now, now, android.view.KeyEvent.ACTION_DOWN, android.view.KeyEvent.KEYCODE_BACK, 0))
+                target.dispatchKeyEvent(android.view.KeyEvent(now, now, android.view.KeyEvent.ACTION_UP, android.view.KeyEvent.KEYCODE_BACK, 0))
             }
             settle()
             return if (overlayRoots().size < before) "pressed Back, the pop-up closed" else "pressed Back"

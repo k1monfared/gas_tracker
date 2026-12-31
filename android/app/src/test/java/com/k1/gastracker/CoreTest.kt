@@ -333,8 +333,8 @@ class WindowingTest {
         assertEquals(2, view.nRefills)
         assertEquals(160.0, view.actualCost!!, 1e-9)
         assertEquals(1000.0, view.actualDistanceKm!!, 1e-9)
-        val coverage = ChronoUnit.DAYS.between(LocalDate.parse("2026-07-21"), today).toInt() + 1
-        assertEquals(160.0 / coverage * view.periodDays, view.extrapolatedCost!!, 1e-9)
+        val span = ChronoUnit.DAYS.between(LocalDate.parse("2026-07-21"), today).toInt()
+        assertEquals(80.0 / span * view.periodDays, view.extrapolatedCost!!, 1e-9)
     }
 
     @Test

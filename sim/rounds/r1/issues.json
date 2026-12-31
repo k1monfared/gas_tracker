@@ -1,0 +1,1169 @@
+[
+ {
+  "title": "Monthly spend and distance projected from 2 fill-ups over 21 days, inflated and ignores a year of history",
+  "where": "Dashboard, Monthly view",
+  "steps": [
+   17,
+   20,
+   27
+  ],
+  "severity": 3,
+  "kind": "data",
+  "suggestion": "Base the typical month on the past 12 months (3,056.05 / 12 = about 255 CAD). If you project from recent fill-ups, leave the first fill-up's cost and distance out of the window or use the window that fuel actually covers: 147.33 CAD and 1,135 km cover 31 days, not 21, which gives about 145 CAD and 1,114 km a month, not 213.54 and 1,645.",
+  "persona": "p01-maya"
+ },
+ {
+  "title": "Yearly view says 'Based on last year \u00b7 2 fill-ups' when 41 fill-ups are used",
+  "where": "Dashboard, Yearly view",
+  "steps": [
+   22
+  ],
+  "severity": 3,
+  "kind": "bug",
+  "suggestion": "Show the real number of fill-ups in the window (41), not the count from the Monthly view.",
+  "persona": "p01-maya"
+ },
+ {
+  "title": "Yearly 'estimate' shown next to the actual past-year total, nearly identical and labelled as from recent fill-ups",
+  "where": "Dashboard, Yearly view",
+  "steps": [
+   22,
+   25
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "When a full year of history exists, show only 'Past year spend' and 'Past year distance', or explain what the average adds. Don't call it 'Projected from your recent fill-ups' when it uses the whole year.",
+  "persona": "p01-maya"
+ },
+ {
+  "title": "Two 'Fuel economy' tiles with different values and no period",
+  "where": "Dashboard",
+  "steps": [
+   17,
+   22
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "Name the period on each tile, for example 'Fuel economy, all time' (8.9) and 'Fuel economy, last 2 tanks' (8.7).",
+  "persona": "p01-maya"
+ },
+ {
+  "title": "Chart date labels truncated so 12/31 reads as 12/3 and 12/11 as 12/1",
+  "where": "Dashboard, Fuel economy per tank and Price per L charts",
+  "steps": [
+   20,
+   21,
+   29
+  ],
+  "severity": 2,
+  "kind": "visual",
+  "suggestion": "Show fewer x-axis labels or shorter formats (for example 'Dec 31' on the first and last points only) so no label is cut off.",
+  "persona": "p01-maya"
+ },
+ {
+  "title": "Save button below the fold on the Log form; form stays scrolled down with Octane focused after saving",
+  "where": "Log",
+  "steps": [
+   13,
+   14,
+   15
+  ],
+  "severity": 1,
+  "kind": "usability",
+  "suggestion": "Pin 'Save fill-up' to the bottom of the screen and scroll back to the top after a save.",
+  "persona": "p01-maya"
+ },
+ {
+  "title": "Recent station buttons not visible without scrolling",
+  "where": "Log",
+  "steps": [
+   8,
+   10
+  ],
+  "severity": 1,
+  "kind": "usability",
+  "suggestion": "Put the recent station buttons directly under the Station field, high enough to see on a normal phone screen.",
+  "persona": "p01-maya"
+ },
+ {
+  "title": "History cards inconsistent: km driven only on newest card, first card lacks economy without explanation, trailing zeros dropped",
+  "where": "History",
+  "steps": [
+   31,
+   36,
+   41
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Show distance driven on every card, say 'first fill-up, no economy yet' on the oldest, and keep 3 decimals for price per L (1.570, 1.690) and 2 for litres (49.40).",
+  "persona": "p01-maya"
+ },
+ {
+  "title": "Monthly spend projection nearly double: first fill-up's cost counted against an 11-day window",
+  "where": "Dashboard, Monthly view",
+  "steps": [
+   36,
+   37
+  ],
+  "severity": 3,
+  "kind": "data",
+  "suggestion": "Leave the oldest fill-up's cost out of the projection window (59.33 over 10 days is about 180 USD a month, not 344.66), or hide the projection until there are enough fill-ups. Monthly spend divided by monthly distance (0.355) should match Cost per mi (0.169).",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "Save message after a back-dated fill-up doesn't mention the newly available mpg",
+  "where": "Log, save confirmation",
+  "steps": [
+   34,
+   35
+  ],
+  "severity": 2,
+  "kind": "missing",
+  "suggestion": "When a save makes a tank's fuel economy available, even another tank's, say so: 'Saved. Your Dec 31 tank: 17.7 mpg.'",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "First-run dashboard tiles show bare '-' for distance and cost per mile",
+  "where": "Dashboard, one fill-up",
+  "steps": [
+   15,
+   16,
+   18
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "Replace the dashes in Distance in view, Cost per mi, Fuel economy and Last full tank with short text saying what is needed, for example 'after your next full tank'.",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "Price per gal chart y-axis labels '3.1 / 3.0 / 3.0' (duplicate, rounded)",
+  "where": "Dashboard, Price per gal chart",
+  "steps": [
+   39,
+   40,
+   42
+  ],
+  "severity": 2,
+  "kind": "visual",
+  "suggestion": "Use 2 decimals for price axis labels (3.06, 3.03, 2.99), or pick tick values that don't round to the same label.",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "Gallons shown rounded to 2 decimals in History (19.84 vs 19.842 typed)",
+  "where": "History",
+  "steps": [
+   20,
+   43
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Show the fuel amount with the precision the person typed, or 3 decimals for gallons, which matches US pump receipts.",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "Plural errors: '1 fill-ups' and 'Based on last 1 days'",
+  "where": "History header and Dashboard",
+  "steps": [
+   15,
+   20
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Use singular forms: '1 fill-up', 'last 1 day' (or 'today').",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "Save button below the fold on the Log form",
+  "where": "Log",
+  "steps": [
+   10,
+   12,
+   32,
+   34
+  ],
+  "severity": 1,
+  "kind": "usability",
+  "suggestion": "Pin 'Save fill-up' to the bottom of the screen so it's reachable without scrolling.",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "'Fill-up saved.' bar stays on screen after switching to the Dashboard",
+  "where": "Dashboard",
+  "steps": [
+   36
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Dismiss the save message when the person leaves the Log tab.",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "Weekly and monthly projections overstate spend and distance by about 40%",
+  "where": "Dashboard, Show spending (Weekly/Monthly)",
+  "steps": [
+   21,
+   27,
+   28
+  ],
+  "severity": 3,
+  "kind": "data",
+  "suggestion": "The window 'last 25 days' includes the distance driven before its first fill-up (408.6 km from 25 Nov to 7 Dec), so 753 mi and 103.46 GBP that actually cover about 36 days are divided by 25 days. The result is 917 mi and 125.96 GBP a month, against a real history of about 630 mi and about 94 GBP a month. Measure the window from the fill-up before the first counted one, or leave out the first fill-up's distance and cost.",
+  "persona": "p03-priya"
+ },
+ {
+  "title": "History shows older entries in km although the person uses miles",
+  "where": "History list",
+  "steps": [
+   32,
+   35
+  ],
+  "severity": 3,
+  "kind": "data",
+  "suggestion": "Convert every 'driven' distance to the display distance unit (503 km becomes 312.6 mi). Today's entry shows '187 mi driven' and the 20 Dec entry right below it shows '503 km driven'.",
+  "persona": "p03-priya"
+ },
+ {
+  "title": "Settings shows Distance 'km' while Log and Dashboard use miles",
+  "where": "Settings, Units and currency",
+  "steps": [
+   41
+  ],
+  "severity": 3,
+  "kind": "bug",
+  "suggestion": "Make the Settings distance button reflect the unit the dashboard and the log form actually use, or check whether the setup applied the distance unit. The person cannot tell which unit is in force.",
+  "persona": "p03-priya"
+ },
+ {
+  "title": "Price typed in pence (142.9) accepted silently, giving 0.14 L",
+  "where": "Log form, Price per L",
+  "steps": [
+   6,
+   7
+  ],
+  "severity": 3,
+  "kind": "usability",
+  "suggestion": "UK pumps show pence per litre. When the GBP price per litre is above about 10, offer 'Did you mean 1.429 GBP/L?', or accept pence. Also flag a worked-out amount that is implausibly small (0.14 L for 20 GBP).",
+  "persona": "p03-priya"
+ },
+ {
+  "title": "Chart dates use US month/day order and overlap or get cut off",
+  "where": "Dashboard, Fuel economy per tank and Price per L charts",
+  "steps": [
+   24,
+   25
+  ],
+  "severity": 2,
+  "kind": "visual",
+  "suggestion": "Use the phone's date order (en-GB 7/12 or '7 Dec'), show fewer labels so they do not run together ('9/149/29'), and do not truncate them ('12/2' for 20 Dec, '12/3' for 31 Dec).",
+  "persona": "p03-priya"
+ },
+ {
+  "title": "Price chart axis shows the same value twice",
+  "where": "Dashboard, Price per L (GBP) chart",
+  "steps": [
+   25
+  ],
+  "severity": 2,
+  "kind": "visual",
+  "suggestion": "The axis reads 1.5, 1.5, 1.4. Use enough decimals for the range (1.40 / 1.45 / 1.50).",
+  "persona": "p03-priya"
+ },
+ {
+  "title": "Two 'Fuel economy' cards with different values and no explanation",
+  "where": "Dashboard",
+  "steps": [
+   21
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "Label them, for example 'Fuel economy, all time 46.1' and 'Fuel economy, last 25 days 44.7'.",
+  "persona": "p03-priya"
+ },
+ {
+  "title": "Partial-fill confirmation does not say the cost was counted",
+  "where": "Log form, snackbar after save",
+  "steps": [
+   18,
+   19
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Add the amount, for example 'Partial fill saved: 20.00 GBP added to December. Fuel economy is worked out at your next full tank.'",
+  "persona": "p03-priya"
+ },
+ {
+  "title": "Save snackbar covers the Recent stations chips",
+  "where": "Log form after save",
+  "steps": [
+   19
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Keep the chips visible above the snackbar, or let the snackbar time out sooner.",
+  "persona": "p03-priya"
+ },
+ {
+  "title": "Monthly projection more than doubles spend and distance",
+  "where": "Dashboard, Show spending (Monthly)",
+  "steps": [
+   19
+  ],
+  "severity": 3,
+  "kind": "data",
+  "suggestion": "'Based on last 13 days \u00b7 2 fill-ups' divides 1,045 km and 129.86 EUR, which were driven and bought over 29 days (02.12 to 31.12), by 13 days. The result is 2,447 km and 304.05 EUR a month, against a real 1,000 km and 125 EUR. Start the window at the previous fill-up, and base the projection on a longer period.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "Consumption and price charts limited to the last 12 tanks",
+  "where": "Dashboard, Fuel economy per tank and Price per L charts",
+  "steps": [
+   22,
+   23,
+   25,
+   28
+  ],
+  "severity": 3,
+  "kind": "missing",
+  "suggestion": "Offer a period choice (6 months / 12 months / all) or scrolling, so summer and winter can be compared (S2.3). Winter tanks from January to March 2026 are not visible at all.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "Yearly view says '2 fill-ups' for the past year",
+  "where": "Dashboard, Show spending (Yearly)",
+  "steps": [
+   29
+  ],
+  "severity": 2,
+  "kind": "bug",
+  "suggestion": "Show the real count (23 fill-ups in the past 365 days). Also explain or drop 'Yearly average spend 1,547.10' when 'Past year spend 1,504.71' covers a full year.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "Chart date labels in US order, truncated and overlapping",
+  "where": "Dashboard charts",
+  "steps": [
+   22,
+   23
+  ],
+  "severity": 2,
+  "kind": "visual",
+  "suggestion": "Use the phone's date format (de-DE 04.07., 31.12.), show fewer labels, and never truncate ('12/1' for 19.12, '12/3' for 31.12, '10/1' for 17.10). Add the year to the monthly chart.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "Decimal point instead of comma in worked-out fields, edit form and chart axes",
+  "where": "Log form (Total paid), Edit form, chart axes",
+  "steps": [
+   7,
+   34,
+   36,
+   22
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "Format worked-out and pre-filled numbers and axis labels with the locale's decimal separator (63,35; 39,17; 1,834; 188,6). On the same screen, '54.633 km' uses the point as the thousands separator.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "CSV distance column empty for odometer entries, no consumption column",
+  "where": "Exported CSV",
+  "steps": [
+   48
+  ],
+  "severity": 2,
+  "kind": "data",
+  "suggestion": "Write the distance since the previous fill-up for every row (26 of 27 are empty) and add an L/100 km column (empty for partial or missed fills). Optionally offer semicolon with decimal comma for German Excel.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "Notes cannot be used for comparison",
+  "where": "History, Dashboard charts",
+  "steps": [
+   14,
+   31
+  ],
+  "severity": 2,
+  "kind": "missing",
+  "suggestion": "Show notes as markers on the consumption chart, or allow a before/after split around a note such as a tyre change.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "Edit form leaves 'Distance since last fill-up' empty",
+  "where": "Edit fill-up form",
+  "steps": [
+   34
+  ],
+  "severity": 1,
+  "kind": "usability",
+  "suggestion": "Fill in 574 km from the odometer 53111 and 'last logged 52.537', as the new-entry form does.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "Average price card does not say its period",
+  "where": "Dashboard",
+  "steps": [
+   19
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Label it, for example 'Average price (all time)', since the cards next to it are for this month.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "History odometer entries do not show distance driven; mixed languages",
+  "where": "History list",
+  "steps": [
+   31
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Show 'km driven' on every full-tank card, not only on entries where it was typed. 'Dezember 2026 \u00b7 188,63 EUR spent' mixes German and English.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "Undo puts the restored entry in a different position, so the next delete hit the same entry again",
+  "where": "History, after Undo on the delete message",
+  "steps": [
+   44,
+   47,
+   50
+  ],
+  "severity": 3,
+  "kind": "bug",
+  "suggestion": "Restore the entry to its original position and keep a stable order for same-day entries (e.g. by time saved).",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "No duplicate warning for an identical fill-up (same date, same odometer, 0 km, same amount and cost)",
+  "where": "Log screen, Save fill-up",
+  "steps": [
+   35,
+   39,
+   41
+  ],
+  "severity": 3,
+  "kind": "missing",
+  "suggestion": "Before saving, warn when a fill-up on the same date with the same odometer or 0 km distance and the same amount already exists; offer Save anyway or Cancel.",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "Same-day duplicate entries are hard to tell apart and the delete message does not say which one was deleted",
+  "where": "History cards and delete message",
+  "steps": [
+   42,
+   44,
+   50
+  ],
+  "severity": 2,
+  "kind": "usability",
+  "suggestion": "Show station or 'no station' and distance on every card, and put amount, cost and station in 'Deleted the fill-up from ...'.",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "Surviving duplicate was stored with 0 km distance and no station; the complete entry was the one deleted",
+  "where": "History, entry for 22 dic",
+  "steps": [
+   35,
+   50,
+   58
+  ],
+  "severity": 2,
+  "kind": "data",
+  "suggestion": "Recompute the distance from the odometer when neighbouring entries change, or warn on a 0 km distance when saving.",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "Monthly spend, monthly distance and cost per km don't agree (1.823 km x 0,133 EUR/km is about 242 EUR, not 166,17 EUR)",
+  "where": "Dashboard, Monthly spending block",
+  "steps": [
+   29,
+   55
+  ],
+  "severity": 3,
+  "kind": "data",
+  "suggestion": "Work out distance and spend over the same window (the distance seems to include the 504 km driven before the window started), and note that a missed fill-up means spend is under-counted.",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "Two cards both labelled 'Fuel economy' show different values (7,4 and 7,3) with no period given",
+  "where": "Dashboard",
+  "steps": [
+   29,
+   55
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "Label them 'Fuel economy, all time' and 'Fuel economy, last 26 days'.",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "Mixed number and date formats for es-ES: input boxes, hints and chart axis use a decimal point; the date picker is in English with a Sunday start",
+  "where": "Log form, date picker, Cost per month chart",
+  "steps": [
+   3,
+   19,
+   29
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "Format input values, hints, chart axis labels and the date picker with the phone's locale, and accept a decimal comma when typing.",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "When Save fails, the screen scrolls to the last error and hides the odometer error above it",
+  "where": "Log screen, Save fill-up with several errors",
+  "steps": [
+   11,
+   12
+  ],
+  "severity": 2,
+  "kind": "usability",
+  "suggestion": "Scroll to the first invalid field, or show a short summary such as '2 fields need fixing: Odometer, Fuel amount'.",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "Save confirmation covers the Save button and does not say what was saved",
+  "where": "Log screen, save message",
+  "steps": [
+   26,
+   27,
+   39,
+   40
+  ],
+  "severity": 1,
+  "kind": "usability",
+  "suggestion": "Include date, litres and cost in the message ('Saved 22 dic: 41,2 L, 74,98 EUR') and don't cover the Save button.",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "Saving a second USD fill-up fails silently: 'mixed currencies in dataset: [CAD, USD]'; entry lost",
+  "where": "Log screen, Save fill-up (fill-up in USD, total entered, after an earlier USD fill-up)",
+  "steps": [
+   41,
+   42,
+   43
+  ],
+  "severity": 4,
+  "kind": "bug",
+  "suggestion": "Allow any mix of currencies when saving and computing; if a save fails, show an error and keep the typed values in the form.",
+  "persona": "p06-tom"
+ },
+ {
+  "title": "Choosing gal on one fill-up silently changes the app-wide Fuel amount setting to gal",
+  "where": "Log form unit chip -> Settings > Fuel amount; Dashboard average price and price chart",
+  "steps": [
+   7,
+   26,
+   29,
+   46
+  ],
+  "severity": 3,
+  "kind": "bug",
+  "suggestion": "Treat the form's unit and currency chips as per-fill-up choices and leave the Settings units (and the dashboard units) unchanged.",
+  "persona": "p06-tom"
+ },
+ {
+  "title": "Chart date labels cut off ('12/3' for Dec 31, '10/1' for Oct 14)",
+  "where": "Dashboard, Fuel economy per tank and Price per gal charts",
+  "steps": [
+   29,
+   30
+  ],
+  "severity": 3,
+  "kind": "visual",
+  "suggestion": "Show fewer x-axis labels, shorten to month names, or rotate labels so dates are never truncated.",
+  "persona": "p06-tom"
+ },
+ {
+  "title": "'gal' does not say US or imperial gallons",
+  "where": "Log form fuel unit menu, Settings > Fuel amount",
+  "steps": [
+   5,
+   7
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "Label it 'US gal' (and 'imp gal' if supported).",
+  "persona": "p06-tom"
+ },
+ {
+  "title": "Log form stays on gal/USD after home currency is back to CAD, with only small chips to show it",
+  "where": "Log screen",
+  "steps": [
+   31,
+   58,
+   59
+  ],
+  "severity": 2,
+  "kind": "usability",
+  "suggestion": "Show a clear note when the form's unit or currency differs from Settings, with a one-tap 'back to L and CAD'.",
+  "persona": "p06-tom"
+ },
+ {
+  "title": "No visible exchange rate or rate date on converted fill-ups; no way to tell what happens offline",
+  "where": "History card for USD fill-up, Settings > Exchange rates",
+  "steps": [
+   23,
+   47
+  ],
+  "severity": 2,
+  "kind": "missing",
+  "suggestion": "Show the rate and its date on converted entries (e.g. in the edit view), and mark entries waiting for a rate when offline.",
+  "persona": "p06-tom"
+ },
+ {
+  "title": "Tab labels break mid-word at large text",
+  "where": "Top tab bar (all screens)",
+  "steps": [
+   0,
+   14,
+   40,
+   44,
+   47,
+   54
+  ],
+  "severity": 3,
+  "kind": "visual",
+  "suggestion": "At font scale 1.6 the tabs read 'Dashb/oard', 'Histor/y', 'Settin/gs'. Prevent breaking inside words: allow whole-word wrapping, shrink tab text within limits, use icon plus label, or make tabs scrollable.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Dollar sign in Total paid accepted silently but not understood",
+  "where": "Log form, Total paid field",
+  "steps": [
+   21,
+   22,
+   24
+  ],
+  "severity": 3,
+  "kind": "usability",
+  "suggestion": "Either strip a leading currency symbol (and thousands separators) when parsing, or show an inline error such as 'Type the amount without $'. The Price per L field stayed blank with no explanation.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Fuel economy menu text does not scale with large font and has no explanation",
+  "where": "Welcome card / Settings, fuel economy pop-up menu",
+  "steps": [
+   7,
+   8
+  ],
+  "severity": 2,
+  "kind": "accessibility",
+  "suggestion": "Use the body text style that follows the system font scale for menu items, and add a one-line description per option (for example 'L/100 km: litres per 100 km, lower is better').",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Date picker title and Cancel/OK stay small at large text",
+  "where": "Select date dialog",
+  "steps": [
+   36,
+   37
+  ],
+  "severity": 2,
+  "kind": "accessibility",
+  "suggestion": "Check the date picker at font scale 1.6+; make sure the headline, 'Select date' and the Cancel/OK buttons follow the font scale, or use a larger theme style for them.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Dashboard shows bare dashes and repeats 'Fuel economy'",
+  "where": "Dashboard, first-fill-up state",
+  "steps": [
+   40,
+   41
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "Replace '-' with a short reason ('Needs one more full tank', 'Needs two odometer readings'). Give the second Fuel economy tile in the spending section a distinct name, such as 'Fuel economy in this period', or hide it when empty.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Plural grammar: '1 days', '1 fill-ups'",
+  "where": "Dashboard spending summary; History header",
+  "steps": [
+   40,
+   44
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Use plural resources: '1 day', '1 fill-up'.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Price unit wraps as 'CAD/' + 'L' in History card",
+  "where": "History entry card",
+  "steps": [
+   44,
+   45
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Keep a value and its unit together with non-breaking characters, or move price per unit to its own line at large font scales.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "'No distance data' chart message is unclear after entering an odometer",
+  "where": "Dashboard, Fuel economy per tank chart",
+  "steps": [
+   42,
+   43
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Say what is needed, for example 'Shows up after your next full tank'.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Money shown as '61.38 CAD' rather than '$61.38' for a Canadian user",
+  "where": "Dashboard, History",
+  "steps": [
+   40,
+   44
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "When the home currency matches the phone's locale currency, consider formatting with the local symbol ($61.38), keeping the currency code only when several currencies appear.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Technical 'frankfurter.dev' note in Settings",
+  "where": "Settings, Backup and restore footer",
+  "steps": [
+   49,
+   50
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Use plainer words ('exchange rates are downloaded from a free online service') or move the service name to an About section.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Edit and Delete buttons in History do not name their entry",
+  "where": "History list",
+  "steps": [
+   23,
+   24,
+   31
+  ],
+  "severity": 3,
+  "kind": "accessibility",
+  "suggestion": "Give each button a content description including the entry date (for example 'Delete fill-up from Thu, Dec 31'), or expose Edit/Delete as custom accessibility actions on the entry item so they are not separate ambiguous stops.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Back did not close the fuel economy pop-up menu; user trapped",
+  "where": "Settings, Fuel economy menu",
+  "steps": [
+   47,
+   49,
+   51,
+   54,
+   56
+  ],
+  "severity": 3,
+  "kind": "bug",
+  "suggestion": "Check that Back and TalkBack's dismiss gesture close the DropdownMenu (onDismissRequest). This may be a test-rig limitation; verify on a device. If the app is at fault, raise to severity 4, because it blocks a screen-reader user.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Two Dashboard items both called 'Fuel economy' with different values",
+  "where": "Dashboard",
+  "steps": [
+   35,
+   36,
+   38
+  ],
+  "severity": 3,
+  "kind": "wording",
+  "suggestion": "Name them by period: 'Fuel economy, all time' (23.2) and 'Fuel economy, last 25 days' (23.1), visually and in the content description.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "'Average price' does not say it is the all-time average",
+  "where": "Dashboard",
+  "steps": [
+   35,
+   36
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "Label the period ('Average price, all time', or over the selected period) so it is not read as current price.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Dashboard tiles announce label and value twice",
+  "where": "Dashboard tiles",
+  "steps": [
+   35,
+   36,
+   42
+  ],
+  "severity": 2,
+  "kind": "accessibility",
+  "suggestion": "Merge each tile into one node with a single description ('Fuel economy: 23.2 mpg (US)') and hide the child texts from accessibility.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Chart axis labels read as 12 separate items; description gives only the latest value",
+  "where": "Dashboard charts",
+  "steps": [
+   35,
+   38,
+   42
+  ],
+  "severity": 2,
+  "kind": "accessibility",
+  "suggestion": "Hide axis tick labels from TalkBack and extend the chart description with date range, min, max and trend.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Unit buttons announced as bare 'mi', 'gal', 'USD' without context",
+  "where": "Settings rows; Log form unit buttons",
+  "steps": [
+   0,
+   44,
+   45
+  ],
+  "severity": 2,
+  "kind": "accessibility",
+  "suggestion": "Give unit buttons descriptions like 'Distance unit: miles' / 'Fuel amount unit: gallons, change', or merge the row label and button into one node.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Edit form leaves 'Distance since last fill-up' blank",
+  "where": "Log form in edit mode",
+  "steps": [
+   31,
+   32
+  ],
+  "severity": 2,
+  "kind": "bug",
+  "suggestion": "When editing an entry whose previous odometer is known, fill the distance (32,565 - 32,306 = 259 mi) the same way a new entry does.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "No clear way announced to cancel editing; edit-mode state after leaving unconfirmed",
+  "where": "Log form in edit mode",
+  "steps": [
+   31,
+   32,
+   33
+  ],
+  "severity": 2,
+  "kind": "usability",
+  "suggestion": "Put a 'Cancel editing' button right after the 'Editing the fill-up from...' heading, and clear edit mode (or announce it is still active) when the user switches tabs.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Cost per mile shown with only two decimals",
+  "where": "Dashboard, Cost per mi",
+  "steps": [
+   35,
+   42
+  ],
+  "severity": 1,
+  "kind": "data",
+  "suggestion": "Show per-distance cost with three decimals or in cents (6.97 cents/mi), so it reads as more than 0.07.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Computed total announced as '42.8' instead of '42.80'",
+  "where": "Log form, Total paid (computed)",
+  "steps": [
+   7,
+   9
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Format computed money values with the currency's decimals (42.80); the same applies to '10.7' in the edit form.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "'More details' does not announce expanded/collapsed state",
+  "where": "Log form",
+  "steps": [
+   13,
+   14
+  ],
+  "severity": 1,
+  "kind": "accessibility",
+  "suggestion": "Add stateDescription 'expanded'/'collapsed', or change the label to 'Fewer details' when open.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Only the newest History entry announces miles driven",
+  "where": "History list",
+  "steps": [
+   23,
+   24
+  ],
+  "severity": 1,
+  "kind": "data",
+  "suggestion": "Show 'N mi driven' for every entry where the previous odometer is known, not only for entries saved with a stored distance.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Nested parentheses in 'Fuel economy per tank (mpg (US))'",
+  "where": "Dashboard chart title",
+  "steps": [
+   35,
+   38
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Write 'Fuel economy per tank, US mpg' or similar.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Test fixture has unrealistic prices (~$0.87-0.97 per US gallon)",
+  "where": "Test fixture sim/fixtures/us-miles-usd.json (not an app bug)",
+  "steps": [
+   23,
+   35
+  ],
+  "severity": 2,
+  "kind": "data",
+  "suggestion": "Regenerate the US fixture with realistic per-gallon costs (about $3 to $4 per gallon) so dashboard averages, cost per mile and projections can be judged in later rounds. Optionally have the app warn when a price per unit jumps more than about 2x from recent entries.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Saving a fill-up fails silently after restoring a backup that contains other-currency fill-ups",
+  "where": "Log screen, Save fill-up",
+  "steps": [
+   48,
+   49,
+   57
+  ],
+  "severity": 4,
+  "kind": "bug",
+  "suggestion": "Saving must work when history holds fill-ups in several currencies (the restored backup has two USD entries). The rig recorded IllegalArgumentException: mixed currencies in dataset: [EUR, USD]. Convert to the home currency or skip unconvertible entries in whatever summary runs on save, and if a save ever fails, show an error and keep the form.",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "Restore can only replace, not add, so a fill-up logged on the new phone is lost",
+  "where": "Replace your history? dialog",
+  "steps": [
+   24,
+   27,
+   31,
+   33
+  ],
+  "severity": 3,
+  "kind": "missing",
+  "suggestion": "Offer 'Add to my history' (merge, skipping exact duplicates) next to 'Replace', and say how many fill-ups each choice would leave.",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "A fill-up with no distance inflates overall fuel economy",
+  "where": "Dashboard, Fuel economy card",
+  "steps": [
+   40
+  ],
+  "severity": 3,
+  "kind": "data",
+  "suggestion": "Shows 8.6 L/100 km; litres over km for entries that have a distance gives about 8.3. The 56.6 L from the 10 May 2026 entry, which has no km, is counted without its distance. Leave fuel without a distance out of the economy figure, as for a missed fill-up.",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "Tank after a no-distance fill-up shows an impossible 17.7 L/100 km",
+  "where": "History, Sat 30 May 2026 entry",
+  "steps": [
+   57
+  ],
+  "severity": 3,
+  "kind": "data",
+  "suggestion": "41.9 L over 473.1 km is 8.9 L/100 km. When the previous fill-up has no distance, either use this entry's own trip distance and litres, or skip economy for it and say why.",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "Restore dialog does not show what is in the backup",
+  "where": "Replace your history? dialog",
+  "steps": [
+   24,
+   31
+  ],
+  "severity": 2,
+  "kind": "missing",
+  "suggestion": "Show the date range, units and currencies of the file (for example 21 Aug 2024 to 19 Aug 2026, km, L, EUR and USD) so the person can tell they picked the right file before replacing.",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "Old status banners stay pinned above the tabs and outlive the action they describe",
+  "where": "Top banner on every tab",
+  "steps": [
+   14,
+   17,
+   20,
+   24,
+   27,
+   33,
+   42,
+   47
+  ],
+  "severity": 2,
+  "kind": "usability",
+  "suggestion": "Clear or replace the banner when a new action starts (opening the picker, cancelling a dialog, switching to Log), or let it time out. After Cancel, say 'Restore cancelled. Nothing was changed.'",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "Dashboard says 'Based on no data' right after restoring two years of history",
+  "where": "Dashboard, Monthly spending section",
+  "steps": [
+   40
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "Name the period: 'No fill-ups in December 2026 yet.' Optionally offer to jump to the last month with data.",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "Cost-per-month chart ends at the last month with data, not at today",
+  "where": "Dashboard, Cost per month chart",
+  "steps": [
+   40
+  ],
+  "severity": 2,
+  "kind": "data",
+  "suggestion": "The 12 points run Sep 2025 to Aug 2026 and leave out Sep to Dec 2026. Plot the last 12 calendar months up to the current one, with empty months shown as zero or as gaps, and label the x axis with months.",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "Suggested backup file name has no date",
+  "where": "Export backup save dialog",
+  "steps": [
+   52
+  ],
+  "severity": 1,
+  "kind": "usability",
+  "suggestion": "Suggest gas-tracker-backup-YYYY-MM-DD.json so several backups can be told apart.",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "'1 fill-ups' plural",
+  "where": "Replace your history? dialog and History header",
+  "steps": [
+   20,
+   24
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Use proper plural forms: '1 fill-up'.",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "Partial fill logged after a full tank on the same day is treated as earlier and changes that tank's economy",
+  "where": "History and Dashboard (Last full tank, Fuel economy per tank chart)",
+  "steps": [
+   11,
+   14,
+   26,
+   28,
+   31,
+   41
+  ],
+  "severity": 3,
+  "kind": "data",
+  "suggestion": "The BP full tank saved as 9.3 L/100 km (29.61 L / 318.4 km) became 9.7 after a later 15 L partial on the same date was folded into it ((29.61+15)/(318.4+142)). Keep same-date entries in entry order (or store a time), list the newest first, and carry a partial forward to the next full tank, as the saved message says.",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "'Monthly spend' is a 20-day projection, far above a typical month",
+  "where": "Dashboard, Monthly and Weekly spending",
+  "steps": [
+   31,
+   34,
+   39
+  ],
+  "severity": 3,
+  "kind": "data",
+  "suggestion": "Shows 530.98 AUD a month, while the past-year average is about 206 AUD (2,468.60 over 12 months). Show the long-run monthly average as the main figure, or label this one clearly as 'last 20 days, projected' and show the typical month beside it. Don't count the spend of the fill-up that opens the window.",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "Wrong fill-up count in the 'Based on' line",
+  "where": "Dashboard, spending section header",
+  "steps": [
+   31,
+   36
+  ],
+  "severity": 2,
+  "kind": "bug",
+  "suggestion": "Monthly says '4 fill-ups' when 5 are in the last 20 days. Yearly says 'Based on last year \u00b7 4 fill-ups' when the past year has 32. Show the number of fill-ups actually used for each view.",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "Chart date labels are US month/day, clipped and overlapping",
+  "where": "Dashboard, Fuel economy per tank and Price per L charts",
+  "steps": [
+   41,
+   44,
+   46,
+   48
+  ],
+  "severity": 3,
+  "kind": "visual",
+  "suggestion": "Labels read '9/1 9/16 9/25 10/1 10/2 11/5 11/1 12/1 12/1 12/2 12/3 12/3', so 12/1 and 12/12 look the same, two labels read 12/3, and en-AU readers see 9/1 as 9 January. Use the locale's short date (31/12 or 31 Dec), thin out labels to those that fit, and never truncate them.",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "Price-per-litre axis labels repeat ('2.0, 2.0, 1.9')",
+  "where": "Dashboard, Price per L (AUD) chart",
+  "steps": [
+   41,
+   44
+  ],
+  "severity": 2,
+  "kind": "visual",
+  "suggestion": "Prices range from 1.901 to 2.049 AUD/L. Use 2 or 3 decimals on this axis so every label is distinct and readable.",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "No way to see spend for a chosen period such as the Australian financial year",
+  "where": "Dashboard, spending section",
+  "steps": [
+   33,
+   36
+  ],
+  "severity": 2,
+  "kind": "missing",
+  "suggestion": "Add a date-range or financial-year option (1 Jul to 30 Jun for en-AU) showing spend, distance and fill-up count, for tax claims.",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "Projected yearly figure shown next to the real past-year total",
+  "where": "Dashboard, Yearly view",
+  "steps": [
+   36
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "'Yearly average spend 2,495.95 (projected)' next to 'Past year spend 2,468.60' is confusing when a full year of data exists. Show the real total first and drop or demote the projection.",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "Selected period chip barely stands out in dark mode",
+  "where": "Dashboard, Weekly/Monthly/Yearly chips",
+  "steps": [
+   31,
+   34,
+   36,
+   39
+  ],
+  "severity": 1,
+  "kind": "accessibility",
+  "suggestion": "Give the selected chip a stronger fill or a check mark, not just a slightly lighter grey.",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "Odometer field comes first for a trip-meter user",
+  "where": "Log screen",
+  "steps": [
+   3,
+   19,
+   59
+  ],
+  "severity": 1,
+  "kind": "usability",
+  "suggestion": "When recent fill-ups were logged by trip distance only, put 'Distance since last fill-up' first or collapse Odometer.",
+  "persona": "p10-kai"
+ }
+]
