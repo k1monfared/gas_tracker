@@ -1,1 +1,1 @@
-{"scripts": "sim/rounds/diag2/scripts", "out": "sim/rounds/r1-tour/out", "label": "tour after scroll fix", "attempt": 1}
+{"scripts": "sim/rounds/r1/scripts", "out": "sim/rounds/r1/out", "label": "round 1, 10 simulated users", "attempt": 1}

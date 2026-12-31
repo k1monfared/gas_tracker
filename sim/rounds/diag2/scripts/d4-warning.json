@@ -1,1 +1,0 @@
-{"id":"d4-warning","setup":{"seed":"few-refills.json","homeCurrency":"EUR","inputCurrency":"EUR","locale":"en-IE"},"steps":[{"do":"fill","target":"Odometer","text":"14600"},{"do":"fill","target":"Fuel amount","text":"10"},{"do":"tap","target":"Save fill-up"},{"do":"see"}]}

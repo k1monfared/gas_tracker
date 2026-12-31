@@ -1,8 +1,0 @@
-{"id":"tour-seeded","persona":"Tour of the app with 13 months of history in km, litres and euros.",
- "setup":{"seed":"steady-km-eur.json","homeCurrency":"EUR","inputCurrency":"EUR","distanceUnit":"KM","volumeUnit":"LITER","economyUnit":"L_PER_100_KM","locale":"de-DE"},
- "steps":[
-  {"do":"see"},{"do":"scroll"},{"do":"see"},{"do":"scroll"},{"do":"see"},
-  {"do":"tap","target":"Dashboard"},{"do":"see"},{"do":"scroll"},{"do":"see"},{"do":"scroll"},{"do":"see"},{"do":"scroll"},{"do":"see"},
-  {"do":"tap","target":"History"},{"do":"see"},{"do":"scroll"},{"do":"see"},
-  {"do":"tap","target":"Settings"},{"do":"see"}
- ]}
