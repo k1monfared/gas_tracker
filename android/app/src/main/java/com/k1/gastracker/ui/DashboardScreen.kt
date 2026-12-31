@@ -46,6 +46,7 @@ import com.k1.gastracker.core.flowValue
 import com.k1.gastracker.core.periodSeries
 import com.k1.gastracker.core.priceSeries
 import com.k1.gastracker.core.recentWindow
+import com.k1.gastracker.core.STALE_AFTER_MIN_DAYS
 import com.k1.gastracker.core.windowRatios
 import com.k1.gastracker.core.yearlyView
 import com.k1.gastracker.ui.components.Selector
@@ -99,6 +100,7 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
         }
     }
     val ratios = remember(ratioSamples) { windowRatios(ratioSamples) }
+    val lastFillDaysAgo = dataset.samples.maxOfOrNull { it.date }?.let { ChronoUnit.DAYS.between(it, today) } ?: 0L
     val allTime = remember(dataset) { windowRatios(dataset.samples) }
     val yearly = remember(dataset, today) { yearlyView(dataset.samples, today) }
     val economyPoints = remember(dataset) { efficiencySeries(dataset) }
@@ -266,7 +268,8 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
             }
             if (window.nRefills > 0) {
                 Text(
-                    stringResource(R.string.too_little_history, periodLabel.lowercase(Locale.getDefault())),
+                    if (window.nRefills >= 2 && lastFillDaysAgo > STALE_AFTER_MIN_DAYS) stringResource(R.string.no_recent_fillups)
+                    else stringResource(R.string.too_little_history, periodLabel.lowercase(Locale.getDefault())),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -287,6 +290,8 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
             )
             // Use the same basis as the spend and distance cards above, so the three always agree.
             val costPerKm = when {
+                periodIndex == 2 && yearly.extrapolatedCost != null && (yearly.extrapolatedDistanceKm ?: 0.0) > 0 ->
+                    yearly.extrapolatedCost!! / yearly.extrapolatedDistanceKm!!
                 periodIndex == 2 && yearly.actualCost != null && (yearly.actualDistanceKm ?: 0.0) > 0 ->
                     yearly.actualCost!! / yearly.actualDistanceKm!!
                 periodIndex != 2 && window.canExtrapolate && window.costPerDay != null && (window.distancePerDay ?: 0.0) > 0 ->
@@ -394,7 +399,7 @@ private fun StatCard(
     val description = buildString {
         append(label)
         append(": ")
-        append(if (value == "-") "not available yet" else value)
+        append(if (value == "-") stringResource(R.string.not_enough_data) else value)
         if (estimated) append(", estimated")
         caption?.let { append(", ").append(it) }
     }

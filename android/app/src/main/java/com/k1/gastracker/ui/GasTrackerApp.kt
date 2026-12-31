@@ -150,7 +150,7 @@ fun GasTrackerAppContent(state: UiState, actions: GasTrackerActions) {
             val density = LocalDensity.current
             val screenWidth = LocalConfiguration.current.screenWidthDp.dp
             val labelSize = remember(tabs, screenWidth, density, tabStyle) {
-                val available = with(density) { (screenWidth / tabs.size - 24.dp).toPx() }
+                val available = with(density) { (screenWidth / tabs.size - 36.dp).toPx() }
                 var size = tabStyle.fontSize
                 while (size.value > 9f &&
                     tabs.any { measurer.measure(it, tabStyle.copy(fontSize = size), maxLines = 1, softWrap = false).size.width > available }

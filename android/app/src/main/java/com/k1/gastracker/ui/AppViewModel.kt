@@ -379,6 +379,8 @@ class AppViewModel internal constructor(
     }
 
     override fun importHistory(uri: Uri) {
+        // A new restore replaces the result of the last one on screen.
+        _state.update { it.copy(importMessage = null, importFailed = false) }
         val text = runCatching {
             getApplication<Application>().contentResolver.openInputStream(uri)?.use { input ->
                 input.readBytes().decodeToString()
@@ -427,6 +429,7 @@ class AppViewModel internal constructor(
 
     override fun cancelImport() {
         _state.update { it.copy(pendingImport = null) }
+        post(str(R.string.import_cancelled))
     }
 
     private fun applyImport(text: String) {

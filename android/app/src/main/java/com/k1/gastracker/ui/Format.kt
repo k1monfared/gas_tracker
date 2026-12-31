@@ -52,8 +52,15 @@ fun volumeChoiceLabel(unit: VolumeUnit): String = when (unit) {
     VolumeUnit.GALLON -> "gal (US)"
 }
 
-fun chartDateLabel(date: LocalDate): String =
-    date.format(DateTimeFormatter.ofPattern("d MMM", Locale.getDefault()))
+/** Short day and month in the phone's own order: "Dec 31" in the US, "31 Dec" in the UK. */
+fun chartDateLabel(date: LocalDate): String {
+    val locale = Locale.getDefault()
+    val pattern = java.time.format.DateTimeFormatterBuilder.getLocalizedDateTimePattern(
+        java.time.format.FormatStyle.MEDIUM, null, java.time.chrono.IsoChronology.INSTANCE, locale,
+    )
+    val monthFirst = pattern.indexOf('M').let { m -> m >= 0 && (pattern.indexOf('d') < 0 || m < pattern.indexOf('d')) }
+    return date.format(DateTimeFormatter.ofPattern(if (monthFirst) "MMM d" else "d MMM", locale))
+}
 
 fun sparseLabels(labels: List<String>, maxShown: Int = 6): List<String> {
     if (labels.size <= maxShown) return labels

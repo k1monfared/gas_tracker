@@ -79,7 +79,7 @@
     <string name="fx_retry">Retry rates</string>
     <string name="metric_unavailable">Unavailable because a conversion or value is missing</string>
     <string name="metric_estimated">Projected from your recent fill-ups</string>
-    <string name="no_distance_data">No distance data</string>
+    <string name="no_distance_data">Needs two full tanks with distances</string>
     <string name="no_cost_data">No cost data</string>
     <string name="no_chart_data">No data</string>
     <string name="chart_semantics">Chart of %1$s. %2$d points. Latest value %3$s.</string>
@@ -222,7 +222,9 @@
     <string name="history_octane">Octane %1$s</string>
     <string name="edit_fillup_from">Edit fill-up from %1$s</string>
     <string name="delete_fillup_from">Delete fill-up from %1$s</string>
-    <string name="window_since">since %1$s · %2$s</string>
+    <string name="window_since">the period since %1$s · %2$s</string>
     <string name="missed_in_period">A fill-up was marked as missed in this period, so spending here is lower than it really was.</string>
     <string name="price_use_suggested">Use %1$s</string>
+    <string name="import_cancelled">Restore cancelled. Your history was not changed.</string>
+    <string name="no_recent_fillups">No fill-ups in the last few weeks, so these are totals for the fill-ups in view, not an estimate.</string>
 </resources>
