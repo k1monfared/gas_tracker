@@ -3,7 +3,7 @@
 Persona: Tour of a first launch on a US phone, used to show simulated users what the app looks like.
 
 Setup: seed=none (fresh install), phone language en-US, first launch
-Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2026-12-31.
+Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2027-01-02.
 
 ### Step 0: look
 Screen now:
@@ -24,7 +24,7 @@ Fuel economy
 [button] Fuel economy: mpg (US) | mpg (US)
 [button] Save and start
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""

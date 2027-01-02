@@ -3,7 +3,7 @@
 Persona: Priya, 27, Manchester student on a tight budget, puts in a fixed 20 pounds, uses the trip meter, thinks in miles and UK mpg.
 
 Setup: seed=manual-distance-gbp.json, home currency GBP, distance unit MILE, volume unit LITER, input currency GBP, phone language en-GB, economy unit MPG_UK
-Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2026-12-31.
+Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2027-01-02.
 
 ### Step 0: look
 Screen now:
@@ -13,7 +13,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -49,7 +49,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | mi | filled in from the odometer, or type a trip reading = "187" (focused)
@@ -77,7 +77,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | mi | filled in from the odometer, or type a trip reading = "187"
@@ -101,7 +101,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | mi | filled in from the odometer, or type a trip reading = "187"
@@ -133,7 +133,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | mi | filled in from the odometer, or type a trip reading = "187"
@@ -169,7 +169,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | mi | filled in from the odometer, or type a trip reading = "187"
@@ -262,20 +262,20 @@ Screen now:
 Show costs in
 [button] Show costs in: GBP | GBP
 Fuel economy, all time: 46.1 mpg (UK)
-Last full tank: 42.3 mpg (UK), Sun, 20 Dec 2026
-Spent this month: 103.46 GBP
+Last full tank: 42.3 mpg (UK), Tue, 22 Dec 2026
+Spent this month: 20.00 GBP
 Average price: 1.459 GBP/L
 Show spending
 [checkbox] Weekly
 [checkbox] Monthly (selected)
 [checkbox] Yearly
-Based on since 13 Oct · 7 fill-ups
+Based on the period since 15 Oct · 7 fill-ups
 Monthly spend: 94.33 GBP, estimated
 Monthly distance: 649 mi, estimated
 Fuel economy in this period: 45.2 mpg (UK)
 Cost per mi: 0.145 GBP/mi
 Cost per month (GBP)
-Chart of Cost per month. 9 points. Latest value 103.46 GBP.
+Chart of Cost per month. 10 points. Latest value 20.00 GBP.
 ```
 
 ### Step 22: see
@@ -297,7 +297,7 @@ Screen now:
 Fuel economy in this period: 45.2 mpg (UK)
 Cost per mi: 0.145 GBP/mi
 Cost per month (GBP)
-Chart of Cost per month. 9 points. Latest value 103.46 GBP.
+Chart of Cost per month. 10 points. Latest value 20.00 GBP.
 Fuel economy per tank (mpg (UK))
 Chart of Fuel economy per tank (mpg (UK)). 18 points. Latest value 42.3 mpg (UK).
 Price per L (GBP)
@@ -323,13 +323,13 @@ Screen now:
 [checkbox] Weekly (selected)
 [checkbox] Monthly
 [checkbox] Yearly
-Based on since 7 Dec · 3 fill-ups
+Based on the period since 9 Dec · 3 fill-ups
 Weekly spend: 19.60 GBP, estimated
 Weekly distance: 146 mi, estimated
 Fuel economy in this period: 44.7 mpg (UK)
 Cost per mi: 0.135 GBP/mi
 Cost per month (GBP)
-Chart of Cost per month. 9 points. Latest value 103.46 GBP.
+Chart of Cost per month. 10 points. Latest value 20.00 GBP.
 Fuel economy per tank (mpg (UK))
 Chart of Fuel economy per tank (mpg (UK)). 18 points. Latest value 42.3 mpg (UK).
 Price per L (GBP)
@@ -355,7 +355,7 @@ Screen now:
 Fuel economy in this period: 44.7 mpg (UK)
 Cost per mi: 0.135 GBP/mi
 Cost per month (GBP)
-Chart of Cost per month. 9 points. Latest value 103.46 GBP.
+Chart of Cost per month. 10 points. Latest value 20.00 GBP.
 Fuel economy per tank (mpg (UK))
 Chart of Fuel economy per tank (mpg (UK)). 18 points. Latest value 42.3 mpg (UK).
 Price per L (GBP)
@@ -375,25 +375,25 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 19 fill-ups · 815.90 GBP
+January 2027
+20.00 GBP spent
+[tappable] Sat, 2 Jan 2027 | 14 L  ·  20.00 GBP  ·  1.429 GBP/L | 187 mi driven | Partial fill  ·  Sainsbury's
+[button] Edit fill-up from Sat, 2 Jan 2027 | Edit
+[button] Delete fill-up from Sat, 2 Jan 2027 | Delete
 December 2026
-103.46 GBP spent
-[tappable] Thu, 31 Dec 2026 | 14 L  ·  20.00 GBP  ·  1.429 GBP/L | 187 mi driven | Partial fill  ·  Sainsbury's
-[button] Edit fill-up from Thu, 31 Dec 2026 | Edit
-[button] Delete fill-up from Thu, 31 Dec 2026 | Delete
-[tappable] Sun, 20 Dec 2026 | 33.56 L  ·  47.20 GBP  ·  1.406 GBP/L | 312.5 mi driven | 42.3 mpg (UK)  ·  Sainsbury's
-[button] Edit fill-up from Sun, 20 Dec 2026 | Edit
-[button] Delete fill-up from Sun, 20 Dec 2026 | Delete
-[tappable] Mon, 7 Dec 2026 | 24.09 L  ·  36.26 GBP  ·  1.505 GBP/L | 253.9 mi driven | 47.9 mpg (UK)  ·  Sainsbury's
-[button] Edit fill-up from Mon, 7 Dec 2026 | Edit
-[button] Delete fill-up from Mon, 7 Dec 2026 | Delete
+83.46 GBP spent
+[tappable] Tue, 22 Dec 2026 | 33.56 L  ·  47.20 GBP  ·  1.406 GBP/L | 312.5 mi driven | 42.3 mpg (UK)  ·  Sainsbury's
+[button] Edit fill-up from Tue, 22 Dec 2026 | Edit
+[button] Delete fill-up from Tue, 22 Dec 2026 | Delete
+[tappable] Wed, 9 Dec 2026 | 24.09 L  ·  36.26 GBP  ·  1.505 GBP/L | 253.9 mi driven | 47.9 mpg (UK)  ·  Sainsbury's
+[button] Edit fill-up from Wed, 9 Dec 2026 | Edit
+[button] Delete fill-up from Wed, 9 Dec 2026 | Delete
 November 2026
 96.00 GBP spent
-[tappable] Wed, 25 Nov 2026 | 35.75 L  ·  53.13 GBP  ·  1.486 GBP/L | 361.6 mi driven | 46.0 mpg (UK)  ·  BP
-[button] Edit fill-up from Wed, 25 Nov 2026 | Edit
-[button] Delete fill-up from Wed, 25 Nov 2026 | Delete
-[tappable] Tue, 10 Nov 2026 | 29.86 L  ·  42.87 GBP  ·  1.436 GBP/L | 296.4 mi driven | 45.1 mpg (UK)  ·  Sainsbury's
-[button] Edit fill-up from Tue, 10 Nov 2026 | Edit
-[button] Delete fill-up from Tue, 10 Nov 2026 | Delete
+[tappable] Fri, 27 Nov 2026 | 35.75 L  ·  53.13 GBP  ·  1.486 GBP/L | 361.6 mi driven | 46.0 mpg (UK)  ·  BP
+[button] Edit fill-up from Fri, 27 Nov 2026 | Edit
+[button] Delete fill-up from Fri, 27 Nov 2026 | Delete
+[tappable] Thu, 12 Nov 2026 | 29.86 L  ·  42.87 GBP  ·  1.436 GBP/L | 296.4 mi driven | 45.1 mpg (UK)  ·  Sainsbury's
 ```
 
 ### Step 33: see
@@ -412,25 +412,25 @@ Screen now:
 [tab] Dashboard
 [tab] History (selected)
 [tab] Settings
-[tappable] Mon, 22 Jun 2026 | 29.95 L  ·  44.82 GBP  ·  1.496 GBP/L | 277.8 mi driven | 42.2 mpg (UK)  ·  Tesco
-[button] Edit fill-up from Mon, 22 Jun 2026 | Edit
-[button] Delete fill-up from Mon, 22 Jun 2026 | Delete
-[tappable] Mon, 8 Jun 2026 | 32.1 L  ·  43.83 GBP  ·  1.365 GBP/L | 317.2 mi driven | 44.9 mpg (UK)  ·  Tesco
-[button] Edit fill-up from Mon, 8 Jun 2026 | Edit
-[button] Delete fill-up from Mon, 8 Jun 2026 | Delete
+[tappable] Wed, 24 Jun 2026 | 29.95 L  ·  44.82 GBP  ·  1.496 GBP/L | 277.8 mi driven | 42.2 mpg (UK)  ·  Tesco
+[button] Edit fill-up from Wed, 24 Jun 2026 | Edit
+[button] Delete fill-up from Wed, 24 Jun 2026 | Delete
+[tappable] Wed, 10 Jun 2026 | 32.1 L  ·  43.83 GBP  ·  1.365 GBP/L | 317.2 mi driven | 44.9 mpg (UK)  ·  Tesco
+[button] Edit fill-up from Wed, 10 Jun 2026 | Edit
+[button] Delete fill-up from Wed, 10 Jun 2026 | Delete
 May 2026
 81.36 GBP spent
-[tappable] Mon, 25 May 2026 | 22.72 L  ·  32.43 GBP  ·  1.427 GBP/L | 243.9 mi driven | 48.8 mpg (UK)  ·  Tesco
-[button] Edit fill-up from Mon, 25 May 2026 | Edit
-[button] Delete fill-up from Mon, 25 May 2026 | Delete
-[tappable] Sat, 9 May 2026 | 33.89 L  ·  48.93 GBP  ·  1.444 GBP/L | 373.7 mi driven | 50.1 mpg (UK)  ·  Tesco
-[button] Edit fill-up from Sat, 9 May 2026 | Edit
-[button] Delete fill-up from Sat, 9 May 2026 | Delete
+[tappable] Wed, 27 May 2026 | 22.72 L  ·  32.43 GBP  ·  1.427 GBP/L | 243.9 mi driven | 48.8 mpg (UK)  ·  Tesco
+[button] Edit fill-up from Wed, 27 May 2026 | Edit
+[button] Delete fill-up from Wed, 27 May 2026 | Delete
+[tappable] Mon, 11 May 2026 | 33.89 L  ·  48.93 GBP  ·  1.444 GBP/L | 373.7 mi driven | 50.1 mpg (UK)  ·  Tesco
+[button] Edit fill-up from Mon, 11 May 2026 | Edit
+[button] Delete fill-up from Mon, 11 May 2026 | Delete
 April 2026
 51.59 GBP spent
-[tappable] Thu, 23 Apr 2026 | 34.37 L  ·  51.59 GBP  ·  1.501 GBP/L | 329 mi driven | 43.5 mpg (UK)  ·  BP
-[button] Edit fill-up from Thu, 23 Apr 2026 | Edit
-[button] Delete fill-up from Thu, 23 Apr 2026 | Delete
+[tappable] Sat, 25 Apr 2026 | 34.37 L  ·  51.59 GBP  ·  1.501 GBP/L | 329 mi driven | 43.5 mpg (UK)  ·  BP
+[button] Edit fill-up from Sat, 25 Apr 2026 | Edit
+[button] Delete fill-up from Sat, 25 Apr 2026 | Delete
 ```
 
 ### Step 36: see
@@ -438,15 +438,15 @@ Screen now: (unchanged)
 Screenshot: screen-12.png
 
 ### Step 37: tap "Edit"
-Result: tapped button "Edit fill-up from Mon, 22 Jun 2026 | Edit" (5 matches, used match 0)
+Result: tapped button "Edit fill-up from Wed, 24 Jun 2026 | Edit" (5 matches, used match 0)
 Screen now:
 ```
 [tab] Log (selected)
 [tab] Dashboard
 [tab] History
 [tab] Settings
-Editing the fill-up from Mon, 22 Jun 2026
-[button] Date: Mon, 22 Jun 2026
+Editing the fill-up from Wed, 24 Jun 2026
+[button] Date: Wed, 24 Jun 2026
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | mi | filled in from the odometer, or type a trip reading = "277.8"
@@ -479,25 +479,25 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 19 fill-ups · 815.90 GBP
+January 2027
+20.00 GBP spent
+[tappable] Sat, 2 Jan 2027 | 14 L  ·  20.00 GBP  ·  1.429 GBP/L | 187 mi driven | Partial fill  ·  Sainsbury's
+[button] Edit fill-up from Sat, 2 Jan 2027 | Edit
+[button] Delete fill-up from Sat, 2 Jan 2027 | Delete
 December 2026
-103.46 GBP spent
-[tappable] Thu, 31 Dec 2026 | 14 L  ·  20.00 GBP  ·  1.429 GBP/L | 187 mi driven | Partial fill  ·  Sainsbury's
-[button] Edit fill-up from Thu, 31 Dec 2026 | Edit
-[button] Delete fill-up from Thu, 31 Dec 2026 | Delete
-[tappable] Sun, 20 Dec 2026 | 33.56 L  ·  47.20 GBP  ·  1.406 GBP/L | 312.5 mi driven | 42.3 mpg (UK)  ·  Sainsbury's
-[button] Edit fill-up from Sun, 20 Dec 2026 | Edit
-[button] Delete fill-up from Sun, 20 Dec 2026 | Delete
-[tappable] Mon, 7 Dec 2026 | 24.09 L  ·  36.26 GBP  ·  1.505 GBP/L | 253.9 mi driven | 47.9 mpg (UK)  ·  Sainsbury's
-[button] Edit fill-up from Mon, 7 Dec 2026 | Edit
-[button] Delete fill-up from Mon, 7 Dec 2026 | Delete
+83.46 GBP spent
+[tappable] Tue, 22 Dec 2026 | 33.56 L  ·  47.20 GBP  ·  1.406 GBP/L | 312.5 mi driven | 42.3 mpg (UK)  ·  Sainsbury's
+[button] Edit fill-up from Tue, 22 Dec 2026 | Edit
+[button] Delete fill-up from Tue, 22 Dec 2026 | Delete
+[tappable] Wed, 9 Dec 2026 | 24.09 L  ·  36.26 GBP  ·  1.505 GBP/L | 253.9 mi driven | 47.9 mpg (UK)  ·  Sainsbury's
+[button] Edit fill-up from Wed, 9 Dec 2026 | Edit
+[button] Delete fill-up from Wed, 9 Dec 2026 | Delete
 November 2026
 96.00 GBP spent
-[tappable] Wed, 25 Nov 2026 | 35.75 L  ·  53.13 GBP  ·  1.486 GBP/L | 361.6 mi driven | 46.0 mpg (UK)  ·  BP
-[button] Edit fill-up from Wed, 25 Nov 2026 | Edit
-[button] Delete fill-up from Wed, 25 Nov 2026 | Delete
-[tappable] Tue, 10 Nov 2026 | 29.86 L  ·  42.87 GBP  ·  1.436 GBP/L | 296.4 mi driven | 45.1 mpg (UK)  ·  Sainsbury's
-[button] Edit fill-up from Tue, 10 Nov 2026 | Edit
-[button] Delete fill-up from Tue, 10 Nov 2026 | Delete
+[tappable] Fri, 27 Nov 2026 | 35.75 L  ·  53.13 GBP  ·  1.486 GBP/L | 361.6 mi driven | 46.0 mpg (UK)  ·  BP
+[button] Edit fill-up from Fri, 27 Nov 2026 | Edit
+[button] Delete fill-up from Fri, 27 Nov 2026 | Delete
+[tappable] Thu, 12 Nov 2026 | 29.86 L  ·  42.87 GBP  ·  1.436 GBP/L | 296.4 mi driven | 45.1 mpg (UK)  ·  Sainsbury's
 ```
 
 ### Step 41: tap "Settings"

@@ -3,7 +3,7 @@
 Persona: 36, graphic designer in Dublin, moving to a new phone. On the new phone (fresh install) she restores the backup file she exported (backup-2yr.json). Earlier she picked a wrong file by mistake (broken-backup.json). Then she makes a new backup and checks it worked.
 
 Setup: seed=none (fresh install), phone language en-IE, first launch
-Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2026-12-31.
+Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2027-01-02.
 
 ### Step 0: look
 Screen now:
@@ -24,7 +24,7 @@ Fuel economy
 [button] Fuel economy: L/100 km | L/100 km
 [button] Save and start
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -54,7 +54,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -86,7 +86,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "512" (focused)
@@ -110,7 +110,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "512"
@@ -134,7 +134,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "512"
@@ -157,7 +157,7 @@ Screen now:
 [tab] Dashboard
 [tab] History
 [tab] Settings
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "512"
@@ -334,11 +334,11 @@ That file is not a Gas Tracker backup, or it is damaged. Nothing was changed.
 [tab] History (selected)
 [tab] Settings
 1 fill-up · 70.31 EUR
-December 2026
+January 2027
 70.31 EUR spent
-[tappable] Thu, 31 Dec 2026 | 40.2 L  ·  70.31 EUR  ·  1.749 EUR/L | 512 km driven | 7.9 L/100 km  ·  Circle K
-[button] Edit fill-up from Thu, 31 Dec 2026 | Edit
-[button] Delete fill-up from Thu, 31 Dec 2026 | Delete
+[tappable] Sat, 2 Jan 2027 | 40.2 L  ·  70.31 EUR  ·  1.749 EUR/L | 512 km driven | 7.9 L/100 km  ·  Circle K
+[button] Edit fill-up from Sat, 2 Jan 2027 | Edit
+[button] Delete fill-up from Sat, 2 Jan 2027 | Delete
 ```
 
 ### Step 21: see
@@ -412,8 +412,6 @@ The backup has 34 fill-ups and this phone has 1. You can add the backup's fill-u
 [button] Replace
 [button] Cancel
 == Behind it ==
-That file is not a Gas Tracker backup, or it is damaged. Nothing was changed.
-[button] Dismiss
 [tab] Log
 [tab] Dashboard
 [tab] History
@@ -433,6 +431,7 @@ A backup file lets you move your history to another phone or keep a copy. The sp
 [button] Export backup
 [button] Export spreadsheet (CSV)
 [button] Restore from backup
+Your history stays on this phone. Exchange rates come from frankfurter.dev, only for fill-ups paid in another currency. Photos stay on the phone and are left out of cloud backups.
 ```
 
 ### Step 25: see
@@ -447,8 +446,6 @@ Screen now: (unchanged)
 Result: tapped button "Cancel"
 Screen now:
 ```
-That file is not a Gas Tracker backup, or it is damaged. Nothing was changed.
-[button] Dismiss
 [tab] Log
 [tab] Dashboard
 [tab] History
@@ -468,6 +465,9 @@ A backup file lets you move your history to another phone or keep a copy. The sp
 [button] Export backup
 [button] Export spreadsheet (CSV)
 [button] Restore from backup
+Your history stays on this phone. Exchange rates come from frankfurter.dev, only for fill-ups paid in another currency. Photos stay on the phone and are left out of cloud backups.
+Restore cancelled. Your history was not changed.
+[button] Dismiss
 ```
 
 ### Step 28: see
@@ -481,21 +481,8 @@ Screen now: (unchanged)
 ### Step 30: tap "Restore from backup"
 Result: tapped button "Restore from backup"
 System: the system file picker is open, asking for a file to open (use pick or cancelpicker)
-Screen now: (unchanged)
-
-### Step 31: pick file=backup-2yr.json
-Result: chose the file "backup-2yr.json"
 Screen now:
 ```
-== Dialog (covers the screen) ==
-Replace your history?
-The backup has 34 fill-ups and this phone has 1. You can add the backup's fill-ups to your history, or replace your history with the backup.
-[button] Add to my history
-[button] Replace
-[button] Cancel
-== Behind it ==
-That file is not a Gas Tracker backup, or it is damaged. Nothing was changed.
-[button] Dismiss
 [tab] Log
 [tab] Dashboard
 [tab] History
@@ -515,6 +502,40 @@ A backup file lets you move your history to another phone or keep a copy. The sp
 [button] Export backup
 [button] Export spreadsheet (CSV)
 [button] Restore from backup
+Your history stays on this phone. Exchange rates come from frankfurter.dev, only for fill-ups paid in another currency. Photos stay on the phone and are left out of cloud backups.
+```
+
+### Step 31: pick file=backup-2yr.json
+Result: chose the file "backup-2yr.json"
+Screen now:
+```
+== Dialog (covers the screen) ==
+Replace your history?
+The backup has 34 fill-ups and this phone has 1. You can add the backup's fill-ups to your history, or replace your history with the backup.
+[button] Add to my history
+[button] Replace
+[button] Cancel
+== Behind it ==
+[tab] Log
+[tab] Dashboard
+[tab] History
+[tab] Settings (selected)
+Home currency
+[button] Home currency: EUR | EUR
+Distance
+[button] Distance: km | km
+Fuel amount
+[button] Fuel amount: L | L
+Fuel economy
+[button] Fuel economy: L/100 km | L/100 km
+Exchange rates
+Rates for fill-ups in other currencies are downloaded once and kept on this phone.
+Backup and restore
+A backup file lets you move your history to another phone or keep a copy. The spreadsheet export opens in Excel, Numbers or Google Sheets. Photos are not included.
+[button] Export backup
+[button] Export spreadsheet (CSV)
+[button] Restore from backup
+Your history stays on this phone. Exchange rates come from frankfurter.dev, only for fill-ups paid in another currency. Photos stay on the phone and are left out of cloud backups.
 ```
 
 ### Step 32: see
@@ -703,10 +724,10 @@ Show spending
 [checkbox] Weekly
 [checkbox] Monthly (selected)
 [checkbox] Yearly
-Based on since 30 Jul · 2 fill-ups
+Based on the period since 30 Jul · 2 fill-ups
 Spend in view: 159.00 EUR
 Distance in view: 1,126 km
-Not enough history yet to estimate a monthly amount, so these are totals for the fill-ups in view.
+No fill-ups in the last few weeks, so these are totals for the fill-ups in view, not an estimate.
 Fuel economy in this period: 7.8 L/100 km
 Cost per km: 0.141 EUR/km
 Cost per month (EUR)
@@ -726,7 +747,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -750,7 +771,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "512" (focused)
@@ -774,7 +795,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "512"
@@ -798,7 +819,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "512"
@@ -821,7 +842,7 @@ Screen now:
 [tab] Dashboard
 [tab] History
 [tab] Settings
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "512"
@@ -925,7 +946,7 @@ Your history stays on this phone. Exchange rates come from frankfurter.dev, only
 
 ### Step 52: tap "Export backup"
 Result: tapped button "Export backup"
-System: the system save dialog is open, suggested file name "gas-tracker-backup-2026-12-31.json" (use pick with a file name, or cancelpicker)
+System: the system save dialog is open, suggested file name "gas-tracker-backup-2027-01-02.json" (use pick with a file name, or cancelpicker)
 Screen now: (unchanged)
 
 ### Step 53: pick file=gas-tracker-backup-2026-12-31.json
@@ -975,7 +996,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -999,11 +1020,11 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 35 fill-ups · 2,755.38 EUR
-December 2026
+January 2027
 70.31 EUR spent
-[tappable] Thu, 31 Dec 2026 | 40.2 L  ·  70.31 EUR  ·  1.749 EUR/L | 512 km driven | 7.9 L/100 km  ·  Circle K
-[button] Edit fill-up from Thu, 31 Dec 2026 | Edit
-[button] Delete fill-up from Thu, 31 Dec 2026 | Delete
+[tappable] Sat, 2 Jan 2027 | 40.2 L  ·  70.31 EUR  ·  1.749 EUR/L | 512 km driven | 7.9 L/100 km  ·  Circle K
+[button] Edit fill-up from Sat, 2 Jan 2027 | Edit
+[button] Delete fill-up from Sat, 2 Jan 2027 | Delete
 August 2026
 65.19 EUR spent
 [tappable] Wed, 19 Aug 2026 | 37.9 L  ·  65.19 EUR  ·  1.72 EUR/L | 493.3 km driven | 7.7 L/100 km  ·  Shell  ·  Octane 98

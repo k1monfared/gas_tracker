@@ -3,7 +3,7 @@
 Persona: 29, delivery driver in Melbourne, uses dark mode. Their car's odometer display is hard to read so they reset the trip meter at every fill-up and type the trip distance. AUD, km, litres. Has history from 13 months.
 
 Setup: seed=trip-km-aud.json, home currency AUD, distance unit KM, volume unit LITER, input currency AUD, phone language en-AU, economy unit L_PER_100_KM
-Screen: phone, 393 x 851 dp, font scale 1.0, dark mode. Today is 2026-12-31.
+Screen: phone, 393 x 851 dp, font scale 1.0, dark mode. Today is 2027-01-02.
 
 ### Step 0: look
 Screen now:
@@ -13,7 +13,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -45,7 +45,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "318.4" (focused)
@@ -69,7 +69,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "318.4"
@@ -93,7 +93,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "318.4"
@@ -210,23 +210,25 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 31 fill-ups · 2,439.50 AUD
+January 2027
+148.78 AUD spent
+[tappable] Sat, 2 Jan 2027 | 29.61 L  ·  57.43 AUD  ·  1.94 AUD/L | 318.4 km driven | 9.3 L/100 km  ·  BP
+[button] Edit fill-up from Sat, 2 Jan 2027 | Edit
+[button] Delete fill-up from Sat, 2 Jan 2027 | Delete
+[tappable] Fri, 1 Jan 2027 | 48.05 L  ·  91.35 AUD  ·  1.901 AUD/L | 570.4 km driven | 8.4 L/100 km  ·  Ampol
+[button] Edit fill-up from Fri, 1 Jan 2027 | Edit
+[button] Delete fill-up from Fri, 1 Jan 2027 | Delete
 December 2026
-392.73 AUD spent
-[tappable] Thu, 31 Dec 2026 | 29.61 L  ·  57.43 AUD  ·  1.94 AUD/L | 318.4 km driven | 9.3 L/100 km  ·  BP
-[button] Edit fill-up from Thu, 31 Dec 2026 | Edit
-[button] Delete fill-up from Thu, 31 Dec 2026 | Delete
-[tappable] Wed, 30 Dec 2026 | 48.05 L  ·  91.35 AUD  ·  1.901 AUD/L | 570.4 km driven | 8.4 L/100 km  ·  Ampol
-[button] Edit fill-up from Wed, 30 Dec 2026 | Edit
-[button] Delete fill-up from Wed, 30 Dec 2026 | Delete
-[tappable] Sat, 26 Dec 2026 | 40.32 L  ·  77.67 AUD  ·  1.926 AUD/L | 524.7 km driven | 7.7 L/100 km  ·  BP
-[button] Edit fill-up from Sat, 26 Dec 2026 | Edit
-[button] Delete fill-up from Sat, 26 Dec 2026 | Delete
-[tappable] Sat, 12 Dec 2026 | 45.56 L  ·  93.35 AUD  ·  2.049 AUD/L | 538.2 km driven | 8.5 L/100 km  ·  BP
-[button] Edit fill-up from Sat, 12 Dec 2026 | Edit
-[button] Delete fill-up from Sat, 12 Dec 2026 | Delete
-[tappable] Tue, 1 Dec 2026 | 36.08 L  ·  72.93 AUD  ·  2.021 AUD/L | 470.6 km driven | 7.7 L/100 km  ·  BP
-[button] Edit fill-up from Tue, 1 Dec 2026 | Edit
-[button] Delete fill-up from Tue, 1 Dec 2026 | Delete
+243.95 AUD spent
+[tappable] Mon, 28 Dec 2026 | 40.32 L  ·  77.67 AUD  ·  1.926 AUD/L | 524.7 km driven | 7.7 L/100 km  ·  BP
+[button] Edit fill-up from Mon, 28 Dec 2026 | Edit
+[button] Delete fill-up from Mon, 28 Dec 2026 | Delete
+[tappable] Mon, 14 Dec 2026 | 45.56 L  ·  93.35 AUD  ·  2.049 AUD/L | 538.2 km driven | 8.5 L/100 km  ·  BP
+[button] Edit fill-up from Mon, 14 Dec 2026 | Edit
+[button] Delete fill-up from Mon, 14 Dec 2026 | Delete
+[tappable] Thu, 3 Dec 2026 | 36.08 L  ·  72.93 AUD  ·  2.021 AUD/L | 470.6 km driven | 7.7 L/100 km  ·  BP
+[button] Edit fill-up from Thu, 3 Dec 2026 | Edit
+[button] Delete fill-up from Thu, 3 Dec 2026 | Delete
 ```
 
 ### Step 15: see
@@ -250,7 +252,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -274,7 +276,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "142" (focused)
@@ -298,7 +300,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "142"
@@ -322,7 +324,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "142"
@@ -346,7 +348,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "142"
@@ -451,24 +453,25 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 32 fill-ups · 2,468.60 AUD
+January 2027
+177.88 AUD spent
+[tappable] Sat, 2 Jan 2027 | 15 L  ·  29.10 AUD  ·  1.94 AUD/L | 142 km driven | Partial fill  ·  Ampol
+[button] Edit fill-up from Sat, 2 Jan 2027 | Edit
+[button] Delete fill-up from Sat, 2 Jan 2027 | Delete
+[tappable] Sat, 2 Jan 2027 | 29.61 L  ·  57.43 AUD  ·  1.94 AUD/L | 318.4 km driven | 9.3 L/100 km  ·  BP
+[button] Edit fill-up from Sat, 2 Jan 2027 | Edit
+[button] Delete fill-up from Sat, 2 Jan 2027 | Delete
+[tappable] Fri, 1 Jan 2027 | 48.05 L  ·  91.35 AUD  ·  1.901 AUD/L | 570.4 km driven | 8.4 L/100 km  ·  Ampol
+[button] Edit fill-up from Fri, 1 Jan 2027 | Edit
+[button] Delete fill-up from Fri, 1 Jan 2027 | Delete
 December 2026
-421.83 AUD spent
-[tappable] Thu, 31 Dec 2026 | 15 L  ·  29.10 AUD  ·  1.94 AUD/L | 142 km driven | Partial fill  ·  Ampol
-[button] Edit fill-up from Thu, 31 Dec 2026 | Edit
-[button] Delete fill-up from Thu, 31 Dec 2026 | Delete
-[tappable] Thu, 31 Dec 2026 | 29.61 L  ·  57.43 AUD  ·  1.94 AUD/L | 318.4 km driven | 9.3 L/100 km  ·  BP
-[button] Edit fill-up from Thu, 31 Dec 2026 | Edit
-[button] Delete fill-up from Thu, 31 Dec 2026 | Delete
-[tappable] Wed, 30 Dec 2026 | 48.05 L  ·  91.35 AUD  ·  1.901 AUD/L | 570.4 km driven | 8.4 L/100 km  ·  Ampol
-[button] Edit fill-up from Wed, 30 Dec 2026 | Edit
-[button] Delete fill-up from Wed, 30 Dec 2026 | Delete
-[tappable] Sat, 26 Dec 2026 | 40.32 L  ·  77.67 AUD  ·  1.926 AUD/L | 524.7 km driven | 7.7 L/100 km  ·  BP
-[button] Edit fill-up from Sat, 26 Dec 2026 | Edit
-[button] Delete fill-up from Sat, 26 Dec 2026 | Delete
-[tappable] Sat, 12 Dec 2026 | 45.56 L  ·  93.35 AUD  ·  2.049 AUD/L | 538.2 km driven | 8.5 L/100 km  ·  BP
-[button] Edit fill-up from Sat, 12 Dec 2026 | Edit
-[button] Delete fill-up from Sat, 12 Dec 2026 | Delete
-[tappable] Tue, 1 Dec 2026 | 36.08 L  ·  72.93 AUD  ·  2.021 AUD/L | 470.6 km driven | 7.7 L/100 km  ·  BP
+243.95 AUD spent
+[tappable] Mon, 28 Dec 2026 | 40.32 L  ·  77.67 AUD  ·  1.926 AUD/L | 524.7 km driven | 7.7 L/100 km  ·  BP
+[button] Edit fill-up from Mon, 28 Dec 2026 | Edit
+[button] Delete fill-up from Mon, 28 Dec 2026 | Delete
+[tappable] Mon, 14 Dec 2026 | 45.56 L  ·  93.35 AUD  ·  2.049 AUD/L | 538.2 km driven | 8.5 L/100 km  ·  BP
+[button] Edit fill-up from Mon, 14 Dec 2026 | Edit
+[button] Delete fill-up from Mon, 14 Dec 2026 | Delete
 Partial fill saved. Fuel economy is worked out at your next full tank.
 [button] Dismiss
 ```
@@ -481,24 +484,25 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 32 fill-ups · 2,468.60 AUD
+January 2027
+177.88 AUD spent
+[tappable] Sat, 2 Jan 2027 | 15 L  ·  29.10 AUD  ·  1.94 AUD/L | 142 km driven | Partial fill  ·  Ampol
+[button] Edit fill-up from Sat, 2 Jan 2027 | Edit
+[button] Delete fill-up from Sat, 2 Jan 2027 | Delete
+[tappable] Sat, 2 Jan 2027 | 29.61 L  ·  57.43 AUD  ·  1.94 AUD/L | 318.4 km driven | 9.3 L/100 km  ·  BP
+[button] Edit fill-up from Sat, 2 Jan 2027 | Edit
+[button] Delete fill-up from Sat, 2 Jan 2027 | Delete
+[tappable] Fri, 1 Jan 2027 | 48.05 L  ·  91.35 AUD  ·  1.901 AUD/L | 570.4 km driven | 8.4 L/100 km  ·  Ampol
+[button] Edit fill-up from Fri, 1 Jan 2027 | Edit
+[button] Delete fill-up from Fri, 1 Jan 2027 | Delete
 December 2026
-421.83 AUD spent
-[tappable] Thu, 31 Dec 2026 | 15 L  ·  29.10 AUD  ·  1.94 AUD/L | 142 km driven | Partial fill  ·  Ampol
-[button] Edit fill-up from Thu, 31 Dec 2026 | Edit
-[button] Delete fill-up from Thu, 31 Dec 2026 | Delete
-[tappable] Thu, 31 Dec 2026 | 29.61 L  ·  57.43 AUD  ·  1.94 AUD/L | 318.4 km driven | 9.3 L/100 km  ·  BP
-[button] Edit fill-up from Thu, 31 Dec 2026 | Edit
-[button] Delete fill-up from Thu, 31 Dec 2026 | Delete
-[tappable] Wed, 30 Dec 2026 | 48.05 L  ·  91.35 AUD  ·  1.901 AUD/L | 570.4 km driven | 8.4 L/100 km  ·  Ampol
-[button] Edit fill-up from Wed, 30 Dec 2026 | Edit
-[button] Delete fill-up from Wed, 30 Dec 2026 | Delete
-[tappable] Sat, 26 Dec 2026 | 40.32 L  ·  77.67 AUD  ·  1.926 AUD/L | 524.7 km driven | 7.7 L/100 km  ·  BP
-[button] Edit fill-up from Sat, 26 Dec 2026 | Edit
-[button] Delete fill-up from Sat, 26 Dec 2026 | Delete
-[tappable] Sat, 12 Dec 2026 | 45.56 L  ·  93.35 AUD  ·  2.049 AUD/L | 538.2 km driven | 8.5 L/100 km  ·  BP
-[button] Edit fill-up from Sat, 12 Dec 2026 | Edit
-[button] Delete fill-up from Sat, 12 Dec 2026 | Delete
-[tappable] Tue, 1 Dec 2026 | 36.08 L  ·  72.93 AUD  ·  2.021 AUD/L | 470.6 km driven | 7.7 L/100 km  ·  BP
+243.95 AUD spent
+[tappable] Mon, 28 Dec 2026 | 40.32 L  ·  77.67 AUD  ·  1.926 AUD/L | 524.7 km driven | 7.7 L/100 km  ·  BP
+[button] Edit fill-up from Mon, 28 Dec 2026 | Edit
+[button] Delete fill-up from Mon, 28 Dec 2026 | Delete
+[tappable] Mon, 14 Dec 2026 | 45.56 L  ·  93.35 AUD  ·  2.049 AUD/L | 538.2 km driven | 8.5 L/100 km  ·  BP
+[button] Edit fill-up from Mon, 14 Dec 2026 | Edit
+[button] Delete fill-up from Mon, 14 Dec 2026 | Delete
 ```
 Screenshot: screen-8.png
 
@@ -517,20 +521,20 @@ Screen now:
 Show costs in
 [button] Show costs in: AUD | AUD
 Fuel economy, all time: 8.0 L/100 km
-Last full tank: 9.3 L/100 km, Thu, 31 Dec 2026
-Spent this month: 421.83 AUD
+Last full tank: 9.3 L/100 km, Sat, 2 Jan 2027
+Spent this month: 177.88 AUD
 Average price: 1.959 AUD/L
 Show spending
 [checkbox] Weekly
 [checkbox] Monthly (selected)
 [checkbox] Yearly
-Based on since 10 Oct · 10 fill-ups
+Based on the period since 12 Oct · 10 fill-ups
 Monthly spend: 239.03 AUD, estimated
 Monthly distance: 1,493 km, estimated
 Fuel economy in this period: 7.9 L/100 km
 Cost per km: 0.16 AUD/km
 Cost per month (AUD)
-Chart of Cost per month. 12 points. Latest value 421.83 AUD.
+Chart of Cost per month. 12 points. Latest value 177.88 AUD.
 ```
 
 ### Step 32: see
@@ -552,20 +556,20 @@ Screen now:
 Show costs in
 [button] Show costs in: AUD | AUD
 Fuel economy, all time: 8.0 L/100 km
-Last full tank: 9.3 L/100 km, Thu, 31 Dec 2026
-Spent this month: 421.83 AUD
+Last full tank: 9.3 L/100 km, Sat, 2 Jan 2027
+Spent this month: 177.88 AUD
 Average price: 1.959 AUD/L
 Show spending
 [checkbox] Weekly (selected)
 [checkbox] Monthly
 [checkbox] Yearly
-Based on since 12 Dec · 5 fill-ups
+Based on the period since 14 Dec · 5 fill-ups
 Weekly spend: 94.15 AUD, estimated
 Weekly distance: 573 km, estimated
 Fuel economy in this period: 8.4 L/100 km
 Cost per km: 0.164 AUD/km
 Cost per month (AUD)
-Chart of Cost per month. 12 points. Latest value 421.83 AUD.
+Chart of Cost per month. 12 points. Latest value 177.88 AUD.
 ```
 
 ### Step 35: see
@@ -583,8 +587,8 @@ Screen now:
 Show costs in
 [button] Show costs in: AUD | AUD
 Fuel economy, all time: 8.0 L/100 km
-Last full tank: 9.3 L/100 km, Thu, 31 Dec 2026
-Spent this month: 421.83 AUD
+Last full tank: 9.3 L/100 km, Sat, 2 Jan 2027
+Spent this month: 177.88 AUD
 Average price: 1.959 AUD/L
 Show spending
 [checkbox] Weekly
@@ -596,7 +600,7 @@ Past year distance: 15,798 km
 Fuel economy in this period: 8.0 L/100 km
 Cost per km: 0.156 AUD/km
 Cost per month (AUD)
-Chart of Cost per month. 12 points. Latest value 421.83 AUD.
+Chart of Cost per month. 12 points. Latest value 177.88 AUD.
 Fuel economy per tank (L/100 km)
 Chart of Fuel economy per tank (L/100 km). 26 points. Latest value 9.3 L/100 km.
 ```
@@ -620,20 +624,20 @@ Screen now:
 Show costs in
 [button] Show costs in: AUD | AUD
 Fuel economy, all time: 8.0 L/100 km
-Last full tank: 9.3 L/100 km, Thu, 31 Dec 2026
-Spent this month: 421.83 AUD
+Last full tank: 9.3 L/100 km, Sat, 2 Jan 2027
+Spent this month: 177.88 AUD
 Average price: 1.959 AUD/L
 Show spending
 [checkbox] Weekly
 [checkbox] Monthly (selected)
 [checkbox] Yearly
-Based on since 10 Oct · 10 fill-ups
+Based on the period since 12 Oct · 10 fill-ups
 Monthly spend: 239.03 AUD, estimated
 Monthly distance: 1,493 km, estimated
 Fuel economy in this period: 7.9 L/100 km
 Cost per km: 0.16 AUD/km
 Cost per month (AUD)
-Chart of Cost per month. 12 points. Latest value 421.83 AUD.
+Chart of Cost per month. 12 points. Latest value 177.88 AUD.
 ```
 
 ### Step 40: see
@@ -651,7 +655,7 @@ Screen now:
 Fuel economy in this period: 7.9 L/100 km
 Cost per km: 0.16 AUD/km
 Cost per month (AUD)
-Chart of Cost per month. 12 points. Latest value 421.83 AUD.
+Chart of Cost per month. 12 points. Latest value 177.88 AUD.
 Fuel economy per tank (L/100 km)
 Chart of Fuel economy per tank (L/100 km). 26 points. Latest value 9.3 L/100 km.
 Price per L (AUD)
@@ -701,20 +705,20 @@ Screen now:
 Show costs in
 [button] Show costs in: AUD | AUD
 Fuel economy, all time: 8.0 L/100 km
-Last full tank: 9.3 L/100 km, Thu, 31 Dec 2026
-Spent this month: 421.83 AUD
+Last full tank: 9.3 L/100 km, Sat, 2 Jan 2027
+Spent this month: 177.88 AUD
 Average price: 1.959 AUD/L
 Show spending
 [checkbox] Weekly
 [checkbox] Monthly (selected)
 [checkbox] Yearly
-Based on since 10 Oct · 10 fill-ups
+Based on the period since 12 Oct · 10 fill-ups
 Monthly spend: 239.03 AUD, estimated
 Monthly distance: 1,493 km, estimated
 Fuel economy in this period: 7.9 L/100 km
 Cost per km: 0.16 AUD/km
 Cost per month (AUD)
-Chart of Cost per month. 12 points. Latest value 421.83 AUD.
+Chart of Cost per month. 12 points. Latest value 177.88 AUD.
 ```
 
 ### Step 51: scroll "up"
@@ -804,7 +808,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, 31 Dec 2026
+[button] Date: Sat, 2 Jan 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""

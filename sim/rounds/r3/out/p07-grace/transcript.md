@@ -3,7 +3,7 @@
 Persona: 71, retired teacher in Ottawa, uses very large text on her phone (font scale 1.6). Not confident with apps, reads every word, gives up if a button is cut off or a word is unclear. Her daughter installed the app. She wants to record today's fill-up.
 
 Setup: seed=none (fresh install), phone language en-CA, first launch
-Screen: phone, 393 x 851 dp, font scale 1.6, light mode. Today is 2026-12-31.
+Screen: phone, 393 x 851 dp, font scale 1.6, light mode. Today is 2027-01-02.
 
 ### Step 0: look
 Screen now:
@@ -24,7 +24,7 @@ Fuel economy
 [button] Fuel economy: L/100 km | L/100 km
 [button] Save and start
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -87,7 +87,7 @@ Fuel economy
 [button] Fuel economy: L/100 km | L/100 km
 [button] Save and start
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -117,7 +117,7 @@ Fuel economy
 [button] Fuel economy: L/100 km | L/100 km
 [button] Save and start
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -151,7 +151,7 @@ Fuel economy
 [button] Fuel economy: L/100 km | L/100 km
 [button] Save and start
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -171,7 +171,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -200,7 +200,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | total distance on the car, for example 48210 = "87452" (focused)
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -229,7 +229,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | total distance on the car, for example 48210 = "87452"
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -249,7 +249,7 @@ Screen now:
 [tab] Dashboard
 [tab] History
 [tab] Settings
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | total distance on the car, for example 48210 = "87452"
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -277,7 +277,7 @@ Screen now:
 [tab] Dashboard
 [tab] History
 [tab] Settings
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | total distance on the car, for example 48210 = "87452"
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -380,14 +380,14 @@ Screenshot: screen-12.png
 Screen now: (unchanged)
 
 ### Step 36: tap "Date"
-Result: tapped button "Date: Thu, Dec 31, 2026"
+Result: tapped button "Date: Sat, Jan 2, 2027"
 Screen now:
 ```
 == Dialog (covers the screen) ==
 Select date
-Current selection: Thursday, December 31, 2026 | Dec 31, 2026
+Current selection: Saturday, January 2, 2027 | Jan 2, 2027
 [button] Switch to text input mode
-[button] December 2026 | Switch to selecting a year
+[button] January 2027 | Switch to selecting a year
 [button] Change to previous month
 [button] Change to next month
 Sunday
@@ -397,37 +397,37 @@ Wednesday
 Thursday
 Friday
 Saturday
-[button] Tuesday, December 1, 2026
-[button] Wednesday, December 2, 2026
-[button] Thursday, December 3, 2026
-[button] Friday, December 4, 2026
-[button] Saturday, December 5, 2026
-[button] Sunday, December 6, 2026
-[button] Monday, December 7, 2026
-[button] Tuesday, December 8, 2026
-[button] Wednesday, December 9, 2026
-[button] Thursday, December 10, 2026
-[button] Friday, December 11, 2026
-[button] Saturday, December 12, 2026
-[button] Sunday, December 13, 2026
-[button] Monday, December 14, 2026
-[button] Tuesday, December 15, 2026
-[button] Wednesday, December 16, 2026
-[button] Thursday, December 17, 2026
-[button] Friday, December 18, 2026
-[button] Saturday, December 19, 2026
-[button] Sunday, December 20, 2026
-[button] Monday, December 21, 2026
-[button] Tuesday, December 22, 2026
-[button] Wednesday, December 23, 2026
-[button] Thursday, December 24, 2026
-[button] Friday, December 25, 2026
-[button] Saturday, December 26, 2026
-[button] Sunday, December 27, 2026
-[button] Monday, December 28, 2026
-[button] Tuesday, December 29, 2026
-[button] Wednesday, December 30, 2026
-[button] Today, Thursday, December 31, 2026 (selected)
+[button] Friday, January 1, 2027
+[button] Today, Saturday, January 2, 2027 (selected)
+[button] Sunday, January 3, 2027 (disabled)
+[button] Monday, January 4, 2027 (disabled)
+[button] Tuesday, January 5, 2027 (disabled)
+[button] Wednesday, January 6, 2027 (disabled)
+[button] Thursday, January 7, 2027 (disabled)
+[button] Friday, January 8, 2027 (disabled)
+[button] Saturday, January 9, 2027 (disabled)
+[button] Sunday, January 10, 2027 (disabled)
+[button] Monday, January 11, 2027 (disabled)
+[button] Tuesday, January 12, 2027 (disabled)
+[button] Wednesday, January 13, 2027 (disabled)
+[button] Thursday, January 14, 2027 (disabled)
+[button] Friday, January 15, 2027 (disabled)
+[button] Saturday, January 16, 2027 (disabled)
+[button] Sunday, January 17, 2027 (disabled)
+[button] Monday, January 18, 2027 (disabled)
+[button] Tuesday, January 19, 2027 (disabled)
+[button] Wednesday, January 20, 2027 (disabled)
+[button] Thursday, January 21, 2027 (disabled)
+[button] Friday, January 22, 2027 (disabled)
+[button] Saturday, January 23, 2027 (disabled)
+[button] Sunday, January 24, 2027 (disabled)
+[button] Monday, January 25, 2027 (disabled)
+[button] Tuesday, January 26, 2027 (disabled)
+[button] Wednesday, January 27, 2027 (disabled)
+[button] Thursday, January 28, 2027 (disabled)
+[button] Friday, January 29, 2027 (disabled)
+[button] Saturday, January 30, 2027 (disabled)
+[button] Sunday, January 31, 2027 (disabled)
 [button] Cancel
 [button] OK
 == Behind it ==
@@ -435,7 +435,7 @@ Saturday
 [tab] Dashboard
 [tab] History
 [tab] Settings
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 87,452 km = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -464,7 +464,7 @@ Screen now:
 [tab] Dashboard
 [tab] History
 [tab] Settings
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 87,452 km = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -487,8 +487,8 @@ Screen now:
 [tab] Settings
 Show costs in
 [button] Show costs in: CAD | CAD
-Fuel economy, all time: not available yet
-Last full tank: not available yet
+Fuel economy, all time: Not enough data yet
+Last full tank: Not enough data yet
 Fuel economy shows up after two full tanks with odometer readings.
 Spent this month: 61.38 CAD
 Average price: 1.59 CAD/L
@@ -498,7 +498,7 @@ Show spending
 [checkbox] Yearly
 Based on today · 1 fill-up
 Spend in view: 61.38 CAD
-Distance in view: not available yet
+Distance in view: Not enough data yet
 Not enough history yet to estimate a monthly amount, so these are totals for the fill-ups in view.
 ```
 
@@ -535,11 +535,11 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 1 fill-up · 61.38 CAD
-December 2026
+January 2027
 61.38 CAD spent
-[tappable] Thu, Dec 31, 2026 | 38.6 L  ·  61.38 CAD  ·  1.59 CAD/L | Odometer 87,452 km | Petro-Canada
-[button] Edit fill-up from Thu, Dec 31, 2026 | Edit
-[button] Delete fill-up from Thu, Dec 31, 2026 | Delete
+[tappable] Sat, Jan 2, 2027 | 38.6 L  ·  61.38 CAD  ·  1.59 CAD/L | Odometer 87,452 km | Petro-Canada
+[button] Edit fill-up from Sat, Jan 2, 2027 | Edit
+[button] Delete fill-up from Sat, Jan 2, 2027 | Delete
 ```
 
 ### Step 45: see
@@ -622,7 +622,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 87,452 km = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""

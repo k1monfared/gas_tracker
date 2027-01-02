@@ -3,7 +3,7 @@
 Persona: Maya, 34, Toronto nurse, weekly Costco fill-up on the commute home, km/L/CAD, wants to know her monthly spend.
 
 Setup: seed=commuter-km-cad.json, home currency CAD, distance unit KM, volume unit LITER, input currency CAD, phone language en-CA, economy unit L_PER_100_KM
-Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2026-12-31.
+Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2027-01-02.
 
 ### Step 0: look
 Screen now:
@@ -13,7 +13,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 108,695 km = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -49,7 +49,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 108,695 km = "109257" (focused)
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "562"
@@ -77,7 +77,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 108,695 km = "109257"
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "562"
@@ -101,7 +101,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 108,695 km = "109257"
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "562"
@@ -244,20 +244,20 @@ Screen now:
 Show costs in
 [button] Show costs in: CAD | CAD
 Fuel economy, all time: 8.9 L/100 km
-Last full tank: 8.6 L/100 km, Thu, Dec 31, 2026
-Spent this month: 147.33 CAD
+Last full tank: 8.6 L/100 km, Sat, Jan 2, 2027
+Spent this month: 70.18 CAD
 Average price: 1.614 CAD/L
 Show spending
 [checkbox] Weekly
 [checkbox] Monthly (selected)
 [checkbox] Yearly
-Based on since 5 Oct · 10 fill-ups
+Based on the period since Oct 7 · 10 fill-ups
 Monthly spend: 215.33 CAD, estimated
 Monthly distance: 1,562 km, estimated
 Fuel economy in this period: 8.8 L/100 km
 Cost per km: 0.138 CAD/km
 Cost per month (CAD)
-Chart of Cost per month. 12 points. Latest value 147.33 CAD.
+Chart of Cost per month. 12 points. Latest value 70.18 CAD.
 ```
 
 ### Step 18: see
@@ -279,7 +279,7 @@ Screen now:
 Fuel economy in this period: 8.8 L/100 km
 Cost per km: 0.138 CAD/km
 Cost per month (CAD)
-Chart of Cost per month. 12 points. Latest value 147.33 CAD.
+Chart of Cost per month. 12 points. Latest value 70.18 CAD.
 Fuel economy per tank (L/100 km)
 Chart of Fuel economy per tank (L/100 km). 26 points. Latest value 8.6 L/100 km.
 Price per L (CAD)
@@ -305,9 +305,9 @@ Based on last year · 41 fill-ups
 Past year spend: 3,056.05 CAD
 Past year distance: 20,648 km
 Fuel economy in this period: 8.9 L/100 km
-Cost per km: 0.148 CAD/km
+Cost per km: 0.144 CAD/km
 Cost per month (CAD)
-Chart of Cost per month. 12 points. Latest value 147.33 CAD.
+Chart of Cost per month. 12 points. Latest value 70.18 CAD.
 Fuel economy per tank (L/100 km)
 Chart of Fuel economy per tank (L/100 km). 26 points. Latest value 8.6 L/100 km.
 Price per L (CAD)
@@ -331,9 +331,9 @@ Screen now:
 [tab] History
 [tab] Settings
 Fuel economy in this period: 8.9 L/100 km
-Cost per km: 0.148 CAD/km
+Cost per km: 0.144 CAD/km
 Cost per month (CAD)
-Chart of Cost per month. 12 points. Latest value 147.33 CAD.
+Chart of Cost per month. 12 points. Latest value 70.18 CAD.
 Fuel economy per tank (L/100 km)
 Chart of Fuel economy per tank (L/100 km). 26 points. Latest value 8.6 L/100 km.
 Price per L (CAD)
@@ -355,13 +355,13 @@ Screen now:
 [checkbox] Weekly
 [checkbox] Monthly (selected)
 [checkbox] Yearly
-Based on since 5 Oct · 10 fill-ups
+Based on the period since Oct 7 · 10 fill-ups
 Monthly spend: 215.33 CAD, estimated
 Monthly distance: 1,562 km, estimated
 Fuel economy in this period: 8.8 L/100 km
 Cost per km: 0.138 CAD/km
 Cost per month (CAD)
-Chart of Cost per month. 12 points. Latest value 147.33 CAD.
+Chart of Cost per month. 12 points. Latest value 70.18 CAD.
 Fuel economy per tank (L/100 km)
 Chart of Fuel economy per tank (L/100 km). 26 points. Latest value 8.6 L/100 km.
 Price per L (CAD)
@@ -379,7 +379,7 @@ Screen now:
 Fuel economy in this period: 8.8 L/100 km
 Cost per km: 0.138 CAD/km
 Cost per month (CAD)
-Chart of Cost per month. 12 points. Latest value 147.33 CAD.
+Chart of Cost per month. 12 points. Latest value 70.18 CAD.
 Fuel economy per tank (L/100 km)
 Chart of Fuel economy per tank (L/100 km). 26 points. Latest value 8.6 L/100 km.
 Price per L (CAD)
@@ -403,25 +403,25 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 41 fill-ups · 3,056.05 CAD
+January 2027
+70.18 CAD spent
+[tappable] Sat, Jan 2, 2027 | 48.37 L  ·  70.18 CAD  ·  1.451 CAD/L | Odometer 109,257 km  ·  562 km driven | 8.6 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Sat, Jan 2, 2027 | Edit
+[button] Delete fill-up from Sat, Jan 2, 2027 | Delete
 December 2026
-147.33 CAD spent
-[tappable] Thu, Dec 31, 2026 | 48.37 L  ·  70.18 CAD  ·  1.451 CAD/L | Odometer 109,257 km  ·  562 km driven | 8.6 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Thu, Dec 31, 2026 | Edit
-[button] Delete fill-up from Thu, Dec 31, 2026 | Delete
-[tappable] Fri, Dec 11, 2026 | 50.53 L  ·  77.15 CAD  ·  1.527 CAD/L | Odometer 108,695 km | 8.8 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Fri, Dec 11, 2026 | Edit
-[button] Delete fill-up from Fri, Dec 11, 2026 | Delete
+141.60 CAD spent
+[tappable] Sun, Dec 13, 2026 | 50.53 L  ·  77.15 CAD  ·  1.527 CAD/L | Odometer 108,695 km | 8.8 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Sun, Dec 13, 2026 | Edit
+[button] Delete fill-up from Sun, Dec 13, 2026 | Delete
+[tappable] Wed, Dec 2, 2026 | 41.21 L  ·  64.45 CAD  ·  1.564 CAD/L | Odometer 108,122 km | 9.1 L/100 km  ·  Petro-Canada  ·  Octane 87
+[button] Edit fill-up from Wed, Dec 2, 2026 | Edit
+[button] Delete fill-up from Wed, Dec 2, 2026 | Delete
 November 2026
-244.18 CAD spent
-[tappable] Mon, Nov 30, 2026 | 41.21 L  ·  64.45 CAD  ·  1.564 CAD/L | Odometer 108,122 km | 9.1 L/100 km  ·  Petro-Canada  ·  Octane 87
-[button] Edit fill-up from Mon, Nov 30, 2026 | Edit
-[button] Delete fill-up from Mon, Nov 30, 2026 | Delete
-[tappable] Sat, Nov 21, 2026 | 36.34 L  ·  56.87 CAD  ·  1.565 CAD/L | Odometer 107,668 km | 8.6 L/100 km  ·  Esso  ·  Octane 87
-[button] Edit fill-up from Sat, Nov 21, 2026 | Edit
-[button] Delete fill-up from Sat, Nov 21, 2026 | Delete
-[tappable] Sun, Nov 15, 2026 | 37.29 L  ·  58.53 CAD  ·  1.57 CAD/L | Odometer 107,244 km | 9.2 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Sun, Nov 15, 2026 | Edit
-[button] Delete fill-up from Sun, Nov 15, 2026 | Delete
+261.88 CAD spent
+[tappable] Mon, Nov 23, 2026 | 36.34 L  ·  56.87 CAD  ·  1.565 CAD/L | Odometer 107,668 km | 8.6 L/100 km  ·  Esso  ·  Octane 87
+[button] Edit fill-up from Mon, Nov 23, 2026 | Edit
+[button] Delete fill-up from Mon, Nov 23, 2026 | Delete
+[tappable] Tue, Nov 17, 2026 | 37.29 L  ·  58.53 CAD  ·  1.57 CAD/L | Odometer 107,244 km | 9.2 L/100 km  ·  Costco  ·  Octane 87
 ```
 
 ### Step 32: see
@@ -440,27 +440,28 @@ Screen now:
 [tab] Dashboard
 [tab] History (selected)
 [tab] Settings
-[tappable] Thu, Jul 30, 2026 | 47.84 L  ·  73.25 CAD  ·  1.531 CAD/L | Odometer 100,763 km | 8.8 L/100 km  ·  Petro-Canada  ·  Octane 87
-[button] Edit fill-up from Thu, Jul 30, 2026 | Edit
-[button] Delete fill-up from Thu, Jul 30, 2026 | Delete
-[tappable] Mon, Jul 20, 2026 | 40.94 L  ·  63.60 CAD  ·  1.553 CAD/L | Odometer 100,217 km | 9.3 L/100 km  ·  Petro-Canada  ·  Octane 87
-[button] Edit fill-up from Mon, Jul 20, 2026 | Edit
-[button] Delete fill-up from Mon, Jul 20, 2026 | Delete
-[tappable] Sun, Jul 12, 2026 | 50.74 L  ·  84.46 CAD  ·  1.665 CAD/L | Odometer 99,776 km | 8.3 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Sun, Jul 12, 2026 | Edit
-[button] Delete fill-up from Sun, Jul 12, 2026 | Delete
-[tappable] Mon, Jul 6, 2026 | 39.72 L  ·  65.68 CAD  ·  1.654 CAD/L | Odometer 99,167 km | 8.5 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Mon, Jul 6, 2026 | Edit
-[button] Delete fill-up from Mon, Jul 6, 2026 | Delete
+[tappable] Sat, Aug 1, 2026 | 47.84 L  ·  73.25 CAD  ·  1.531 CAD/L | Odometer 100,763 km | 8.8 L/100 km  ·  Petro-Canada  ·  Octane 87
+[button] Edit fill-up from Sat, Aug 1, 2026 | Edit
+[button] Delete fill-up from Sat, Aug 1, 2026 | Delete
+July 2026
+297.39 CAD spent
+[tappable] Wed, Jul 22, 2026 | 40.94 L  ·  63.60 CAD  ·  1.553 CAD/L | Odometer 100,217 km | 9.3 L/100 km  ·  Petro-Canada  ·  Octane 87
+[button] Edit fill-up from Wed, Jul 22, 2026 | Edit
+[button] Delete fill-up from Wed, Jul 22, 2026 | Delete
+[tappable] Tue, Jul 14, 2026 | 50.74 L  ·  84.46 CAD  ·  1.665 CAD/L | Odometer 99,776 km | 8.3 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Tue, Jul 14, 2026 | Edit
+[button] Delete fill-up from Tue, Jul 14, 2026 | Delete
+[tappable] Wed, Jul 8, 2026 | 39.72 L  ·  65.68 CAD  ·  1.654 CAD/L | Odometer 99,167 km | 8.5 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Wed, Jul 8, 2026 | Edit
+[button] Delete fill-up from Wed, Jul 8, 2026 | Delete
+[tappable] Thu, Jul 2, 2026 | 54.51 L  ·  83.65 CAD  ·  1.535 CAD/L | Odometer 98,700 km | 9.4 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Thu, Jul 2, 2026 | Edit
+[button] Delete fill-up from Thu, Jul 2, 2026 | Delete
 June 2026
-310.18 CAD spent
-[tappable] Tue, Jun 30, 2026 | 54.51 L  ·  83.65 CAD  ·  1.535 CAD/L | Odometer 98,700 km | 9.4 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Tue, Jun 30, 2026 | Edit
-[button] Delete fill-up from Tue, Jun 30, 2026 | Delete
-[tappable] Tue, Jun 23, 2026 | 49.73 L  ·  80.78 CAD  ·  1.624 CAD/L | Odometer 98,122 km | 8.4 L/100 km  ·  Shell  ·  Octane 87
-[button] Edit fill-up from Tue, Jun 23, 2026 | Edit
-[button] Delete fill-up from Tue, Jun 23, 2026 | Delete
-[tappable] Fri, Jun 12, 2026 | 36.45 L  ·  55.85 CAD  ·  1.532 CAD/L | Odometer 97,532 km | 9.0 L/100 km  ·  Petro-Canada  ·  Octane 87
+226.53 CAD spent
+[tappable] Thu, Jun 25, 2026 | 49.73 L  ·  80.78 CAD  ·  1.624 CAD/L | Odometer 98,122 km | 8.4 L/100 km  ·  Shell  ·  Octane 87
+[button] Edit fill-up from Thu, Jun 25, 2026 | Edit
+[button] Delete fill-up from Thu, Jun 25, 2026 | Delete
 ```
 
 ### Step 35: see
@@ -470,26 +471,26 @@ Screen now:
 [tab] Dashboard
 [tab] History (selected)
 [tab] Settings
-[tappable] Mon, Jul 20, 2026 | 40.94 L  ·  63.60 CAD  ·  1.553 CAD/L | Odometer 100,217 km | 9.3 L/100 km  ·  Petro-Canada  ·  Octane 87
-[button] Edit fill-up from Mon, Jul 20, 2026 | Edit
-[button] Delete fill-up from Mon, Jul 20, 2026 | Delete
-[tappable] Sun, Jul 12, 2026 | 50.74 L  ·  84.46 CAD  ·  1.665 CAD/L | Odometer 99,776 km | 8.3 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Sun, Jul 12, 2026 | Edit
-[button] Delete fill-up from Sun, Jul 12, 2026 | Delete
-[tappable] Mon, Jul 6, 2026 | 39.72 L  ·  65.68 CAD  ·  1.654 CAD/L | Odometer 99,167 km | 8.5 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Mon, Jul 6, 2026 | Edit
-[button] Delete fill-up from Mon, Jul 6, 2026 | Delete
+[tappable] Wed, Jul 22, 2026 | 40.94 L  ·  63.60 CAD  ·  1.553 CAD/L | Odometer 100,217 km | 9.3 L/100 km  ·  Petro-Canada  ·  Octane 87
+[button] Edit fill-up from Wed, Jul 22, 2026 | Edit
+[button] Delete fill-up from Wed, Jul 22, 2026 | Delete
+[tappable] Tue, Jul 14, 2026 | 50.74 L  ·  84.46 CAD  ·  1.665 CAD/L | Odometer 99,776 km | 8.3 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Tue, Jul 14, 2026 | Edit
+[button] Delete fill-up from Tue, Jul 14, 2026 | Delete
+[tappable] Wed, Jul 8, 2026 | 39.72 L  ·  65.68 CAD  ·  1.654 CAD/L | Odometer 99,167 km | 8.5 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Wed, Jul 8, 2026 | Edit
+[button] Delete fill-up from Wed, Jul 8, 2026 | Delete
+[tappable] Thu, Jul 2, 2026 | 54.51 L  ·  83.65 CAD  ·  1.535 CAD/L | Odometer 98,700 km | 9.4 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Thu, Jul 2, 2026 | Edit
+[button] Delete fill-up from Thu, Jul 2, 2026 | Delete
 June 2026
-310.18 CAD spent
-[tappable] Tue, Jun 30, 2026 | 54.51 L  ·  83.65 CAD  ·  1.535 CAD/L | Odometer 98,700 km | 9.4 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Tue, Jun 30, 2026 | Edit
-[button] Delete fill-up from Tue, Jun 30, 2026 | Delete
-[tappable] Tue, Jun 23, 2026 | 49.73 L  ·  80.78 CAD  ·  1.624 CAD/L | Odometer 98,122 km | 8.4 L/100 km  ·  Shell  ·  Octane 87
-[button] Edit fill-up from Tue, Jun 23, 2026 | Edit
-[button] Delete fill-up from Tue, Jun 23, 2026 | Delete
-[tappable] Fri, Jun 12, 2026 | 36.45 L  ·  55.85 CAD  ·  1.532 CAD/L | Odometer 97,532 km | 9.0 L/100 km  ·  Petro-Canada  ·  Octane 87
-[button] Edit fill-up from Fri, Jun 12, 2026 | Edit
-[button] Delete fill-up from Fri, Jun 12, 2026 | Delete
+226.53 CAD spent
+[tappable] Thu, Jun 25, 2026 | 49.73 L  ·  80.78 CAD  ·  1.624 CAD/L | Odometer 98,122 km | 8.4 L/100 km  ·  Shell  ·  Octane 87
+[button] Edit fill-up from Thu, Jun 25, 2026 | Edit
+[button] Delete fill-up from Thu, Jun 25, 2026 | Delete
+[tappable] Sun, Jun 14, 2026 | 36.45 L  ·  55.85 CAD  ·  1.532 CAD/L | Odometer 97,532 km | 9.0 L/100 km  ·  Petro-Canada  ·  Octane 87
+[button] Edit fill-up from Sun, Jun 14, 2026 | Edit
+[button] Delete fill-up from Sun, Jun 14, 2026 | Delete
 ```
 Screenshot: screen-11.png
 
@@ -501,23 +502,23 @@ Screen now:
 [tab] Dashboard
 [tab] History (selected)
 [tab] Settings
-[tappable] Mon, Feb 9, 2026 | 53.82 L  ·  91.39 CAD  ·  1.698 CAD/L | Odometer 90,853 km | 8.9 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Mon, Feb 9, 2026 | Edit
-[button] Delete fill-up from Mon, Feb 9, 2026 | Delete
+[tappable] Wed, Feb 11, 2026 | 53.82 L  ·  91.39 CAD  ·  1.698 CAD/L | Odometer 90,853 km | 8.9 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Wed, Feb 11, 2026 | Edit
+[button] Delete fill-up from Wed, Feb 11, 2026 | Delete
+[tappable] Sun, Feb 1, 2026 | 49.4 L  ·  83.49 CAD  ·  1.69 CAD/L | Odometer 90,249 km | 9.3 L/100 km  ·  Shell  ·  Octane 87
+[button] Edit fill-up from Sun, Feb 1, 2026 | Edit
+[button] Delete fill-up from Sun, Feb 1, 2026 | Delete
 January 2026
-337.43 CAD spent
-[tappable] Fri, Jan 30, 2026 | 49.4 L  ·  83.49 CAD  ·  1.69 CAD/L | Odometer 90,249 km | 9.3 L/100 km  ·  Shell  ·  Octane 87
-[button] Edit fill-up from Fri, Jan 30, 2026 | Edit
-[button] Delete fill-up from Fri, Jan 30, 2026 | Delete
-[tappable] Wed, Jan 21, 2026 | 47.44 L  ·  77.60 CAD  ·  1.636 CAD/L | Odometer 89,715 km | 9.0 L/100 km  ·  Petro-Canada  ·  Octane 87
-[button] Edit fill-up from Wed, Jan 21, 2026 | Edit
-[button] Delete fill-up from Wed, Jan 21, 2026 | Delete
-[tappable] Tue, Jan 13, 2026 | 53.31 L  ·  88.12 CAD  ·  1.653 CAD/L | Odometer 89,190 km | 9.2 L/100 km  ·  Shell  ·  Octane 87
-[button] Edit fill-up from Tue, Jan 13, 2026 | Edit
-[button] Delete fill-up from Tue, Jan 13, 2026 | Delete
-[tappable] Mon, Jan 5, 2026 | 57.52 L  ·  88.22 CAD  ·  1.534 CAD/L | Odometer 88,609 km | Costco  ·  Octane 87
-[button] Edit fill-up from Mon, Jan 5, 2026 | Edit
-[button] Delete fill-up from Mon, Jan 5, 2026 | Delete
+253.94 CAD spent
+[tappable] Fri, Jan 23, 2026 | 47.44 L  ·  77.60 CAD  ·  1.636 CAD/L | Odometer 89,715 km | 9.0 L/100 km  ·  Petro-Canada  ·  Octane 87
+[button] Edit fill-up from Fri, Jan 23, 2026 | Edit
+[button] Delete fill-up from Fri, Jan 23, 2026 | Delete
+[tappable] Thu, Jan 15, 2026 | 53.31 L  ·  88.12 CAD  ·  1.653 CAD/L | Odometer 89,190 km | 9.2 L/100 km  ·  Shell  ·  Octane 87
+[button] Edit fill-up from Thu, Jan 15, 2026 | Edit
+[button] Delete fill-up from Thu, Jan 15, 2026 | Delete
+[tappable] Wed, Jan 7, 2026 | 57.52 L  ·  88.22 CAD  ·  1.534 CAD/L | Odometer 88,609 km | Costco  ·  Octane 87
+[button] Edit fill-up from Wed, Jan 7, 2026 | Edit
+[button] Delete fill-up from Wed, Jan 7, 2026 | Delete
 ```
 
 ### Step 37: see
@@ -536,27 +537,26 @@ Screen now:
 [tab] Dashboard
 [tab] History (selected)
 [tab] Settings
-[tappable] Thu, Jul 30, 2026 | 47.84 L  ·  73.25 CAD  ·  1.531 CAD/L | Odometer 100,763 km | 8.8 L/100 km  ·  Petro-Canada  ·  Octane 87
-[button] Edit fill-up from Thu, Jul 30, 2026 | Edit
-[button] Delete fill-up from Thu, Jul 30, 2026 | Delete
-[tappable] Mon, Jul 20, 2026 | 40.94 L  ·  63.60 CAD  ·  1.553 CAD/L | Odometer 100,217 km | 9.3 L/100 km  ·  Petro-Canada  ·  Octane 87
-[button] Edit fill-up from Mon, Jul 20, 2026 | Edit
-[button] Delete fill-up from Mon, Jul 20, 2026 | Delete
-[tappable] Sun, Jul 12, 2026 | 50.74 L  ·  84.46 CAD  ·  1.665 CAD/L | Odometer 99,776 km | 8.3 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Sun, Jul 12, 2026 | Edit
-[button] Delete fill-up from Sun, Jul 12, 2026 | Delete
-[tappable] Mon, Jul 6, 2026 | 39.72 L  ·  65.68 CAD  ·  1.654 CAD/L | Odometer 99,167 km | 8.5 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Mon, Jul 6, 2026 | Edit
-[button] Delete fill-up from Mon, Jul 6, 2026 | Delete
+July 2026
+297.39 CAD spent
+[tappable] Wed, Jul 22, 2026 | 40.94 L  ·  63.60 CAD  ·  1.553 CAD/L | Odometer 100,217 km | 9.3 L/100 km  ·  Petro-Canada  ·  Octane 87
+[button] Edit fill-up from Wed, Jul 22, 2026 | Edit
+[button] Delete fill-up from Wed, Jul 22, 2026 | Delete
+[tappable] Tue, Jul 14, 2026 | 50.74 L  ·  84.46 CAD  ·  1.665 CAD/L | Odometer 99,776 km | 8.3 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Tue, Jul 14, 2026 | Edit
+[button] Delete fill-up from Tue, Jul 14, 2026 | Delete
+[tappable] Wed, Jul 8, 2026 | 39.72 L  ·  65.68 CAD  ·  1.654 CAD/L | Odometer 99,167 km | 8.5 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Wed, Jul 8, 2026 | Edit
+[button] Delete fill-up from Wed, Jul 8, 2026 | Delete
+[tappable] Thu, Jul 2, 2026 | 54.51 L  ·  83.65 CAD  ·  1.535 CAD/L | Odometer 98,700 km | 9.4 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Thu, Jul 2, 2026 | Edit
+[button] Delete fill-up from Thu, Jul 2, 2026 | Delete
 June 2026
-310.18 CAD spent
-[tappable] Tue, Jun 30, 2026 | 54.51 L  ·  83.65 CAD  ·  1.535 CAD/L | Odometer 98,700 km | 9.4 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Tue, Jun 30, 2026 | Edit
-[button] Delete fill-up from Tue, Jun 30, 2026 | Delete
-[tappable] Tue, Jun 23, 2026 | 49.73 L  ·  80.78 CAD  ·  1.624 CAD/L | Odometer 98,122 km | 8.4 L/100 km  ·  Shell  ·  Octane 87
-[button] Edit fill-up from Tue, Jun 23, 2026 | Edit
-[button] Delete fill-up from Tue, Jun 23, 2026 | Delete
-[tappable] Fri, Jun 12, 2026 | 36.45 L  ·  55.85 CAD  ·  1.532 CAD/L | Odometer 97,532 km | 9.0 L/100 km  ·  Petro-Canada  ·  Octane 87
+226.53 CAD spent
+[tappable] Thu, Jun 25, 2026 | 49.73 L  ·  80.78 CAD  ·  1.624 CAD/L | Odometer 98,122 km | 8.4 L/100 km  ·  Shell  ·  Octane 87
+[button] Edit fill-up from Thu, Jun 25, 2026 | Edit
+[button] Delete fill-up from Thu, Jun 25, 2026 | Delete
+[tappable] Sun, Jun 14, 2026 | 36.45 L  ·  55.85 CAD  ·  1.532 CAD/L | Odometer 97,532 km | 9.0 L/100 km  ·  Petro-Canada  ·  Octane 87
 ```
 
 ### Step 40: scroll "up"
@@ -568,25 +568,25 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 41 fill-ups · 3,056.05 CAD
+January 2027
+70.18 CAD spent
+[tappable] Sat, Jan 2, 2027 | 48.37 L  ·  70.18 CAD  ·  1.451 CAD/L | Odometer 109,257 km  ·  562 km driven | 8.6 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Sat, Jan 2, 2027 | Edit
+[button] Delete fill-up from Sat, Jan 2, 2027 | Delete
 December 2026
-147.33 CAD spent
-[tappable] Thu, Dec 31, 2026 | 48.37 L  ·  70.18 CAD  ·  1.451 CAD/L | Odometer 109,257 km  ·  562 km driven | 8.6 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Thu, Dec 31, 2026 | Edit
-[button] Delete fill-up from Thu, Dec 31, 2026 | Delete
-[tappable] Fri, Dec 11, 2026 | 50.53 L  ·  77.15 CAD  ·  1.527 CAD/L | Odometer 108,695 km | 8.8 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Fri, Dec 11, 2026 | Edit
-[button] Delete fill-up from Fri, Dec 11, 2026 | Delete
+141.60 CAD spent
+[tappable] Sun, Dec 13, 2026 | 50.53 L  ·  77.15 CAD  ·  1.527 CAD/L | Odometer 108,695 km | 8.8 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Sun, Dec 13, 2026 | Edit
+[button] Delete fill-up from Sun, Dec 13, 2026 | Delete
+[tappable] Wed, Dec 2, 2026 | 41.21 L  ·  64.45 CAD  ·  1.564 CAD/L | Odometer 108,122 km | 9.1 L/100 km  ·  Petro-Canada  ·  Octane 87
+[button] Edit fill-up from Wed, Dec 2, 2026 | Edit
+[button] Delete fill-up from Wed, Dec 2, 2026 | Delete
 November 2026
-244.18 CAD spent
-[tappable] Mon, Nov 30, 2026 | 41.21 L  ·  64.45 CAD  ·  1.564 CAD/L | Odometer 108,122 km | 9.1 L/100 km  ·  Petro-Canada  ·  Octane 87
-[button] Edit fill-up from Mon, Nov 30, 2026 | Edit
-[button] Delete fill-up from Mon, Nov 30, 2026 | Delete
-[tappable] Sat, Nov 21, 2026 | 36.34 L  ·  56.87 CAD  ·  1.565 CAD/L | Odometer 107,668 km | 8.6 L/100 km  ·  Esso  ·  Octane 87
-[button] Edit fill-up from Sat, Nov 21, 2026 | Edit
-[button] Delete fill-up from Sat, Nov 21, 2026 | Delete
-[tappable] Sun, Nov 15, 2026 | 37.29 L  ·  58.53 CAD  ·  1.57 CAD/L | Odometer 107,244 km | 9.2 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Sun, Nov 15, 2026 | Edit
-[button] Delete fill-up from Sun, Nov 15, 2026 | Delete
+261.88 CAD spent
+[tappable] Mon, Nov 23, 2026 | 36.34 L  ·  56.87 CAD  ·  1.565 CAD/L | Odometer 107,668 km | 8.6 L/100 km  ·  Esso  ·  Octane 87
+[button] Edit fill-up from Mon, Nov 23, 2026 | Edit
+[button] Delete fill-up from Mon, Nov 23, 2026 | Delete
+[tappable] Tue, Nov 17, 2026 | 37.29 L  ·  58.53 CAD  ·  1.57 CAD/L | Odometer 107,244 km | 9.2 L/100 km  ·  Costco  ·  Octane 87
 ```
 
 ### Step 41: see
@@ -598,15 +598,15 @@ Screenshot: screen-13.png
 Screen now: (unchanged)
 
 ### Step 43: tap "Edit"
-Result: tapped button "Edit fill-up from Thu, Dec 31, 2026 | Edit" (5 matches, used match 0)
+Result: tapped button "Edit fill-up from Sat, Jan 2, 2027 | Edit" (5 matches, used match 0)
 Screen now:
 ```
 [tab] Log (selected)
 [tab] Dashboard
 [tab] History
 [tab] Settings
-Editing the fill-up from Thu, Dec 31, 2026
-[button] Date: Thu, Dec 31, 2026
+Editing the fill-up from Sat, Jan 2, 2027
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 108,695 km = "109257"
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "562"
@@ -639,25 +639,25 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 41 fill-ups · 3,056.05 CAD
+January 2027
+70.18 CAD spent
+[tappable] Sat, Jan 2, 2027 | 48.37 L  ·  70.18 CAD  ·  1.451 CAD/L | Odometer 109,257 km  ·  562 km driven | 8.6 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Sat, Jan 2, 2027 | Edit
+[button] Delete fill-up from Sat, Jan 2, 2027 | Delete
 December 2026
-147.33 CAD spent
-[tappable] Thu, Dec 31, 2026 | 48.37 L  ·  70.18 CAD  ·  1.451 CAD/L | Odometer 109,257 km  ·  562 km driven | 8.6 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Thu, Dec 31, 2026 | Edit
-[button] Delete fill-up from Thu, Dec 31, 2026 | Delete
-[tappable] Fri, Dec 11, 2026 | 50.53 L  ·  77.15 CAD  ·  1.527 CAD/L | Odometer 108,695 km | 8.8 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Fri, Dec 11, 2026 | Edit
-[button] Delete fill-up from Fri, Dec 11, 2026 | Delete
+141.60 CAD spent
+[tappable] Sun, Dec 13, 2026 | 50.53 L  ·  77.15 CAD  ·  1.527 CAD/L | Odometer 108,695 km | 8.8 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Sun, Dec 13, 2026 | Edit
+[button] Delete fill-up from Sun, Dec 13, 2026 | Delete
+[tappable] Wed, Dec 2, 2026 | 41.21 L  ·  64.45 CAD  ·  1.564 CAD/L | Odometer 108,122 km | 9.1 L/100 km  ·  Petro-Canada  ·  Octane 87
+[button] Edit fill-up from Wed, Dec 2, 2026 | Edit
+[button] Delete fill-up from Wed, Dec 2, 2026 | Delete
 November 2026
-244.18 CAD spent
-[tappable] Mon, Nov 30, 2026 | 41.21 L  ·  64.45 CAD  ·  1.564 CAD/L | Odometer 108,122 km | 9.1 L/100 km  ·  Petro-Canada  ·  Octane 87
-[button] Edit fill-up from Mon, Nov 30, 2026 | Edit
-[button] Delete fill-up from Mon, Nov 30, 2026 | Delete
-[tappable] Sat, Nov 21, 2026 | 36.34 L  ·  56.87 CAD  ·  1.565 CAD/L | Odometer 107,668 km | 8.6 L/100 km  ·  Esso  ·  Octane 87
-[button] Edit fill-up from Sat, Nov 21, 2026 | Edit
-[button] Delete fill-up from Sat, Nov 21, 2026 | Delete
-[tappable] Sun, Nov 15, 2026 | 37.29 L  ·  58.53 CAD  ·  1.57 CAD/L | Odometer 107,244 km | 9.2 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Sun, Nov 15, 2026 | Edit
-[button] Delete fill-up from Sun, Nov 15, 2026 | Delete
+261.88 CAD spent
+[tappable] Mon, Nov 23, 2026 | 36.34 L  ·  56.87 CAD  ·  1.565 CAD/L | Odometer 107,668 km | 8.6 L/100 km  ·  Esso  ·  Octane 87
+[button] Edit fill-up from Mon, Nov 23, 2026 | Edit
+[button] Delete fill-up from Mon, Nov 23, 2026 | Delete
+[tappable] Tue, Nov 17, 2026 | 37.29 L  ·  58.53 CAD  ·  1.57 CAD/L | Odometer 107,244 km | 9.2 L/100 km  ·  Costco  ·  Octane 87
 ```
 
 ### Step 47: see

@@ -3,7 +3,7 @@
 Persona: 30, blind software tester in Chicago who uses TalkBack. Never looks at screenshots, only at what the screen reader announces (use look, never see). Miles, gallons, USD, has 12 months of history. Wants to log a fill-up and hear the last few entries and the mpg.
 
 Setup: seed=us-miles-usd.json, home currency USD, distance unit MILE, volume unit GALLON, input currency USD, phone language en-US, economy unit MPG_US
-Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2026-12-31.
+Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2027-01-02.
 
 ### Step 0: look
 Screen now:
@@ -13,7 +13,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 40,599 mi = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -40,7 +40,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 40,599 mi = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -64,7 +64,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 40,599 mi = "40912" (focused)
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | mi | filled in from the odometer, or type a trip reading = "313"
@@ -91,7 +91,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 40,599 mi = "40912" (focused)
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | mi | filled in from the odometer, or type a trip reading = "313"
@@ -115,7 +115,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 40,599 mi = "40912"
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | mi | filled in from the odometer, or type a trip reading = "313"
@@ -139,7 +139,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 40,599 mi = "40912"
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | mi | filled in from the odometer, or type a trip reading = "313"
@@ -166,7 +166,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 40,599 mi = "40912"
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | mi | filled in from the odometer, or type a trip reading = "313"
@@ -432,25 +432,25 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 31 fill-ups · 1,471.45 USD
+January 2027
+42.80 USD spent
+[tappable] Sat, Jan 2, 2027 | 13.42 gal  ·  42.80 USD  ·  3.189 USD/gal | Odometer 40,912 mi  ·  313 mi driven | 23.3 mpg (US)  ·  Costco  ·  Octane 87 | Commute week
+[button] Edit fill-up from Sat, Jan 2, 2027 | Edit
+[button] Delete fill-up from Sat, Jan 2, 2027 | Delete
 December 2026
-140.86 USD spent
-[tappable] Thu, Dec 31, 2026 | 13.42 gal  ·  42.80 USD  ·  3.189 USD/gal | Odometer 40,912 mi  ·  313 mi driven | 23.3 mpg (US)  ·  Costco  ·  Octane 87 | Commute week
-[button] Edit fill-up from Thu, Dec 31, 2026 | Edit
-[button] Delete fill-up from Thu, Dec 31, 2026 | Delete
-[tappable] Sun, Dec 20, 2026 | 15.23 gal  ·  49.98 USD  ·  3.282 USD/gal | Odometer 40,599 mi | 22.5 mpg (US)  ·  Costco
-[button] Edit fill-up from Sun, Dec 20, 2026 | Edit
-[button] Delete fill-up from Sun, Dec 20, 2026 | Delete
-[tappable] Mon, Dec 7, 2026 | 14.05 gal  ·  48.08 USD  ·  3.422 USD/gal | Odometer 40,257 mi | 23.5 mpg (US)  ·  Chevron
-[button] Edit fill-up from Mon, Dec 7, 2026 | Edit
-[button] Delete fill-up from Mon, Dec 7, 2026 | Delete
+98.06 USD spent
+[tappable] Tue, Dec 22, 2026 | 15.23 gal  ·  49.98 USD  ·  3.282 USD/gal | Odometer 40,599 mi | 22.5 mpg (US)  ·  Costco
+[button] Edit fill-up from Tue, Dec 22, 2026 | Edit
+[button] Delete fill-up from Tue, Dec 22, 2026 | Delete
+[tappable] Wed, Dec 9, 2026 | 14.05 gal  ·  48.08 USD  ·  3.422 USD/gal | Odometer 40,257 mi | 23.5 mpg (US)  ·  Chevron
+[button] Edit fill-up from Wed, Dec 9, 2026 | Edit
+[button] Delete fill-up from Wed, Dec 9, 2026 | Delete
 November 2026
 141.34 USD spent
-[tappable] Sat, Nov 28, 2026 | 12.1 gal  ·  42.58 USD  ·  3.519 USD/gal | Odometer 39,927 mi | 23.4 mpg (US)  ·  Costco
-[button] Edit fill-up from Sat, Nov 28, 2026 | Edit
-[button] Delete fill-up from Sat, Nov 28, 2026 | Delete
-[tappable] Sun, Nov 15, 2026 | 13.69 gal  ·  44.87 USD  ·  3.278 USD/gal | Odometer 39,644 mi | 22.9 mpg (US)  ·  Chevron
-[button] Edit fill-up from Sun, Nov 15, 2026 | Edit
-[button] Delete fill-up from Sun, Nov 15, 2026 | Delete
+[tappable] Mon, Nov 30, 2026 | 12.1 gal  ·  42.58 USD  ·  3.519 USD/gal | Odometer 39,927 mi | 23.4 mpg (US)  ·  Costco
+[button] Edit fill-up from Mon, Nov 30, 2026 | Edit
+[button] Delete fill-up from Mon, Nov 30, 2026 | Delete
+[tappable] Tue, Nov 17, 2026 | 13.69 gal  ·  44.87 USD  ·  3.278 USD/gal | Odometer 39,644 mi | 22.9 mpg (US)  ·  Chevron
 ```
 
 ### Step 24: look
@@ -461,25 +461,25 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 31 fill-ups · 1,471.45 USD
+January 2027
+42.80 USD spent
+[tappable] Sat, Jan 2, 2027 | 13.42 gal  ·  42.80 USD  ·  3.189 USD/gal | Odometer 40,912 mi  ·  313 mi driven | 23.3 mpg (US)  ·  Costco  ·  Octane 87 | Commute week
+[button] Edit fill-up from Sat, Jan 2, 2027 | Edit
+[button] Delete fill-up from Sat, Jan 2, 2027 | Delete
 December 2026
-140.86 USD spent
-[tappable] Thu, Dec 31, 2026 | 13.42 gal  ·  42.80 USD  ·  3.189 USD/gal | Odometer 40,912 mi  ·  313 mi driven | 23.3 mpg (US)  ·  Costco  ·  Octane 87 | Commute week
-[button] Edit fill-up from Thu, Dec 31, 2026 | Edit
-[button] Delete fill-up from Thu, Dec 31, 2026 | Delete
-[tappable] Sun, Dec 20, 2026 | 15.23 gal  ·  49.98 USD  ·  3.282 USD/gal | Odometer 40,599 mi | 22.5 mpg (US)  ·  Costco
-[button] Edit fill-up from Sun, Dec 20, 2026 | Edit
-[button] Delete fill-up from Sun, Dec 20, 2026 | Delete
-[tappable] Mon, Dec 7, 2026 | 14.05 gal  ·  48.08 USD  ·  3.422 USD/gal | Odometer 40,257 mi | 23.5 mpg (US)  ·  Chevron
-[button] Edit fill-up from Mon, Dec 7, 2026 | Edit
-[button] Delete fill-up from Mon, Dec 7, 2026 | Delete
+98.06 USD spent
+[tappable] Tue, Dec 22, 2026 | 15.23 gal  ·  49.98 USD  ·  3.282 USD/gal | Odometer 40,599 mi | 22.5 mpg (US)  ·  Costco
+[button] Edit fill-up from Tue, Dec 22, 2026 | Edit
+[button] Delete fill-up from Tue, Dec 22, 2026 | Delete
+[tappable] Wed, Dec 9, 2026 | 14.05 gal  ·  48.08 USD  ·  3.422 USD/gal | Odometer 40,257 mi | 23.5 mpg (US)  ·  Chevron
+[button] Edit fill-up from Wed, Dec 9, 2026 | Edit
+[button] Delete fill-up from Wed, Dec 9, 2026 | Delete
 November 2026
 141.34 USD spent
-[tappable] Sat, Nov 28, 2026 | 12.1 gal  ·  42.58 USD  ·  3.519 USD/gal | Odometer 39,927 mi | 23.4 mpg (US)  ·  Costco
-[button] Edit fill-up from Sat, Nov 28, 2026 | Edit
-[button] Delete fill-up from Sat, Nov 28, 2026 | Delete
-[tappable] Sun, Nov 15, 2026 | 13.69 gal  ·  44.87 USD  ·  3.278 USD/gal | Odometer 39,644 mi | 22.9 mpg (US)  ·  Chevron
-[button] Edit fill-up from Sun, Nov 15, 2026 | Edit
-[button] Delete fill-up from Sun, Nov 15, 2026 | Delete
+[tappable] Mon, Nov 30, 2026 | 12.1 gal  ·  42.58 USD  ·  3.519 USD/gal | Odometer 39,927 mi | 23.4 mpg (US)  ·  Costco
+[button] Edit fill-up from Mon, Nov 30, 2026 | Edit
+[button] Delete fill-up from Mon, Nov 30, 2026 | Delete
+[tappable] Tue, Nov 17, 2026 | 13.69 gal  ·  44.87 USD  ·  3.278 USD/gal | Odometer 39,644 mi | 22.9 mpg (US)  ·  Chevron
 ```
 
 ### Step 25: note
@@ -494,26 +494,26 @@ Screen now:
 [tab] Dashboard
 [tab] History (selected)
 [tab] Settings
-[tappable] Sun, Jun 21, 2026 | 15.08 gal  ·  51.43 USD  ·  3.41 USD/gal | Odometer 35,591 mi | 22.5 mpg (US)  ·  Arco
-[button] Edit fill-up from Sun, Jun 21, 2026 | Edit
-[button] Delete fill-up from Sun, Jun 21, 2026 | Delete
-[tappable] Sun, Jun 7, 2026 | 15.27 gal  ·  51.76 USD  ·  3.39 USD/gal | Odometer 35,251 mi | 24.4 mpg (US)  ·  Arco
-[button] Edit fill-up from Sun, Jun 7, 2026 | Edit
-[button] Delete fill-up from Sun, Jun 7, 2026 | Delete
+[tappable] Tue, Jun 23, 2026 | 15.08 gal  ·  51.43 USD  ·  3.41 USD/gal | Odometer 35,591 mi | 22.5 mpg (US)  ·  Arco
+[button] Edit fill-up from Tue, Jun 23, 2026 | Edit
+[button] Delete fill-up from Tue, Jun 23, 2026 | Delete
+[tappable] Tue, Jun 9, 2026 | 15.27 gal  ·  51.76 USD  ·  3.39 USD/gal | Odometer 35,251 mi | 24.4 mpg (US)  ·  Arco
+[button] Edit fill-up from Tue, Jun 9, 2026 | Edit
+[button] Delete fill-up from Tue, Jun 9, 2026 | Delete
 May 2026
-99.34 USD spent
-[tappable] Sun, May 24, 2026 | 12.63 gal  ·  44.44 USD  ·  3.519 USD/gal | Odometer 34,879 mi | 22.9 mpg (US)  ·  Chevron
-[button] Edit fill-up from Sun, May 24, 2026 | Edit
-[button] Delete fill-up from Sun, May 24, 2026 | Delete
-[tappable] Mon, May 11, 2026 | 15.92 gal  ·  54.90 USD  ·  3.448 USD/gal | Odometer 34,590 mi | 22.1 mpg (US)  ·  Chevron
-[button] Edit fill-up from Mon, May 11, 2026 | Edit
-[button] Delete fill-up from Mon, May 11, 2026 | Delete
+134.34 USD spent
+[tappable] Tue, May 26, 2026 | 12.63 gal  ·  44.44 USD  ·  3.519 USD/gal | Odometer 34,879 mi | 22.9 mpg (US)  ·  Chevron
+[button] Edit fill-up from Tue, May 26, 2026 | Edit
+[button] Delete fill-up from Tue, May 26, 2026 | Delete
+[tappable] Wed, May 13, 2026 | 15.92 gal  ·  54.90 USD  ·  3.448 USD/gal | Odometer 34,590 mi | 22.1 mpg (US)  ·  Chevron
+[button] Edit fill-up from Wed, May 13, 2026 | Edit
+[button] Delete fill-up from Wed, May 13, 2026 | Delete
+[tappable] Fri, May 1, 2026 | 10.4 gal  ·  35.00 USD  ·  3.365 USD/gal | Odometer 34,238 mi | 24.1 mpg (US)  ·  Arco
+[button] Edit fill-up from Fri, May 1, 2026 | Edit
+[button] Delete fill-up from Fri, May 1, 2026 | Delete
 April 2026
-148.01 USD spent
-[tappable] Wed, Apr 29, 2026 | 10.4 gal  ·  35.00 USD  ·  3.365 USD/gal | Odometer 34,238 mi | 24.1 mpg (US)  ·  Arco
-[button] Edit fill-up from Wed, Apr 29, 2026 | Edit
-[button] Delete fill-up from Wed, Apr 29, 2026 | Delete
-[tappable] Sat, Apr 18, 2026 | 15.08 gal  ·  55.45 USD  ·  3.677 USD/gal | Odometer 33,987 mi | 22.8 mpg (US)  ·  Costco
+113.01 USD spent
+[tappable] Mon, Apr 20, 2026 | 15.08 gal  ·  55.45 USD  ·  3.677 USD/gal | Odometer 33,987 mi | 22.8 mpg (US)  ·  Costco
 ```
 
 ### Step 27: look
@@ -523,26 +523,26 @@ Screen now:
 [tab] Dashboard
 [tab] History (selected)
 [tab] Settings
-[tappable] Sun, Jun 7, 2026 | 15.27 gal  ·  51.76 USD  ·  3.39 USD/gal | Odometer 35,251 mi | 24.4 mpg (US)  ·  Arco
-[button] Edit fill-up from Sun, Jun 7, 2026 | Edit
-[button] Delete fill-up from Sun, Jun 7, 2026 | Delete
+[tappable] Tue, Jun 9, 2026 | 15.27 gal  ·  51.76 USD  ·  3.39 USD/gal | Odometer 35,251 mi | 24.4 mpg (US)  ·  Arco
+[button] Edit fill-up from Tue, Jun 9, 2026 | Edit
+[button] Delete fill-up from Tue, Jun 9, 2026 | Delete
 May 2026
-99.34 USD spent
-[tappable] Sun, May 24, 2026 | 12.63 gal  ·  44.44 USD  ·  3.519 USD/gal | Odometer 34,879 mi | 22.9 mpg (US)  ·  Chevron
-[button] Edit fill-up from Sun, May 24, 2026 | Edit
-[button] Delete fill-up from Sun, May 24, 2026 | Delete
-[tappable] Mon, May 11, 2026 | 15.92 gal  ·  54.90 USD  ·  3.448 USD/gal | Odometer 34,590 mi | 22.1 mpg (US)  ·  Chevron
-[button] Edit fill-up from Mon, May 11, 2026 | Edit
-[button] Delete fill-up from Mon, May 11, 2026 | Delete
+134.34 USD spent
+[tappable] Tue, May 26, 2026 | 12.63 gal  ·  44.44 USD  ·  3.519 USD/gal | Odometer 34,879 mi | 22.9 mpg (US)  ·  Chevron
+[button] Edit fill-up from Tue, May 26, 2026 | Edit
+[button] Delete fill-up from Tue, May 26, 2026 | Delete
+[tappable] Wed, May 13, 2026 | 15.92 gal  ·  54.90 USD  ·  3.448 USD/gal | Odometer 34,590 mi | 22.1 mpg (US)  ·  Chevron
+[button] Edit fill-up from Wed, May 13, 2026 | Edit
+[button] Delete fill-up from Wed, May 13, 2026 | Delete
+[tappable] Fri, May 1, 2026 | 10.4 gal  ·  35.00 USD  ·  3.365 USD/gal | Odometer 34,238 mi | 24.1 mpg (US)  ·  Arco
+[button] Edit fill-up from Fri, May 1, 2026 | Edit
+[button] Delete fill-up from Fri, May 1, 2026 | Delete
 April 2026
-148.01 USD spent
-[tappable] Wed, Apr 29, 2026 | 10.4 gal  ·  35.00 USD  ·  3.365 USD/gal | Odometer 34,238 mi | 24.1 mpg (US)  ·  Arco
-[button] Edit fill-up from Wed, Apr 29, 2026 | Edit
-[button] Delete fill-up from Wed, Apr 29, 2026 | Delete
-[tappable] Sat, Apr 18, 2026 | 15.08 gal  ·  55.45 USD  ·  3.677 USD/gal | Odometer 33,987 mi | 22.8 mpg (US)  ·  Costco
-[button] Edit fill-up from Sat, Apr 18, 2026 | Edit
-[button] Delete fill-up from Sat, Apr 18, 2026 | Delete
-[tappable] Mon, Apr 6, 2026 | 15.98 gal  ·  57.56 USD  ·  3.602 USD/gal | Odometer 33,643 mi | 23.4 mpg (US)  ·  Chevron
+113.01 USD spent
+[tappable] Mon, Apr 20, 2026 | 15.08 gal  ·  55.45 USD  ·  3.677 USD/gal | Odometer 33,987 mi | 22.8 mpg (US)  ·  Costco
+[button] Edit fill-up from Mon, Apr 20, 2026 | Edit
+[button] Delete fill-up from Mon, Apr 20, 2026 | Delete
+[tappable] Wed, Apr 8, 2026 | 15.98 gal  ·  57.56 USD  ·  3.602 USD/gal | Odometer 33,643 mi | 23.4 mpg (US)  ·  Chevron
 ```
 
 ### Step 28: scroll "down"
@@ -553,23 +553,25 @@ Screen now:
 [tab] Dashboard
 [tab] History (selected)
 [tab] Settings
-[tappable] Thu, Feb 26, 2026 | 11.78 gal  ·  40.49 USD  ·  3.437 USD/gal | Odometer 32,565 mi | 22.0 mpg (US)  ·  Costco
-[button] Edit fill-up from Thu, Feb 26, 2026 | Edit
-[button] Delete fill-up from Thu, Feb 26, 2026 | Delete
-[tappable] Thu, Feb 12, 2026 | 13.63 gal  ·  49.51 USD  ·  3.632 USD/gal | Odometer 32,306 mi | 23.3 mpg (US)  ·  Costco
-[button] Edit fill-up from Thu, Feb 12, 2026 | Edit
-[button] Delete fill-up from Thu, Feb 12, 2026 | Delete
+[tappable] Sat, Feb 28, 2026 | 11.78 gal  ·  40.49 USD  ·  3.437 USD/gal | Odometer 32,565 mi | 22.0 mpg (US)  ·  Costco
+[button] Edit fill-up from Sat, Feb 28, 2026 | Edit
+[button] Delete fill-up from Sat, Feb 28, 2026 | Delete
+[tappable] Sat, Feb 14, 2026 | 13.63 gal  ·  49.51 USD  ·  3.632 USD/gal | Odometer 32,306 mi | 23.3 mpg (US)  ·  Costco
+[button] Edit fill-up from Sat, Feb 14, 2026 | Edit
+[button] Delete fill-up from Sat, Feb 14, 2026 | Delete
 January 2026
 132.57 USD spent
-[tappable] Wed, Jan 28, 2026 | 13.3 gal  ·  47.53 USD  ·  3.574 USD/gal | Odometer 31,988 mi | 23.9 mpg (US)  ·  Arco
-[button] Edit fill-up from Wed, Jan 28, 2026 | Edit
-[button] Delete fill-up from Wed, Jan 28, 2026 | Delete
-[tappable] Sat, Jan 17, 2026 | 13.56 gal  ·  44.45 USD  ·  3.278 USD/gal | Odometer 31,670 mi | 24.3 mpg (US)  ·  Chevron
-[button] Edit fill-up from Sat, Jan 17, 2026 | Edit
-[button] Delete fill-up from Sat, Jan 17, 2026 | Delete
-[tappable] Mon, Jan 5, 2026 | 11.84 gal  ·  40.59 USD  ·  3.428 USD/gal | Odometer 31,340 mi | Arco
-[button] Edit fill-up from Mon, Jan 5, 2026 | Edit
-[button] Delete fill-up from Mon, Jan 5, 2026 | Delete
+[tappable] Fri, Jan 30, 2026 | 13.3 gal  ·  47.53 USD  ·  3.574 USD/gal | Odometer 31,988 mi | 23.9 mpg (US)  ·  Arco
+[button] Edit fill-up from Fri, Jan 30, 2026 | Edit
+[button] Delete fill-up from Fri, Jan 30, 2026 | Delete
+[tappable] Mon, Jan 19, 2026 | 13.56 gal  ·  44.45 USD  ·  3.278 USD/gal | Odometer 31,670 mi | 24.3 mpg (US)  ·  Chevron
+[button] Edit fill-up from Mon, Jan 19, 2026 | Edit
+[button] Delete fill-up from Mon, Jan 19, 2026 | Delete
+[tappable] Wed, Jan 7, 2026 | 11.84 gal  ·  40.59 USD  ·  3.428 USD/gal | Odometer 31,340 mi | Arco
+[button] Edit fill-up from Wed, Jan 7, 2026 | Edit
+[button] Delete fill-up from Wed, Jan 7, 2026 | Delete
+February 2026
+90.00 USD spent
 ```
 
 ### Step 29: look
@@ -579,23 +581,25 @@ Screen now:
 [tab] Dashboard
 [tab] History (selected)
 [tab] Settings
-[tappable] Thu, Feb 26, 2026 | 11.78 gal  ·  40.49 USD  ·  3.437 USD/gal | Odometer 32,565 mi | 22.0 mpg (US)  ·  Costco
-[button] Edit fill-up from Thu, Feb 26, 2026 | Edit
-[button] Delete fill-up from Thu, Feb 26, 2026 | Delete
-[tappable] Thu, Feb 12, 2026 | 13.63 gal  ·  49.51 USD  ·  3.632 USD/gal | Odometer 32,306 mi | 23.3 mpg (US)  ·  Costco
-[button] Edit fill-up from Thu, Feb 12, 2026 | Edit
-[button] Delete fill-up from Thu, Feb 12, 2026 | Delete
+[tappable] Sat, Feb 28, 2026 | 11.78 gal  ·  40.49 USD  ·  3.437 USD/gal | Odometer 32,565 mi | 22.0 mpg (US)  ·  Costco
+[button] Edit fill-up from Sat, Feb 28, 2026 | Edit
+[button] Delete fill-up from Sat, Feb 28, 2026 | Delete
+[tappable] Sat, Feb 14, 2026 | 13.63 gal  ·  49.51 USD  ·  3.632 USD/gal | Odometer 32,306 mi | 23.3 mpg (US)  ·  Costco
+[button] Edit fill-up from Sat, Feb 14, 2026 | Edit
+[button] Delete fill-up from Sat, Feb 14, 2026 | Delete
 January 2026
 132.57 USD spent
-[tappable] Wed, Jan 28, 2026 | 13.3 gal  ·  47.53 USD  ·  3.574 USD/gal | Odometer 31,988 mi | 23.9 mpg (US)  ·  Arco
-[button] Edit fill-up from Wed, Jan 28, 2026 | Edit
-[button] Delete fill-up from Wed, Jan 28, 2026 | Delete
-[tappable] Sat, Jan 17, 2026 | 13.56 gal  ·  44.45 USD  ·  3.278 USD/gal | Odometer 31,670 mi | 24.3 mpg (US)  ·  Chevron
-[button] Edit fill-up from Sat, Jan 17, 2026 | Edit
-[button] Delete fill-up from Sat, Jan 17, 2026 | Delete
-[tappable] Mon, Jan 5, 2026 | 11.84 gal  ·  40.59 USD  ·  3.428 USD/gal | Odometer 31,340 mi | Arco
-[button] Edit fill-up from Mon, Jan 5, 2026 | Edit
-[button] Delete fill-up from Mon, Jan 5, 2026 | Delete
+[tappable] Fri, Jan 30, 2026 | 13.3 gal  ·  47.53 USD  ·  3.574 USD/gal | Odometer 31,988 mi | 23.9 mpg (US)  ·  Arco
+[button] Edit fill-up from Fri, Jan 30, 2026 | Edit
+[button] Delete fill-up from Fri, Jan 30, 2026 | Delete
+[tappable] Mon, Jan 19, 2026 | 13.56 gal  ·  44.45 USD  ·  3.278 USD/gal | Odometer 31,670 mi | 24.3 mpg (US)  ·  Chevron
+[button] Edit fill-up from Mon, Jan 19, 2026 | Edit
+[button] Delete fill-up from Mon, Jan 19, 2026 | Delete
+[tappable] Wed, Jan 7, 2026 | 11.84 gal  ·  40.59 USD  ·  3.428 USD/gal | Odometer 31,340 mi | Arco
+[button] Edit fill-up from Wed, Jan 7, 2026 | Edit
+[button] Delete fill-up from Wed, Jan 7, 2026 | Delete
+February 2026
+90.00 USD spent
 ```
 
 ### Step 30: note
@@ -603,15 +607,15 @@ January 2026
 Screen now: (unchanged)
 
 ### Step 31: tap "Edit"
-Result: tapped button "Edit fill-up from Thu, Feb 26, 2026 | Edit" (5 matches, used match 0)
+Result: tapped button "Edit fill-up from Sat, Feb 28, 2026 | Edit" (5 matches, used match 0)
 Screen now:
 ```
 [tab] Log (selected)
 [tab] Dashboard
 [tab] History
 [tab] Settings
-Editing the fill-up from Thu, Feb 26, 2026
-[button] Date: Thu, Feb 26, 2026
+Editing the fill-up from Sat, Feb 28, 2026
+[button] Date: Sat, Feb 28, 2026
 [field] Odometer | last logged: 32,306 mi = "32565"
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | mi | filled in from the odometer, or type a trip reading = "259"
@@ -634,8 +638,8 @@ Screen now:
 [tab] Dashboard
 [tab] History
 [tab] Settings
-Editing the fill-up from Thu, Feb 26, 2026
-[button] Date: Thu, Feb 26, 2026
+Editing the fill-up from Sat, Feb 28, 2026
+[button] Date: Sat, Feb 28, 2026
 [field] Odometer | last logged: 32,306 mi = "32565"
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | mi | filled in from the odometer, or type a trip reading = "259"
@@ -660,25 +664,25 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 31 fill-ups · 1,471.45 USD
+January 2027
+42.80 USD spent
+[tappable] Sat, Jan 2, 2027 | 13.42 gal  ·  42.80 USD  ·  3.189 USD/gal | Odometer 40,912 mi  ·  313 mi driven | 23.3 mpg (US)  ·  Costco  ·  Octane 87 | Commute week
+[button] Edit fill-up from Sat, Jan 2, 2027 | Edit
+[button] Delete fill-up from Sat, Jan 2, 2027 | Delete
 December 2026
-140.86 USD spent
-[tappable] Thu, Dec 31, 2026 | 13.42 gal  ·  42.80 USD  ·  3.189 USD/gal | Odometer 40,912 mi  ·  313 mi driven | 23.3 mpg (US)  ·  Costco  ·  Octane 87 | Commute week
-[button] Edit fill-up from Thu, Dec 31, 2026 | Edit
-[button] Delete fill-up from Thu, Dec 31, 2026 | Delete
-[tappable] Sun, Dec 20, 2026 | 15.23 gal  ·  49.98 USD  ·  3.282 USD/gal | Odometer 40,599 mi | 22.5 mpg (US)  ·  Costco
-[button] Edit fill-up from Sun, Dec 20, 2026 | Edit
-[button] Delete fill-up from Sun, Dec 20, 2026 | Delete
-[tappable] Mon, Dec 7, 2026 | 14.05 gal  ·  48.08 USD  ·  3.422 USD/gal | Odometer 40,257 mi | 23.5 mpg (US)  ·  Chevron
-[button] Edit fill-up from Mon, Dec 7, 2026 | Edit
-[button] Delete fill-up from Mon, Dec 7, 2026 | Delete
+98.06 USD spent
+[tappable] Tue, Dec 22, 2026 | 15.23 gal  ·  49.98 USD  ·  3.282 USD/gal | Odometer 40,599 mi | 22.5 mpg (US)  ·  Costco
+[button] Edit fill-up from Tue, Dec 22, 2026 | Edit
+[button] Delete fill-up from Tue, Dec 22, 2026 | Delete
+[tappable] Wed, Dec 9, 2026 | 14.05 gal  ·  48.08 USD  ·  3.422 USD/gal | Odometer 40,257 mi | 23.5 mpg (US)  ·  Chevron
+[button] Edit fill-up from Wed, Dec 9, 2026 | Edit
+[button] Delete fill-up from Wed, Dec 9, 2026 | Delete
 November 2026
 141.34 USD spent
-[tappable] Sat, Nov 28, 2026 | 12.1 gal  ·  42.58 USD  ·  3.519 USD/gal | Odometer 39,927 mi | 23.4 mpg (US)  ·  Costco
-[button] Edit fill-up from Sat, Nov 28, 2026 | Edit
-[button] Delete fill-up from Sat, Nov 28, 2026 | Delete
-[tappable] Sun, Nov 15, 2026 | 13.69 gal  ·  44.87 USD  ·  3.278 USD/gal | Odometer 39,644 mi | 22.9 mpg (US)  ·  Chevron
-[button] Edit fill-up from Sun, Nov 15, 2026 | Edit
-[button] Delete fill-up from Sun, Nov 15, 2026 | Delete
+[tappable] Mon, Nov 30, 2026 | 12.1 gal  ·  42.58 USD  ·  3.519 USD/gal | Odometer 39,927 mi | 23.4 mpg (US)  ·  Costco
+[button] Edit fill-up from Mon, Nov 30, 2026 | Edit
+[button] Delete fill-up from Mon, Nov 30, 2026 | Delete
+[tappable] Tue, Nov 17, 2026 | 13.69 gal  ·  44.87 USD  ·  3.278 USD/gal | Odometer 39,644 mi | 22.9 mpg (US)  ·  Chevron
 ```
 
 ### Step 34: look
@@ -689,25 +693,25 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 31 fill-ups · 1,471.45 USD
+January 2027
+42.80 USD spent
+[tappable] Sat, Jan 2, 2027 | 13.42 gal  ·  42.80 USD  ·  3.189 USD/gal | Odometer 40,912 mi  ·  313 mi driven | 23.3 mpg (US)  ·  Costco  ·  Octane 87 | Commute week
+[button] Edit fill-up from Sat, Jan 2, 2027 | Edit
+[button] Delete fill-up from Sat, Jan 2, 2027 | Delete
 December 2026
-140.86 USD spent
-[tappable] Thu, Dec 31, 2026 | 13.42 gal  ·  42.80 USD  ·  3.189 USD/gal | Odometer 40,912 mi  ·  313 mi driven | 23.3 mpg (US)  ·  Costco  ·  Octane 87 | Commute week
-[button] Edit fill-up from Thu, Dec 31, 2026 | Edit
-[button] Delete fill-up from Thu, Dec 31, 2026 | Delete
-[tappable] Sun, Dec 20, 2026 | 15.23 gal  ·  49.98 USD  ·  3.282 USD/gal | Odometer 40,599 mi | 22.5 mpg (US)  ·  Costco
-[button] Edit fill-up from Sun, Dec 20, 2026 | Edit
-[button] Delete fill-up from Sun, Dec 20, 2026 | Delete
-[tappable] Mon, Dec 7, 2026 | 14.05 gal  ·  48.08 USD  ·  3.422 USD/gal | Odometer 40,257 mi | 23.5 mpg (US)  ·  Chevron
-[button] Edit fill-up from Mon, Dec 7, 2026 | Edit
-[button] Delete fill-up from Mon, Dec 7, 2026 | Delete
+98.06 USD spent
+[tappable] Tue, Dec 22, 2026 | 15.23 gal  ·  49.98 USD  ·  3.282 USD/gal | Odometer 40,599 mi | 22.5 mpg (US)  ·  Costco
+[button] Edit fill-up from Tue, Dec 22, 2026 | Edit
+[button] Delete fill-up from Tue, Dec 22, 2026 | Delete
+[tappable] Wed, Dec 9, 2026 | 14.05 gal  ·  48.08 USD  ·  3.422 USD/gal | Odometer 40,257 mi | 23.5 mpg (US)  ·  Chevron
+[button] Edit fill-up from Wed, Dec 9, 2026 | Edit
+[button] Delete fill-up from Wed, Dec 9, 2026 | Delete
 November 2026
 141.34 USD spent
-[tappable] Sat, Nov 28, 2026 | 12.1 gal  ·  42.58 USD  ·  3.519 USD/gal | Odometer 39,927 mi | 23.4 mpg (US)  ·  Costco
-[button] Edit fill-up from Sat, Nov 28, 2026 | Edit
-[button] Delete fill-up from Sat, Nov 28, 2026 | Delete
-[tappable] Sun, Nov 15, 2026 | 13.69 gal  ·  44.87 USD  ·  3.278 USD/gal | Odometer 39,644 mi | 22.9 mpg (US)  ·  Chevron
-[button] Edit fill-up from Sun, Nov 15, 2026 | Edit
-[button] Delete fill-up from Sun, Nov 15, 2026 | Delete
+[tappable] Mon, Nov 30, 2026 | 12.1 gal  ·  42.58 USD  ·  3.519 USD/gal | Odometer 39,927 mi | 23.4 mpg (US)  ·  Costco
+[button] Edit fill-up from Mon, Nov 30, 2026 | Edit
+[button] Delete fill-up from Mon, Nov 30, 2026 | Delete
+[tappable] Tue, Nov 17, 2026 | 13.69 gal  ·  44.87 USD  ·  3.278 USD/gal | Odometer 39,644 mi | 22.9 mpg (US)  ·  Chevron
 ```
 
 ### Step 35: tap "Dashboard"
@@ -721,20 +725,20 @@ Screen now:
 Show costs in
 [button] Show costs in: USD | USD
 Fuel economy, all time: 23.2 mpg (US)
-Last full tank: 23.3 mpg (US), Thu, Dec 31, 2026
-Spent this month: 140.86 USD
+Last full tank: 23.3 mpg (US), Sat, Jan 2, 2027
+Spent this month: 42.80 USD
 Average price: 3.47 USD/gal
 Show spending
 [checkbox] Weekly
 [checkbox] Monthly (selected)
 [checkbox] Yearly
-Based on since 10 Oct · 8 fill-ups
+Based on the period since Oct 12 · 8 fill-ups
 Monthly spend: 120.18 USD, estimated
 Monthly distance: 803 mi, estimated
 Fuel economy in this period: 22.9 mpg (US)
 Cost per mi: 0.15 USD/mi
 Cost per month (USD)
-Chart of Cost per month. 12 points. Latest value 140.86 USD.
+Chart of Cost per month. 12 points. Latest value 42.80 USD.
 ```
 
 ### Step 36: look
@@ -747,20 +751,20 @@ Screen now:
 Show costs in
 [button] Show costs in: USD | USD
 Fuel economy, all time: 23.2 mpg (US)
-Last full tank: 23.3 mpg (US), Thu, Dec 31, 2026
-Spent this month: 140.86 USD
+Last full tank: 23.3 mpg (US), Sat, Jan 2, 2027
+Spent this month: 42.80 USD
 Average price: 3.47 USD/gal
 Show spending
 [checkbox] Weekly
 [checkbox] Monthly (selected)
 [checkbox] Yearly
-Based on since 10 Oct · 8 fill-ups
+Based on the period since Oct 12 · 8 fill-ups
 Monthly spend: 120.18 USD, estimated
 Monthly distance: 803 mi, estimated
 Fuel economy in this period: 22.9 mpg (US)
 Cost per mi: 0.15 USD/mi
 Cost per month (USD)
-Chart of Cost per month. 12 points. Latest value 140.86 USD.
+Chart of Cost per month. 12 points. Latest value 42.80 USD.
 ```
 
 ### Step 37: note
@@ -778,7 +782,7 @@ Screen now:
 Fuel economy in this period: 22.9 mpg (US)
 Cost per mi: 0.15 USD/mi
 Cost per month (USD)
-Chart of Cost per month. 12 points. Latest value 140.86 USD.
+Chart of Cost per month. 12 points. Latest value 42.80 USD.
 Fuel economy per tank (mpg (US))
 Chart of Fuel economy per tank (mpg (US)). 26 points. Latest value 23.3 mpg (US).
 Price per gal (USD)
@@ -795,7 +799,7 @@ Screen now:
 Fuel economy in this period: 22.9 mpg (US)
 Cost per mi: 0.15 USD/mi
 Cost per month (USD)
-Chart of Cost per month. 12 points. Latest value 140.86 USD.
+Chart of Cost per month. 12 points. Latest value 42.80 USD.
 Fuel economy per tank (mpg (US))
 Chart of Fuel economy per tank (mpg (US)). 26 points. Latest value 23.3 mpg (US).
 Price per gal (USD)
@@ -816,7 +820,7 @@ Screen now:
 Fuel economy in this period: 22.9 mpg (US)
 Cost per mi: 0.15 USD/mi
 Cost per month (USD)
-Chart of Cost per month. 12 points. Latest value 140.86 USD.
+Chart of Cost per month. 12 points. Latest value 42.80 USD.
 Fuel economy per tank (mpg (US))
 Chart of Fuel economy per tank (mpg (US)). 26 points. Latest value 23.3 mpg (US).
 Price per gal (USD)
@@ -834,13 +838,13 @@ Screen now:
 [checkbox] Weekly (selected)
 [checkbox] Monthly
 [checkbox] Yearly
-Based on since 7 Dec · 3 fill-ups
+Based on the period since Dec 9 · 3 fill-ups
 Weekly spend: 27.06 USD, estimated
 Weekly distance: 191 mi, estimated
 Fuel economy in this period: 23.1 mpg (US)
 Cost per mi: 0.142 USD/mi
 Cost per month (USD)
-Chart of Cost per month. 12 points. Latest value 140.86 USD.
+Chart of Cost per month. 12 points. Latest value 42.80 USD.
 Fuel economy per tank (mpg (US))
 Chart of Fuel economy per tank (mpg (US)). 26 points. Latest value 23.3 mpg (US).
 Price per gal (USD)
@@ -857,13 +861,13 @@ Screen now:
 [checkbox] Weekly (selected)
 [checkbox] Monthly
 [checkbox] Yearly
-Based on since 7 Dec · 3 fill-ups
+Based on the period since Dec 9 · 3 fill-ups
 Weekly spend: 27.06 USD, estimated
 Weekly distance: 191 mi, estimated
 Fuel economy in this period: 23.1 mpg (US)
 Cost per mi: 0.142 USD/mi
 Cost per month (USD)
-Chart of Cost per month. 12 points. Latest value 140.86 USD.
+Chart of Cost per month. 12 points. Latest value 42.80 USD.
 Fuel economy per tank (mpg (US))
 Chart of Fuel economy per tank (mpg (US)). 26 points. Latest value 23.3 mpg (US).
 Price per gal (USD)
@@ -1060,7 +1064,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 40,912 mi = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -1083,7 +1087,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 40,912 mi = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -1103,14 +1107,14 @@ Log a fill-up
 Screen now: (unchanged)
 
 ### Step 54: tap "Date"
-Result: tapped button "Date: Thu, Dec 31, 2026"
+Result: tapped button "Date: Sat, Jan 2, 2027"
 Screen now:
 ```
 == Dialog (covers the screen) ==
 Select date
-Current selection: Thursday, December 31, 2026 | Dec 31, 2026
+Current selection: Saturday, January 2, 2027 | Jan 2, 2027
 [button] Switch to text input mode
-[button] December 2026 | Switch to selecting a year
+[button] January 2027 | Switch to selecting a year
 [button] Change to previous month
 [button] Change to next month
 Sunday
@@ -1120,37 +1124,37 @@ Wednesday
 Thursday
 Friday
 Saturday
-[button] Tuesday, December 1, 2026
-[button] Wednesday, December 2, 2026
-[button] Thursday, December 3, 2026
-[button] Friday, December 4, 2026
-[button] Saturday, December 5, 2026
-[button] Sunday, December 6, 2026
-[button] Monday, December 7, 2026
-[button] Tuesday, December 8, 2026
-[button] Wednesday, December 9, 2026
-[button] Thursday, December 10, 2026
-[button] Friday, December 11, 2026
-[button] Saturday, December 12, 2026
-[button] Sunday, December 13, 2026
-[button] Monday, December 14, 2026
-[button] Tuesday, December 15, 2026
-[button] Wednesday, December 16, 2026
-[button] Thursday, December 17, 2026
-[button] Friday, December 18, 2026
-[button] Saturday, December 19, 2026
-[button] Sunday, December 20, 2026
-[button] Monday, December 21, 2026
-[button] Tuesday, December 22, 2026
-[button] Wednesday, December 23, 2026
-[button] Thursday, December 24, 2026
-[button] Friday, December 25, 2026
-[button] Saturday, December 26, 2026
-[button] Sunday, December 27, 2026
-[button] Monday, December 28, 2026
-[button] Tuesday, December 29, 2026
-[button] Wednesday, December 30, 2026
-[button] Today, Thursday, December 31, 2026 (selected)
+[button] Friday, January 1, 2027
+[button] Today, Saturday, January 2, 2027 (selected)
+[button] Sunday, January 3, 2027 (disabled)
+[button] Monday, January 4, 2027 (disabled)
+[button] Tuesday, January 5, 2027 (disabled)
+[button] Wednesday, January 6, 2027 (disabled)
+[button] Thursday, January 7, 2027 (disabled)
+[button] Friday, January 8, 2027 (disabled)
+[button] Saturday, January 9, 2027 (disabled)
+[button] Sunday, January 10, 2027 (disabled)
+[button] Monday, January 11, 2027 (disabled)
+[button] Tuesday, January 12, 2027 (disabled)
+[button] Wednesday, January 13, 2027 (disabled)
+[button] Thursday, January 14, 2027 (disabled)
+[button] Friday, January 15, 2027 (disabled)
+[button] Saturday, January 16, 2027 (disabled)
+[button] Sunday, January 17, 2027 (disabled)
+[button] Monday, January 18, 2027 (disabled)
+[button] Tuesday, January 19, 2027 (disabled)
+[button] Wednesday, January 20, 2027 (disabled)
+[button] Thursday, January 21, 2027 (disabled)
+[button] Friday, January 22, 2027 (disabled)
+[button] Saturday, January 23, 2027 (disabled)
+[button] Sunday, January 24, 2027 (disabled)
+[button] Monday, January 25, 2027 (disabled)
+[button] Tuesday, January 26, 2027 (disabled)
+[button] Wednesday, January 27, 2027 (disabled)
+[button] Thursday, January 28, 2027 (disabled)
+[button] Friday, January 29, 2027 (disabled)
+[button] Saturday, January 30, 2027 (disabled)
+[button] Sunday, January 31, 2027 (disabled)
 [button] Cancel
 [button] OK
 == Behind it ==
@@ -1159,7 +1163,7 @@ Saturday
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 40,912 mi = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -1179,9 +1183,9 @@ Screen now:
 ```
 == Dialog (covers the screen) ==
 Select date
-Current selection: Thursday, December 31, 2026 | Dec 31, 2026
+Current selection: Saturday, January 2, 2027 | Jan 2, 2027
 [button] Switch to text input mode
-[button] December 2026 | Switch to selecting a year
+[button] January 2027 | Switch to selecting a year
 [button] Change to previous month
 [button] Change to next month
 Sunday
@@ -1191,37 +1195,37 @@ Wednesday
 Thursday
 Friday
 Saturday
-[button] Tuesday, December 1, 2026
-[button] Wednesday, December 2, 2026
-[button] Thursday, December 3, 2026
-[button] Friday, December 4, 2026
-[button] Saturday, December 5, 2026
-[button] Sunday, December 6, 2026
-[button] Monday, December 7, 2026
-[button] Tuesday, December 8, 2026
-[button] Wednesday, December 9, 2026
-[button] Thursday, December 10, 2026
-[button] Friday, December 11, 2026
-[button] Saturday, December 12, 2026
-[button] Sunday, December 13, 2026
-[button] Monday, December 14, 2026
-[button] Tuesday, December 15, 2026
-[button] Wednesday, December 16, 2026
-[button] Thursday, December 17, 2026
-[button] Friday, December 18, 2026
-[button] Saturday, December 19, 2026
-[button] Sunday, December 20, 2026
-[button] Monday, December 21, 2026
-[button] Tuesday, December 22, 2026
-[button] Wednesday, December 23, 2026
-[button] Thursday, December 24, 2026
-[button] Friday, December 25, 2026
-[button] Saturday, December 26, 2026
-[button] Sunday, December 27, 2026
-[button] Monday, December 28, 2026
-[button] Tuesday, December 29, 2026
-[button] Wednesday, December 30, 2026
-[button] Today, Thursday, December 31, 2026 (selected)
+[button] Friday, January 1, 2027
+[button] Today, Saturday, January 2, 2027 (selected)
+[button] Sunday, January 3, 2027 (disabled)
+[button] Monday, January 4, 2027 (disabled)
+[button] Tuesday, January 5, 2027 (disabled)
+[button] Wednesday, January 6, 2027 (disabled)
+[button] Thursday, January 7, 2027 (disabled)
+[button] Friday, January 8, 2027 (disabled)
+[button] Saturday, January 9, 2027 (disabled)
+[button] Sunday, January 10, 2027 (disabled)
+[button] Monday, January 11, 2027 (disabled)
+[button] Tuesday, January 12, 2027 (disabled)
+[button] Wednesday, January 13, 2027 (disabled)
+[button] Thursday, January 14, 2027 (disabled)
+[button] Friday, January 15, 2027 (disabled)
+[button] Saturday, January 16, 2027 (disabled)
+[button] Sunday, January 17, 2027 (disabled)
+[button] Monday, January 18, 2027 (disabled)
+[button] Tuesday, January 19, 2027 (disabled)
+[button] Wednesday, January 20, 2027 (disabled)
+[button] Thursday, January 21, 2027 (disabled)
+[button] Friday, January 22, 2027 (disabled)
+[button] Saturday, January 23, 2027 (disabled)
+[button] Sunday, January 24, 2027 (disabled)
+[button] Monday, January 25, 2027 (disabled)
+[button] Tuesday, January 26, 2027 (disabled)
+[button] Wednesday, January 27, 2027 (disabled)
+[button] Thursday, January 28, 2027 (disabled)
+[button] Friday, January 29, 2027 (disabled)
+[button] Saturday, January 30, 2027 (disabled)
+[button] Sunday, January 31, 2027 (disabled)
 [button] Cancel
 [button] OK
 == Behind it ==
@@ -1230,7 +1234,7 @@ Saturday
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 40,912 mi = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -1254,7 +1258,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 40,912 mi = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -1277,7 +1281,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 40,912 mi = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""

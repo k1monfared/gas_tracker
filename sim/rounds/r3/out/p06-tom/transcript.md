@@ -3,7 +3,7 @@
 Persona: 45, lives in Vancouver, home currency CAD, on a road trip through Washington and Oregon paying in USD per gallon at US pumps. Sometimes has no data signal. Wants to log a US fill-up correctly and see his trip costs in CAD.
 
 Setup: seed=commuter-km-cad.json, home currency CAD, distance unit KM, volume unit LITER, input currency CAD, phone language en-CA, economy unit L_PER_100_KM
-Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2026-12-31.
+Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2027-01-02.
 
 ### Step 0: look
 Screen now:
@@ -13,7 +13,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 108,695 km = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -45,7 +45,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 108,695 km = "109310" (focused)
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "615"
@@ -77,7 +77,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 108,695 km = "109310" (focused)
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "615"
@@ -105,7 +105,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 108,695 km = "109310" (focused)
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "615"
@@ -129,7 +129,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 108,695 km = "109310"
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "615"
@@ -153,7 +153,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 108,695 km = "109310"
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "615"
@@ -197,7 +197,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 108,695 km = "109310"
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "615"
@@ -225,7 +225,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 108,695 km = "109310"
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "615"
@@ -252,7 +252,7 @@ Screen now:
 [tab] Dashboard
 [tab] History
 [tab] Settings
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 108,695 km = "109310"
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "615"
@@ -404,23 +404,25 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 41 fill-ups · 3,042.49 CAD
+January 2027
+56.62 CAD spent
+[tappable] Sat, Jan 2, 2027 | 40.13 L  ·  41.33 USD  ·  1.03 USD/L | ≈ 56.62 CAD (1 USD = 1.37 CAD) | Odometer 109,310 km  ·  615 km driven | 6.5 L/100 km  ·  Chevron  ·  Octane 87 | Road trip, Centralia WA
+[button] Edit fill-up from Sat, Jan 2, 2027 | Edit
+[button] Delete fill-up from Sat, Jan 2, 2027 | Delete
 December 2026
-133.77 CAD spent
-[tappable] Thu, Dec 31, 2026 | 40.13 L  ·  41.33 USD  ·  1.03 USD/L | ≈ 56.62 CAD (1 USD = 1.37 CAD) | Odometer 109,310 km  ·  615 km driven | 6.5 L/100 km  ·  Chevron  ·  Octane 87 | Road trip, Centralia WA
-[button] Edit fill-up from Thu, Dec 31, 2026 | Edit
-[button] Delete fill-up from Thu, Dec 31, 2026 | Delete
-[tappable] Fri, Dec 11, 2026 | 50.53 L  ·  77.15 CAD  ·  1.527 CAD/L | Odometer 108,695 km | 8.8 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Fri, Dec 11, 2026 | Edit
-[button] Delete fill-up from Fri, Dec 11, 2026 | Delete
+141.60 CAD spent
+[tappable] Sun, Dec 13, 2026 | 50.53 L  ·  77.15 CAD  ·  1.527 CAD/L | Odometer 108,695 km | 8.8 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Sun, Dec 13, 2026 | Edit
+[button] Delete fill-up from Sun, Dec 13, 2026 | Delete
+[tappable] Wed, Dec 2, 2026 | 41.21 L  ·  64.45 CAD  ·  1.564 CAD/L | Odometer 108,122 km | 9.1 L/100 km  ·  Petro-Canada  ·  Octane 87
+[button] Edit fill-up from Wed, Dec 2, 2026 | Edit
+[button] Delete fill-up from Wed, Dec 2, 2026 | Delete
 November 2026
-244.18 CAD spent
-[tappable] Mon, Nov 30, 2026 | 41.21 L  ·  64.45 CAD  ·  1.564 CAD/L | Odometer 108,122 km | 9.1 L/100 km  ·  Petro-Canada  ·  Octane 87
-[button] Edit fill-up from Mon, Nov 30, 2026 | Edit
-[button] Delete fill-up from Mon, Nov 30, 2026 | Delete
-[tappable] Sat, Nov 21, 2026 | 36.34 L  ·  56.87 CAD  ·  1.565 CAD/L | Odometer 107,668 km | 8.6 L/100 km  ·  Esso  ·  Octane 87
-[button] Edit fill-up from Sat, Nov 21, 2026 | Edit
-[button] Delete fill-up from Sat, Nov 21, 2026 | Delete
-[tappable] Sun, Nov 15, 2026 | 37.29 L  ·  58.53 CAD  ·  1.57 CAD/L | Odometer 107,244 km | 9.2 L/100 km  ·  Costco  ·  Octane 87
+261.88 CAD spent
+[tappable] Mon, Nov 23, 2026 | 36.34 L  ·  56.87 CAD  ·  1.565 CAD/L | Odometer 107,668 km | 8.6 L/100 km  ·  Esso  ·  Octane 87
+[button] Edit fill-up from Mon, Nov 23, 2026 | Edit
+[button] Delete fill-up from Mon, Nov 23, 2026 | Delete
+[tappable] Tue, Nov 17, 2026 | 37.29 L  ·  58.53 CAD  ·  1.57 CAD/L | Odometer 107,244 km | 9.2 L/100 km  ·  Costco  ·  Octane 87
 ```
 
 ### Step 24: see
@@ -442,20 +444,20 @@ Screen now:
 Show costs in
 [button] Show costs in: CAD | CAD
 Fuel economy, all time: 8.8 L/100 km
-Last full tank: 6.5 L/100 km, Thu, Dec 31, 2026
-Spent this month: 133.77 CAD
+Last full tank: 6.5 L/100 km, Sat, Jan 2, 2027
+Spent this month: 56.62 CAD
 Average price: 1.614 CAD/L
 Show spending
 [checkbox] Weekly
 [checkbox] Monthly (selected)
 [checkbox] Yearly
-Based on since 5 Oct · 10 fill-ups
+Based on the period since Oct 7 · 10 fill-ups
 Monthly spend: 210.58 CAD, estimated
 Monthly distance: 1,580 km, estimated
 Fuel economy in this period: 8.5 L/100 km
 Cost per km: 0.133 CAD/km
 Cost per month (CAD)
-Chart of Cost per month. 12 points. Latest value 133.77 CAD.
+Chart of Cost per month. 12 points. Latest value 56.62 CAD.
 ```
 
 ### Step 27: see
@@ -477,7 +479,7 @@ Screen now:
 Fuel economy in this period: 8.5 L/100 km
 Cost per km: 0.133 CAD/km
 Cost per month (CAD)
-Chart of Cost per month. 12 points. Latest value 133.77 CAD.
+Chart of Cost per month. 12 points. Latest value 56.62 CAD.
 Fuel economy per tank (L/100 km)
 Chart of Fuel economy per tank (L/100 km). 26 points. Latest value 6.5 L/100 km.
 Price per L (CAD)
@@ -497,7 +499,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 109,310 km = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -529,7 +531,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 109,310 km = "109792" (focused)
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "482"
@@ -553,7 +555,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 109,310 km = "109792"
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "482"
@@ -577,7 +579,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 109,310 km = "109792"
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "482"
@@ -600,7 +602,7 @@ Screen now:
 [tab] Dashboard
 [tab] History
 [tab] Settings
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 109,310 km = "109792"
 [button] Distance unit: km | km
 [field] Distance since last fill-up | km | filled in from the odometer, or type a trip reading = "482"
@@ -687,23 +689,25 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 42 fill-ups · 3,111.77 CAD
+January 2027
+125.90 CAD spent
+[tappable] Sat, Jan 2, 2027 | 45.05 L  ·  50.57 USD  ·  1.123 USD/L | ≈ 69.28 CAD (1 USD = 1.37 CAD) | Odometer 109,792 km  ·  482 km driven | 9.3 L/100 km  ·  Shell
+[button] Edit fill-up from Sat, Jan 2, 2027 | Edit
+[button] Delete fill-up from Sat, Jan 2, 2027 | Delete
+[tappable] Sat, Jan 2, 2027 | 40.13 L  ·  41.33 USD  ·  1.03 USD/L | ≈ 56.62 CAD (1 USD = 1.37 CAD) | Odometer 109,310 km  ·  615 km driven | 6.5 L/100 km  ·  Chevron  ·  Octane 87 | Road trip, Centralia WA
+[button] Edit fill-up from Sat, Jan 2, 2027 | Edit
+[button] Delete fill-up from Sat, Jan 2, 2027 | Delete
 December 2026
-203.05 CAD spent
-[tappable] Thu, Dec 31, 2026 | 45.05 L  ·  50.57 USD  ·  1.123 USD/L | ≈ 69.28 CAD (1 USD = 1.37 CAD) | Odometer 109,792 km  ·  482 km driven | 9.3 L/100 km  ·  Shell
-[button] Edit fill-up from Thu, Dec 31, 2026 | Edit
-[button] Delete fill-up from Thu, Dec 31, 2026 | Delete
-[tappable] Thu, Dec 31, 2026 | 40.13 L  ·  41.33 USD  ·  1.03 USD/L | ≈ 56.62 CAD (1 USD = 1.37 CAD) | Odometer 109,310 km  ·  615 km driven | 6.5 L/100 km  ·  Chevron  ·  Octane 87 | Road trip, Centralia WA
-[button] Edit fill-up from Thu, Dec 31, 2026 | Edit
-[button] Delete fill-up from Thu, Dec 31, 2026 | Delete
-[tappable] Fri, Dec 11, 2026 | 50.53 L  ·  77.15 CAD  ·  1.527 CAD/L | Odometer 108,695 km | 8.8 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Fri, Dec 11, 2026 | Edit
-[button] Delete fill-up from Fri, Dec 11, 2026 | Delete
+141.60 CAD spent
+[tappable] Sun, Dec 13, 2026 | 50.53 L  ·  77.15 CAD  ·  1.527 CAD/L | Odometer 108,695 km | 8.8 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Sun, Dec 13, 2026 | Edit
+[button] Delete fill-up from Sun, Dec 13, 2026 | Delete
+[tappable] Wed, Dec 2, 2026 | 41.21 L  ·  64.45 CAD  ·  1.564 CAD/L | Odometer 108,122 km | 9.1 L/100 km  ·  Petro-Canada  ·  Octane 87
+[button] Edit fill-up from Wed, Dec 2, 2026 | Edit
+[button] Delete fill-up from Wed, Dec 2, 2026 | Delete
 November 2026
-244.18 CAD spent
-[tappable] Mon, Nov 30, 2026 | 41.21 L  ·  64.45 CAD  ·  1.564 CAD/L | Odometer 108,122 km | 9.1 L/100 km  ·  Petro-Canada  ·  Octane 87
-[button] Edit fill-up from Mon, Nov 30, 2026 | Edit
-[button] Delete fill-up from Mon, Nov 30, 2026 | Delete
-[tappable] Sat, Nov 21, 2026 | 36.34 L  ·  56.87 CAD  ·  1.565 CAD/L | Odometer 107,668 km | 8.6 L/100 km  ·  Esso  ·  Octane 87
+261.88 CAD spent
+[tappable] Mon, Nov 23, 2026 | 36.34 L  ·  56.87 CAD  ·  1.565 CAD/L | Odometer 107,668 km | 8.6 L/100 km  ·  Esso  ·  Octane 87
 Fill-up saved. This tank: 9.3 L/100 km.
 [button] Dismiss
 ```
@@ -716,23 +720,25 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 42 fill-ups · 3,111.77 CAD
+January 2027
+125.90 CAD spent
+[tappable] Sat, Jan 2, 2027 | 45.05 L  ·  50.57 USD  ·  1.123 USD/L | ≈ 69.28 CAD (1 USD = 1.37 CAD) | Odometer 109,792 km  ·  482 km driven | 9.3 L/100 km  ·  Shell
+[button] Edit fill-up from Sat, Jan 2, 2027 | Edit
+[button] Delete fill-up from Sat, Jan 2, 2027 | Delete
+[tappable] Sat, Jan 2, 2027 | 40.13 L  ·  41.33 USD  ·  1.03 USD/L | ≈ 56.62 CAD (1 USD = 1.37 CAD) | Odometer 109,310 km  ·  615 km driven | 6.5 L/100 km  ·  Chevron  ·  Octane 87 | Road trip, Centralia WA
+[button] Edit fill-up from Sat, Jan 2, 2027 | Edit
+[button] Delete fill-up from Sat, Jan 2, 2027 | Delete
 December 2026
-203.05 CAD spent
-[tappable] Thu, Dec 31, 2026 | 45.05 L  ·  50.57 USD  ·  1.123 USD/L | ≈ 69.28 CAD (1 USD = 1.37 CAD) | Odometer 109,792 km  ·  482 km driven | 9.3 L/100 km  ·  Shell
-[button] Edit fill-up from Thu, Dec 31, 2026 | Edit
-[button] Delete fill-up from Thu, Dec 31, 2026 | Delete
-[tappable] Thu, Dec 31, 2026 | 40.13 L  ·  41.33 USD  ·  1.03 USD/L | ≈ 56.62 CAD (1 USD = 1.37 CAD) | Odometer 109,310 km  ·  615 km driven | 6.5 L/100 km  ·  Chevron  ·  Octane 87 | Road trip, Centralia WA
-[button] Edit fill-up from Thu, Dec 31, 2026 | Edit
-[button] Delete fill-up from Thu, Dec 31, 2026 | Delete
-[tappable] Fri, Dec 11, 2026 | 50.53 L  ·  77.15 CAD  ·  1.527 CAD/L | Odometer 108,695 km | 8.8 L/100 km  ·  Costco  ·  Octane 87
-[button] Edit fill-up from Fri, Dec 11, 2026 | Edit
-[button] Delete fill-up from Fri, Dec 11, 2026 | Delete
+141.60 CAD spent
+[tappable] Sun, Dec 13, 2026 | 50.53 L  ·  77.15 CAD  ·  1.527 CAD/L | Odometer 108,695 km | 8.8 L/100 km  ·  Costco  ·  Octane 87
+[button] Edit fill-up from Sun, Dec 13, 2026 | Edit
+[button] Delete fill-up from Sun, Dec 13, 2026 | Delete
+[tappable] Wed, Dec 2, 2026 | 41.21 L  ·  64.45 CAD  ·  1.564 CAD/L | Odometer 108,122 km | 9.1 L/100 km  ·  Petro-Canada  ·  Octane 87
+[button] Edit fill-up from Wed, Dec 2, 2026 | Edit
+[button] Delete fill-up from Wed, Dec 2, 2026 | Delete
 November 2026
-244.18 CAD spent
-[tappable] Mon, Nov 30, 2026 | 41.21 L  ·  64.45 CAD  ·  1.564 CAD/L | Odometer 108,122 km | 9.1 L/100 km  ·  Petro-Canada  ·  Octane 87
-[button] Edit fill-up from Mon, Nov 30, 2026 | Edit
-[button] Delete fill-up from Mon, Nov 30, 2026 | Delete
-[tappable] Sat, Nov 21, 2026 | 36.34 L  ·  56.87 CAD  ·  1.565 CAD/L | Odometer 107,668 km | 8.6 L/100 km  ·  Esso  ·  Octane 87
+261.88 CAD spent
+[tappable] Mon, Nov 23, 2026 | 36.34 L  ·  56.87 CAD  ·  1.565 CAD/L | Odometer 107,668 km | 8.6 L/100 km  ·  Esso  ·  Octane 87
 ```
 Screenshot: screen-13.png
 
@@ -859,20 +865,20 @@ Screen now:
 Show costs in
 [button] Show costs in: USD | USD
 Fuel economy, all time: 8.8 L/100 km
-Last full tank: 9.3 L/100 km, Thu, Dec 31, 2026
-Spent this month: 148.21 USD
+Last full tank: 9.3 L/100 km, Sat, Jan 2, 2027
+Spent this month: 91.90 USD
 Average price: 1.177 USD/L
 Show spending
 [checkbox] Weekly
 [checkbox] Monthly (selected)
 [checkbox] Yearly
-Based on since 5 Oct · 11 fill-ups
+Based on the period since Oct 7 · 11 fill-ups
 Monthly spend: 171.40 USD, estimated
 Monthly distance: 1,749 km, estimated
 Fuel economy in this period: 8.6 L/100 km
 Cost per km: 0.098 USD/km
 Cost per month (USD)
-Chart of Cost per month. 12 points. Latest value 148.21 USD.
+Chart of Cost per month. 12 points. Latest value 91.90 USD.
 ```
 
 ### Step 51: see
@@ -994,20 +1000,20 @@ Screen now:
 Show costs in
 [button] Show costs in: CAD | CAD
 Fuel economy, all time: 8.8 L/100 km
-Last full tank: 9.3 L/100 km, Thu, Dec 31, 2026
-Spent this month: 203.05 CAD
+Last full tank: 9.3 L/100 km, Sat, Jan 2, 2027
+Spent this month: 125.90 CAD
 Average price: 1.612 CAD/L
 Show spending
 [checkbox] Weekly
 [checkbox] Monthly (selected)
 [checkbox] Yearly
-Based on since 5 Oct · 11 fill-ups
+Based on the period since Oct 7 · 11 fill-ups
 Monthly spend: 234.82 CAD, estimated
 Monthly distance: 1,749 km, estimated
 Fuel economy in this period: 8.6 L/100 km
 Cost per km: 0.134 CAD/km
 Cost per month (CAD)
-Chart of Cost per month. 12 points. Latest value 203.05 CAD.
+Chart of Cost per month. 12 points. Latest value 125.90 CAD.
 ```
 
 ### Step 56: see
@@ -1027,7 +1033,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 109,792 km = ""
 [button] Distance unit: km | km
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""

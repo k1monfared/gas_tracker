@@ -3,7 +3,7 @@
 Persona: Darnell, 41, Ohio electrician, just installed the app, miles/US gallons/dollars, thinks in mpg, impatient with setup.
 
 Setup: seed=none (fresh install), phone language en-US, first launch
-Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2026-12-31.
+Screen: phone, 393 x 851 dp, font scale 1.0, light mode. Today is 2027-01-02.
 
 ### Step 0: look
 Screen now:
@@ -24,7 +24,7 @@ Fuel economy
 [button] Fuel economy: mpg (US) | mpg (US)
 [button] Save and start
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -54,7 +54,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | total distance on the car, for example 48210 = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -86,7 +86,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | total distance on the car, for example 48210 = "87412" (focused)
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -110,7 +110,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | total distance on the car, for example 48210 = "87412"
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -134,7 +134,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | total distance on the car, for example 48210 = "87412"
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -166,7 +166,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 87,412 mi = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -201,8 +201,8 @@ Screen now:
 [tab] Settings
 Show costs in
 [button] Show costs in: USD | USD
-Fuel economy, all time: not available yet
-Last full tank: not available yet
+Fuel economy, all time: Not enough data yet
+Last full tank: Not enough data yet
 Fuel economy shows up after two full tanks with odometer readings.
 Spent this month: 59.33 USD
 Average price: 2.99 USD/gal
@@ -212,10 +212,10 @@ Show spending
 [checkbox] Yearly
 Based on today · 1 fill-up
 Spend in view: 59.33 USD
-Distance in view: not available yet
+Distance in view: Not enough data yet
 Not enough history yet to estimate a monthly amount, so these are totals for the fill-ups in view.
-Fuel economy in this period: not available yet
-Cost per mi: not available yet
+Fuel economy in this period: Not enough data yet
+Cost per mi: Not enough data yet
 Cost per month (USD)
 Chart of Cost per month. 1 points. Latest value 59.33 USD.
 ```
@@ -236,8 +236,8 @@ Screen now:
 [tab] Dashboard (selected)
 [tab] History
 [tab] Settings
-Fuel economy in this period: not available yet
-Cost per mi: not available yet
+Fuel economy in this period: Not enough data yet
+Cost per mi: Not enough data yet
 Cost per month (USD)
 Chart of Cost per month. 1 points. Latest value 59.33 USD.
 Fuel economy per tank (mpg (US))
@@ -259,11 +259,11 @@ Screen now:
 [tab] History (selected)
 [tab] Settings
 1 fill-up · 59.33 USD
-December 2026
+January 2027
 59.33 USD spent
-[tappable] Thu, Dec 31, 2026 | 19.842 gal  ·  59.33 USD  ·  2.99 USD/gal | Odometer 87,412 mi
-[button] Edit fill-up from Thu, Dec 31, 2026 | Edit
-[button] Delete fill-up from Thu, Dec 31, 2026 | Delete
+[tappable] Sat, Jan 2, 2027 | 19.842 gal  ·  59.33 USD  ·  2.99 USD/gal | Odometer 87,412 mi
+[button] Edit fill-up from Sat, Jan 2, 2027 | Edit
+[button] Delete fill-up from Sat, Jan 2, 2027 | Delete
 ```
 
 ### Step 21: see
@@ -283,7 +283,7 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 87,412 mi = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -299,14 +299,14 @@ Log a fill-up
 ```
 
 ### Step 24: tap "Date"
-Result: tapped button "Date: Thu, Dec 31, 2026"
+Result: tapped button "Date: Sat, Jan 2, 2027"
 Screen now:
 ```
 == Dialog (covers the screen) ==
 Select date
-Current selection: Thursday, December 31, 2026 | Dec 31, 2026
+Current selection: Saturday, January 2, 2027 | Jan 2, 2027
 [button] Switch to text input mode
-[button] December 2026 | Switch to selecting a year
+[button] January 2027 | Switch to selecting a year
 [button] Change to previous month
 [button] Change to next month
 Sunday
@@ -316,37 +316,37 @@ Wednesday
 Thursday
 Friday
 Saturday
-[button] Tuesday, December 1, 2026
-[button] Wednesday, December 2, 2026
-[button] Thursday, December 3, 2026
-[button] Friday, December 4, 2026
-[button] Saturday, December 5, 2026
-[button] Sunday, December 6, 2026
-[button] Monday, December 7, 2026
-[button] Tuesday, December 8, 2026
-[button] Wednesday, December 9, 2026
-[button] Thursday, December 10, 2026
-[button] Friday, December 11, 2026
-[button] Saturday, December 12, 2026
-[button] Sunday, December 13, 2026
-[button] Monday, December 14, 2026
-[button] Tuesday, December 15, 2026
-[button] Wednesday, December 16, 2026
-[button] Thursday, December 17, 2026
-[button] Friday, December 18, 2026
-[button] Saturday, December 19, 2026
-[button] Sunday, December 20, 2026
-[button] Monday, December 21, 2026
-[button] Tuesday, December 22, 2026
-[button] Wednesday, December 23, 2026
-[button] Thursday, December 24, 2026
-[button] Friday, December 25, 2026
-[button] Saturday, December 26, 2026
-[button] Sunday, December 27, 2026
-[button] Monday, December 28, 2026
-[button] Tuesday, December 29, 2026
-[button] Wednesday, December 30, 2026
-[button] Today, Thursday, December 31, 2026 (selected)
+[button] Friday, January 1, 2027
+[button] Today, Saturday, January 2, 2027 (selected)
+[button] Sunday, January 3, 2027 (disabled)
+[button] Monday, January 4, 2027 (disabled)
+[button] Tuesday, January 5, 2027 (disabled)
+[button] Wednesday, January 6, 2027 (disabled)
+[button] Thursday, January 7, 2027 (disabled)
+[button] Friday, January 8, 2027 (disabled)
+[button] Saturday, January 9, 2027 (disabled)
+[button] Sunday, January 10, 2027 (disabled)
+[button] Monday, January 11, 2027 (disabled)
+[button] Tuesday, January 12, 2027 (disabled)
+[button] Wednesday, January 13, 2027 (disabled)
+[button] Thursday, January 14, 2027 (disabled)
+[button] Friday, January 15, 2027 (disabled)
+[button] Saturday, January 16, 2027 (disabled)
+[button] Sunday, January 17, 2027 (disabled)
+[button] Monday, January 18, 2027 (disabled)
+[button] Tuesday, January 19, 2027 (disabled)
+[button] Wednesday, January 20, 2027 (disabled)
+[button] Thursday, January 21, 2027 (disabled)
+[button] Friday, January 22, 2027 (disabled)
+[button] Saturday, January 23, 2027 (disabled)
+[button] Sunday, January 24, 2027 (disabled)
+[button] Monday, January 25, 2027 (disabled)
+[button] Tuesday, January 26, 2027 (disabled)
+[button] Wednesday, January 27, 2027 (disabled)
+[button] Thursday, January 28, 2027 (disabled)
+[button] Friday, January 29, 2027 (disabled)
+[button] Saturday, January 30, 2027 (disabled)
+[button] Sunday, January 31, 2027 (disabled)
 [button] Cancel
 [button] OK
 == Behind it ==
@@ -355,7 +355,7 @@ Saturday
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Thu, Dec 31, 2026
+[button] Date: Sat, Jan 2, 2027
 [field] Odometer | last logged: 87,412 mi = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
@@ -375,76 +375,9 @@ Screen now: (unchanged)
 Screenshot: screen-8.png
 
 ### Step 26: tap "December 21"
-Result: tapped button "Monday, December 21, 2026"
-Screen now:
-```
-== Dialog (covers the screen) ==
-Select date
-Current selection: Monday, December 21, 2026 | Dec 21, 2026
-[button] Switch to text input mode
-[button] December 2026 | Switch to selecting a year
-[button] Change to previous month
-[button] Change to next month
-Sunday
-Monday
-Tuesday
-Wednesday
-Thursday
-Friday
-Saturday
-[button] Tuesday, December 1, 2026
-[button] Wednesday, December 2, 2026
-[button] Thursday, December 3, 2026
-[button] Friday, December 4, 2026
-[button] Saturday, December 5, 2026
-[button] Sunday, December 6, 2026
-[button] Monday, December 7, 2026
-[button] Tuesday, December 8, 2026
-[button] Wednesday, December 9, 2026
-[button] Thursday, December 10, 2026
-[button] Friday, December 11, 2026
-[button] Saturday, December 12, 2026
-[button] Sunday, December 13, 2026
-[button] Monday, December 14, 2026
-[button] Tuesday, December 15, 2026
-[button] Wednesday, December 16, 2026
-[button] Thursday, December 17, 2026
-[button] Friday, December 18, 2026
-[button] Saturday, December 19, 2026
-[button] Sunday, December 20, 2026
-[button] Monday, December 21, 2026 (selected)
-[button] Tuesday, December 22, 2026
-[button] Wednesday, December 23, 2026
-[button] Thursday, December 24, 2026
-[button] Friday, December 25, 2026
-[button] Saturday, December 26, 2026
-[button] Sunday, December 27, 2026
-[button] Monday, December 28, 2026
-[button] Tuesday, December 29, 2026
-[button] Wednesday, December 30, 2026
-[button] Today, Thursday, December 31, 2026
-[button] Cancel
-[button] OK
-== Behind it ==
-[tab] Log (selected)
-[tab] Dashboard
-[tab] History
-[tab] Settings
-Log a fill-up
-[button] Date: Thu, Dec 31, 2026
-[field] Odometer | last logged: 87,412 mi = ""
-[button] Distance unit: mi | mi
-[field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
-[field] Fuel amount = ""
-[button] Fuel amount unit: gal (US) | gal (US)
-[field] Price per gal | optional, fill in any two of amount, price and total = ""
-[field] Total paid | optional = ""
-[button] Currency: USD | USD
-[switch] Filled the tank | Turn off if you did not fill up all the way. Fuel economy is then worked out at your next full tank. (on)
-[checkbox] I forgot to log a fill-up before this one | Skips fuel economy for this stretch so one gap does not spoil your averages. (off)
-[field] Station | optional = ""
-[button] Save fill-up
-```
+Result: NOT FOUND: nothing tappable labelled "December 21". Tappable things: "Switch to text input mode"; "January 2027 | Switch to selecting a yea"; "Change to previous month"; "Change to next month"; "Friday, January 1, 2027"; "Today, Saturday, January 2, 2027"; "Sunday, January 3, 2027"; "Monday, January 4, 2027"; "Tuesday, January 5, 2027"; "Wednesday, January 6, 2027"; "Thursday, January 7, 2027"; "Friday, January 8, 2027"; "Saturday, January 9, 2027"; "Sunday, January 10, 2027"; "Monday, January 11, 2027"; "Tuesday, January 12, 2027"; "Wednesday, January 13, 2027"; "Thursday, January 14, 2027"; "Friday, January 15, 2027"; "Saturday, January 16, 2027"; "Sunday, January 17, 2027"; "Monday, January 18, 2027"; "Tuesday, January 19, 2027"; "Wednesday, January 20, 2027"; "Thursday, January 21, 2027"; "Friday, January 22, 2027"; "Saturday, January 23, 2027"; "Sunday, January 24, 2027"; "Monday, January 25, 2027"; "Tuesday, January 26, 2027"
+Screen now: (unchanged)
+Screenshot: screen-9.png
 
 ### Step 27: tap "OK"
 Result: tapped button "OK"
@@ -455,8 +388,8 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Mon, Dec 21, 2026
-[field] Odometer | total distance on the car, for example 48210 = ""
+[button] Date: Sat, Jan 2, 2027
+[field] Odometer | last logged: 87,412 mi = ""
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
 [field] Fuel amount = ""
@@ -472,7 +405,7 @@ Log a fill-up
 
 ### Step 28: see
 Screen now: (unchanged)
-Screenshot: screen-9.png
+Screenshot: screen-10.png
 
 ### Step 29: fill "Odometer" "87061"
 Result: typed "87061" into field "Odometer"
@@ -483,8 +416,8 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Mon, Dec 21, 2026
-[field] Odometer | total distance on the car, for example 48210 = "87061" (focused)
+[button] Date: Sat, Jan 2, 2027
+[field] Odometer | lower than the last logged reading (87,412 mi) = "87061" (error: Invalid input, focused)
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
 [field] Fuel amount = ""
@@ -507,8 +440,8 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Mon, Dec 21, 2026
-[field] Odometer | total distance on the car, for example 48210 = "87061"
+[button] Date: Sat, Jan 2, 2027
+[field] Odometer | lower than the last logged reading (87,412 mi) = "87061" (error: Invalid input)
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
 [field] Fuel amount = "21.317" (focused)
@@ -531,8 +464,8 @@ Screen now:
 [tab] History
 [tab] Settings
 Log a fill-up
-[button] Date: Mon, Dec 21, 2026
-[field] Odometer | total distance on the car, for example 48210 = "87061"
+[button] Date: Sat, Jan 2, 2027
+[field] Odometer | lower than the last logged reading (87,412 mi) = "87061" (error: Invalid input)
 [button] Distance unit: mi | mi
 [field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
 [field] Fuel amount = "21.317"
@@ -548,7 +481,7 @@ Log a fill-up
 
 ### Step 32: see
 Screen now: (unchanged)
-Screenshot: screen-10.png
+Screenshot: screen-11.png
 
 ### Step 33: note
 > Hope it doesn't yell at me because the odometer is lower than the one I just put in. It's an older date.
@@ -556,33 +489,11 @@ Screen now: (unchanged)
 
 ### Step 34: tap "Save fill-up"
 Result: tapped button "Save fill-up"
-Screen now:
-```
-[tab] Log (selected)
-[tab] Dashboard
-[tab] History
-[tab] Settings
-Log a fill-up
-[button] Date: Thu, Dec 31, 2026
-[field] Odometer | last logged: 87,412 mi = ""
-[button] Distance unit: mi | mi
-[field] Distance since last fill-up | filled in from the odometer, or type a trip reading = ""
-[field] Fuel amount = ""
-[button] Fuel amount unit: gal (US) | gal (US)
-[field] Price per gal | optional, fill in any two of amount, price and total = ""
-[field] Total paid | optional = "" (focused)
-[button] Currency: USD | USD
-[switch] Filled the tank | Turn off if you did not fill up all the way. Fuel economy is then worked out at your next full tank. (on)
-[checkbox] I forgot to log a fill-up before this one | Skips fuel economy for this stretch so one gap does not spoil your averages. (off)
-[field] Station | optional = ""
-[button] Save fill-up
-Fill-up saved.
-[button] Dismiss
-```
+Screen now: (unchanged)
 
 ### Step 35: see
 Screen now: (unchanged)
-Screenshot: screen-11.png
+Screenshot: screen-12.png
 
 ### Step 36: tap "Dashboard"
 Result: tapped tab "Dashboard"
@@ -594,51 +505,28 @@ Screen now:
 [tab] Settings
 Show costs in
 [button] Show costs in: USD | USD
-Fuel economy, all time: 17.7 mpg (US)
-Last full tank: 17.7 mpg (US), Thu, Dec 31, 2026
-Spent this month: 124.56 USD
-Average price: 3.026 USD/gal
+Fuel economy, all time: Not enough data yet
+Last full tank: Not enough data yet
+Fuel economy shows up after two full tanks with odometer readings.
+Spent this month: 59.33 USD
+Average price: 2.99 USD/gal
 Show spending
 [checkbox] Weekly
 [checkbox] Monthly (selected)
 [checkbox] Yearly
-Based on since 21 Dec · 2 fill-ups
-Monthly spend: 180.59 USD, estimated
-Monthly distance: 1,068 mi, estimated
-Fuel economy in this period: 17.7 mpg (US)
-Cost per mi: 0.169 USD/mi
+Based on today · 1 fill-up
+Spend in view: 59.33 USD
+Distance in view: Not enough data yet
+Not enough history yet to estimate a monthly amount, so these are totals for the fill-ups in view.
+Fuel economy in this period: Not enough data yet
+Cost per mi: Not enough data yet
 Cost per month (USD)
-Chart of Cost per month. 1 points. Latest value 124.56 USD.
-Fill-up saved.
-[button] Dismiss
+Chart of Cost per month. 1 points. Latest value 59.33 USD.
 ```
 
 ### Step 37: see
-Screen now:
-```
-[tab] Log
-[tab] Dashboard (selected)
-[tab] History
-[tab] Settings
-Show costs in
-[button] Show costs in: USD | USD
-Fuel economy, all time: 17.7 mpg (US)
-Last full tank: 17.7 mpg (US), Thu, Dec 31, 2026
-Spent this month: 124.56 USD
-Average price: 3.026 USD/gal
-Show spending
-[checkbox] Weekly
-[checkbox] Monthly (selected)
-[checkbox] Yearly
-Based on since 21 Dec · 2 fill-ups
-Monthly spend: 180.59 USD, estimated
-Monthly distance: 1,068 mi, estimated
-Fuel economy in this period: 17.7 mpg (US)
-Cost per mi: 0.169 USD/mi
-Cost per month (USD)
-Chart of Cost per month. 1 points. Latest value 124.56 USD.
-```
-Screenshot: screen-12.png
+Screen now: (unchanged)
+Screenshot: screen-13.png
 
 ### Step 38: note
 > 351 miles on 19.842 gallons should be about 17.7 mpg. Let's see if it says that.
@@ -652,19 +540,19 @@ Screen now:
 [tab] Dashboard (selected)
 [tab] History
 [tab] Settings
-Fuel economy in this period: 17.7 mpg (US)
-Cost per mi: 0.169 USD/mi
+Fuel economy in this period: Not enough data yet
+Cost per mi: Not enough data yet
 Cost per month (USD)
-Chart of Cost per month. 1 points. Latest value 124.56 USD.
+Chart of Cost per month. 1 points. Latest value 59.33 USD.
 Fuel economy per tank (mpg (US))
-Chart of Fuel economy per tank (mpg (US)). 1 points. Latest value 17.7 mpg (US).
+Chart of Fuel economy per tank (mpg (US)). 0 points. Latest value -.
 Price per gal (USD)
-Chart of Price per gal (USD). 2 points. Latest value 2.99 USD/gal.
+Chart of Price per gal (USD). 1 points. Latest value 2.99 USD/gal.
 ```
 
 ### Step 40: see
 Screen now: (unchanged)
-Screenshot: screen-13.png
+Screenshot: screen-14.png
 
 ### Step 41: scroll "down"
 Result: scrolled down
@@ -672,7 +560,7 @@ Screen now: (unchanged)
 
 ### Step 42: see
 Screen now: (unchanged)
-Screenshot: screen-14.png
+Screenshot: screen-15.png
 
 ### Step 43: tap "History"
 Result: tapped tab "History"
@@ -682,20 +570,17 @@ Screen now:
 [tab] Dashboard
 [tab] History (selected)
 [tab] Settings
-2 fill-ups · 124.56 USD
-December 2026
-124.56 USD spent
-[tappable] Thu, Dec 31, 2026 | 19.842 gal  ·  59.33 USD  ·  2.99 USD/gal | Odometer 87,412 mi | 17.7 mpg (US)
-[button] Edit fill-up from Thu, Dec 31, 2026 | Edit
-[button] Delete fill-up from Thu, Dec 31, 2026 | Delete
-[tappable] Mon, Dec 21, 2026 | 21.317 gal  ·  65.23 USD  ·  3.06 USD/gal | Odometer 87,061 mi
-[button] Edit fill-up from Mon, Dec 21, 2026 | Edit
-[button] Delete fill-up from Mon, Dec 21, 2026 | Delete
+1 fill-up · 59.33 USD
+January 2027
+59.33 USD spent
+[tappable] Sat, Jan 2, 2027 | 19.842 gal  ·  59.33 USD  ·  2.99 USD/gal | Odometer 87,412 mi
+[button] Edit fill-up from Sat, Jan 2, 2027 | Edit
+[button] Delete fill-up from Sat, Jan 2, 2027 | Delete
 ```
 
 ### Step 44: see
 Screen now: (unchanged)
-Screenshot: screen-15.png
+Screenshot: screen-16.png
 
 ### Step 45: note
 > Both should be there, Monday's below today's, and today's should show the mpg.
@@ -731,7 +616,7 @@ Your history stays on this phone. Exchange rates come from frankfurter.dev, only
 
 ### Step 47: see
 Screen now: (unchanged)
-Screenshot: screen-16.png
+Screenshot: screen-17.png
 
 ### Step 48: note
 > That's enough. If it shows mpg I'll keep using it.
