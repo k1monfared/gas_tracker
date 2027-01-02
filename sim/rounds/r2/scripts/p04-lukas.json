@@ -1,0 +1,204 @@
+{
+ "id": "p04-lukas",
+ "persona": "Lukas, 52, Stuttgart engineer and economy enthusiast, logs precisely, notes tyre changes, wants charts and a CSV export; spots wrong numbers.",
+ "setup": {
+  "seed": "steady-km-eur.json",
+  "homeCurrency": "EUR",
+  "inputCurrency": "EUR",
+  "distanceUnit": "KM",
+  "volumeUnit": "LITER",
+  "economyUnit": "L_PER_100_KM",
+  "locale": "de-DE"
+ },
+ "steps": [
+  {
+   "do": "note",
+   "note": "Fill-up today at Aral. Odometer 55.148 km, 35,61 L, 1,779 EUR/L. Winter tyres went on last week, I want that in the log so I can compare winter consumption later."
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "fill",
+   "target": "Odometer",
+   "text": "55148"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Distance since last should be 515 km (55.148 minus 54.633)."
+  },
+  {
+   "do": "fill",
+   "target": "Fuel amount",
+   "text": "35,61"
+  },
+  {
+   "do": "fill",
+   "target": "Price per",
+   "text": "1,779"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Total should be 63,35 EUR. I type decimals with a comma, as everyone here does. Let's see if it copes."
+  },
+  {
+   "do": "tap",
+   "target": "Aral"
+  },
+  {
+   "do": "tap",
+   "target": "More details"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "fill",
+   "target": "Octane",
+   "text": "95"
+  },
+  {
+   "do": "fill",
+   "target": "Note",
+   "text": "Winterreifen montiert (Conti TS 870), 2,4 bar"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Save fill-up"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Expected: 35,61 L / 515 km = 6,91 L/100 km, so 6,9 shown."
+  },
+  {
+   "do": "tap",
+   "target": "Dashboard"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Fuel economy and last full tank should both reflect today now. Cost per km should be near 0,12 EUR."
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "The consumption and price charts. I want to compare summer with winter. Do they show the whole year or only the last dozen tanks?"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Yearly"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "History"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "My paper log says the Shell fill on 02.11.2026 was 70,82 EUR, not 71,82. A typo I made back then. Let me fix it."
+  },
+  {
+   "do": "tap",
+   "target": "Edit",
+   "n": 4
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "fill",
+   "target": "Total paid",
+   "text": "70,82"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Which number does it adjust now, price or litres? The litres were correct (39,17). The price should become 1,808 EUR/L."
+  },
+  {
+   "do": "tap",
+   "target": "Save"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "History"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Check: 02.11. row should read 39,17 L, 70,82 EUR, 1,808 EUR/L. November total 131,07 EUR. Today's row should show 6,9 L/100 km and my note."
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Settings"
+  },
+  {
+   "do": "tap",
+   "target": "Export spreadsheet"
+  },
+  {
+   "do": "pick",
+   "file": "verbrauch-2026.csv"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "I'll open this in LibreOffice. Want to see the note, octane, the corrected total, and whether decimals use a point (fine for import) consistently."
+  }
+ ]
+}

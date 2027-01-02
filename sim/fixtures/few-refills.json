@@ -1,0 +1,34 @@
+{
+ "refills": [
+  {
+   "daysAgo": 60,
+   "volume": 30.67,
+   "cost": 53.0,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Shell",
+   "odometer": 12437.0
+  },
+  {
+   "daysAgo": 43,
+   "volume": 29.23,
+   "cost": 53.72,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Shell",
+   "odometer": 12833.0
+  },
+  {
+   "daysAgo": 25,
+   "volume": 37.02,
+   "cost": 66.96,
+   "currency": "EUR",
+   "distanceUnit": "KM",
+   "volumeUnit": "LITER",
+   "station": "Shell",
+   "odometer": 13337.0
+  }
+ ]
+}

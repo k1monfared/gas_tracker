@@ -1,0 +1,242 @@
+{
+ "id": "p10-kai",
+ "persona": "29, delivery driver in Melbourne, uses dark mode. Their car's odometer display is hard to read so they reset the trip meter at every fill-up and type the trip distance. AUD, km, litres. Has history from 13 months.",
+ "setup": {
+  "seed": "trip-km-aud.json",
+  "homeCurrency": "AUD",
+  "inputCurrency": "AUD",
+  "distanceUnit": "KM",
+  "volumeUnit": "LITER",
+  "economyUnit": "L_PER_100_KM",
+  "locale": "en-AU",
+  "dark": true
+ },
+ "steps": [
+  {
+   "do": "note",
+   "note": "Kai. Delivery driver in Melbourne, dark mode on. I can't read my odometer half the time so I reset the trip meter at every fill. Trip says 318.4 km since yesterday's fill at Ampol."
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "fill",
+   "target": "Distance since last fill-up",
+   "text": "318.4"
+  },
+  {
+   "do": "fill",
+   "target": "Fuel amount",
+   "text": "29.61"
+  },
+  {
+   "do": "fill",
+   "target": "Total paid",
+   "text": "57.43"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Price per litre should work itself out, about 1.94."
+  },
+  {
+   "do": "tap",
+   "target": "BP"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Save fill-up"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "29.61 litres over 318.4 km is about 9.3 L/100 km. That's what I want it to say."
+  },
+  {
+   "do": "tap",
+   "target": "History"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Does the entry show 318.4 km driven, even without an odometer?"
+  },
+  {
+   "do": "note",
+   "note": "Midday top-up, didn't fill all the way. Trip meter reset again this morning, now 142 km."
+  },
+  {
+   "do": "tap",
+   "target": "Log"
+  },
+  {
+   "do": "fill",
+   "target": "Distance since last fill-up",
+   "text": "142"
+  },
+  {
+   "do": "fill",
+   "target": "Fuel amount",
+   "text": "15"
+  },
+  {
+   "do": "fill",
+   "target": "Total paid",
+   "text": "29.10"
+  },
+  {
+   "do": "tap",
+   "target": "Filled the tank"
+  },
+  {
+   "do": "tap",
+   "target": "Ampol"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Save fill-up"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "History"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Partial fill should be marked as one and not give a crazy L/100 km."
+  },
+  {
+   "do": "tap",
+   "target": "Dashboard"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Spending: this month, a typical month, and the year. I spend heaps on fuel for work, need this for tax time."
+  },
+  {
+   "do": "tap",
+   "target": "Weekly"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Yearly"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "The year should be roughly 2,400 dollars plus today's two."
+  },
+  {
+   "do": "tap",
+   "target": "Monthly"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Dark mode charts. Can I read the lines, axis numbers and month labels at night in the car?"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "scroll",
+   "text": "up"
+  },
+  {
+   "do": "scroll",
+   "text": "up"
+  },
+  {
+   "do": "scroll",
+   "text": "up"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Settings"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Overall: is anything grey-on-black I can't read? The tabs at the top?"
+  },
+  {
+   "do": "tap",
+   "target": "Log"
+  },
+  {
+   "do": "see"
+  }
+ ]
+}

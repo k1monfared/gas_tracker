@@ -24,8 +24,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -34,40 +36,41 @@ import com.k1.gastracker.core.ConvertedCost
 import com.k1.gastracker.core.Dataset
 import com.k1.gastracker.core.PeriodKind
 import com.k1.gastracker.core.Refill
+import com.k1.gastracker.core.SUPPORTED_CURRENCIES
+import com.k1.gastracker.core.WindowResult
 import com.k1.gastracker.core.applyConvertedCost
 import com.k1.gastracker.core.buildDataset
+import com.k1.gastracker.core.economyFromLPer100Km
 import com.k1.gastracker.core.efficiencySeries
 import com.k1.gastracker.core.flowValue
 import com.k1.gastracker.core.periodSeries
+import com.k1.gastracker.core.priceSeries
 import com.k1.gastracker.core.recentWindow
+import com.k1.gastracker.core.STALE_AFTER_MIN_DAYS
 import com.k1.gastracker.core.windowRatios
 import com.k1.gastracker.core.yearlyView
+import com.k1.gastracker.ui.components.Selector
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
-private val PERIOD_DAYS = listOf(1.0, 7.0, 28.0, 365.0)
-private val CHART_CURRENCIES = listOf("EUR", "USD", "GBP", "CAD", "CHF", "SEK", "NOK", "DKK", "PLN", "CZK", "TRY")
-
-private enum class ConsumptionType { L_PER_100_KM, MPG, KM_PER_L }
+private val PERIOD_DAYS = listOf(7.0, 30.4375, 365.0)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
     val today = LocalDate.now()
     val periodLabels = listOf(
-        stringResource(R.string.period_daily),
         stringResource(R.string.period_weekly),
         stringResource(R.string.period_monthly),
         stringResource(R.string.period_yearly),
     )
-    val consumptionLabels = mapOf(
-        ConsumptionType.L_PER_100_KM to stringResource(R.string.unit_l_per_100),
-        ConsumptionType.MPG to stringResource(R.string.unit_mpg),
-        ConsumptionType.KM_PER_L to stringResource(R.string.unit_km_per_l),
-    )
+    val distanceUnit = state.displayDistanceUnit
+    val volumeUnit = state.displayVolumeUnit
+    val economyUnit = state.economyUnit
 
     var chartCurrency by rememberSaveable { mutableStateOf(state.homeCurrency) }
+    LaunchedEffect(state.homeCurrency) { chartCurrency = state.homeCurrency }
     var chartCosts by remember { mutableStateOf<Map<Refill, ConvertedCost>>(emptyMap()) }
 
     LaunchedEffect(state.refills, chartCurrency) {
@@ -81,14 +84,15 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
         runCatching { buildDataset(convertedRefills) }.getOrDefault(Dataset(emptyList()))
     }
 
-    var periodIndex by rememberSaveable { mutableIntStateOf(2) }
+    var periodIndex by rememberSaveable { mutableIntStateOf(1) }
     val periodLabel = periodLabels[periodIndex]
     val periodDays = PERIOD_DAYS[periodIndex]
-    var consumptionType by rememberSaveable { mutableStateOf(ConsumptionType.L_PER_100_KM) }
 
-    val window = remember(dataset, today) { recentWindow(dataset.samples, today) }
+    val window = remember(dataset, today, periodIndex) {
+        recentWindow(dataset.samples, today, primaryDays = if (periodIndex == 0) 28 else 90, expandedDays = 180)
+    }
     val ratioSamples = remember(dataset, today, periodIndex) {
-        if (periodIndex == 3) {
+        if (periodIndex == 2) {
             val cutoff = today.minusDays(364)
             dataset.samples.filter { it.date >= cutoff }
         } else {
@@ -96,11 +100,16 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
         }
     }
     val ratios = remember(ratioSamples) { windowRatios(ratioSamples) }
+    val lastFillDaysAgo = dataset.samples.maxOfOrNull { it.date }?.let { ChronoUnit.DAYS.between(it, today) } ?: 0L
+    val allTime = remember(dataset) { windowRatios(dataset.samples) }
     val yearly = remember(dataset, today) { yearlyView(dataset.samples, today) }
-    val oneRefill = stringResource(R.string.one_refill)
-    val nRefills = stringResource(R.string.n_refills, window.nRefills)
-    val refillLabel = if (window.nRefills == 1) oneRefill else nRefills
-    val windowCaption = windowCaptionText(window, today, refillLabel)
+    val economyPoints = remember(dataset) { efficiencySeries(dataset) }
+    val lastTank = economyPoints.lastOrNull()
+    val thisMonth = remember(dataset, today) {
+        val start = today.withDayOfMonth(1)
+        val costs = dataset.samples.filter { it.date >= start }.mapNotNull { it.cost }
+        if (dataset.samples.none { it.date >= start }) 0.0 else costs.sum()
+    }
 
     Column(
         Modifier
@@ -109,6 +118,16 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
+        if (state.refills.isEmpty()) {
+            Card(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(stringResource(R.string.dash_empty_title), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.dash_empty_body), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+            return@Column
+        }
+
         state.fxError?.let { error ->
             Text(
                 stringResource(R.string.fx_error, error),
@@ -127,69 +146,96 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
             }
         }
 
-        Text(stringResource(R.string.chart_currency), style = MaterialTheme.typography.titleSmall)
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            CHART_CURRENCIES.forEach { currency ->
-                FilterChip(
-                    selected = chartCurrency == currency,
-                    onClick = { chartCurrency = currency },
-                    label = { Text(currency) },
-                )
-            }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.dash_currency), style = MaterialTheme.typography.bodyMedium)
+            Selector(
+                selected = chartCurrency,
+                options = SUPPORTED_CURRENCIES,
+                label = { it },
+                onSelect = { chartCurrency = it },
+                name = stringResource(R.string.dash_currency),
+            )
         }
 
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            StatCard(
+                stringResource(R.string.dash_economy_all),
+                formatEconomy(allTime.lPer100Km, economyUnit),
+                Modifier.weight(1f),
+            )
+            StatCard(
+                stringResource(R.string.dash_last_tank),
+                formatEconomy(lastTank?.lPer100Km, economyUnit),
+                Modifier.weight(1f),
+                caption = lastTank?.let { formatDate(it.date) },
+            )
+        }
+        if (economyPoints.isEmpty()) {
+            Text(
+                stringResource(R.string.dash_need_two),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            StatCard(
+                stringResource(R.string.dash_this_month),
+                formatMoney(thisMonth, chartCurrency),
+                Modifier.weight(1f),
+            )
+            StatCard(
+                stringResource(R.string.dash_price),
+                formatPricePerVolume(allTime.avgPricePerLiter, chartCurrency, volumeUnit),
+                Modifier.weight(1f),
+            )
+        }
+
+        Text(stringResource(R.string.dash_period_label), style = MaterialTheme.typography.titleSmall)
+        FlowRow(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             periodLabels.forEachIndexed { i, label ->
-                FilterChip(
-                    selected = periodIndex == i,
-                    onClick = { periodIndex = i },
-                    label = { Text(label) },
-                )
+                FilterChip(selected = periodIndex == i, onClick = { periodIndex = i }, label = { Text(label) })
             }
         }
-
         Text(
-            stringResource(R.string.based_on, windowCaption),
+            stringResource(R.string.based_on, windowCaption(window, today, periodIndex == 2, yearly.nRefills)),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
-        if (periodIndex == 3) {
+        if (periodIndex == 2) {
+            val firstInYear = dataset.samples.filter { it.date >= today.minusDays(364) }.minOfOrNull { it.date }
+            val fullYear = firstInYear != null && ChronoUnit.DAYS.between(firstInYear, today) >= 330
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatCard(
-                    stringResource(R.string.yearly_average_spend),
-                    money(yearly.extrapolatedCost, chartCurrency),
-                    Modifier.weight(1f),
-                    estimated = yearly.extrapolatedCost != null,
-                )
                 StatCard(
                     stringResource(R.string.past_year_spend),
-                    money(yearly.actualCost, chartCurrency),
+                    formatMoney(yearly.actualCost, chartCurrency),
                     Modifier.weight(1f),
-                )
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatCard(
-                    stringResource(R.string.yearly_average_distance),
-                    km(yearly.extrapolatedDistanceKm),
-                    Modifier.weight(1f),
-                    estimated = yearly.extrapolatedDistanceKm != null,
                 )
                 StatCard(
                     stringResource(R.string.past_year_distance),
-                    km(yearly.actualDistanceKm),
+                    formatDistance(yearly.actualDistanceKm, distanceUnit),
                     Modifier.weight(1f),
                 )
             }
-            if (yearly.extrapolatedCost == null && yearly.nRefills > 0) {
+            if (!fullYear && yearly.extrapolatedCost != null) {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    StatCard(
+                        stringResource(R.string.yearly_average_spend),
+                        formatMoney(yearly.extrapolatedCost, chartCurrency),
+                        Modifier.weight(1f),
+                        estimated = true,
+                    )
+                    StatCard(
+                        stringResource(R.string.yearly_average_distance),
+                        formatDistance(yearly.extrapolatedDistanceKm, distanceUnit),
+                        Modifier.weight(1f),
+                        estimated = yearly.extrapolatedDistanceKm != null,
+                    )
+                }
+            }
+            if (yearly.extrapolatedCost == null && yearly.nRefills > 0 && !fullYear) {
                 Text(
-                    stringResource(R.string.too_little_history, periodLabel.lowercase(Locale.US)),
+                    stringResource(R.string.too_little_history, periodLabel.lowercase(Locale.getDefault())),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -198,106 +244,138 @@ fun DashboardScreen(state: UiState, actions: GasTrackerActions) {
             val spend = flowValue(window.costPerDay, periodDays)
             val distance = flowValue(window.distancePerDay, periodDays)
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatCard(stringResource(R.string.period_spend, periodLabel), money(spend, chartCurrency), Modifier.weight(1f), estimated = true)
-                StatCard(stringResource(R.string.period_distance, periodLabel), km(distance), Modifier.weight(1f), estimated = true)
+                StatCard(
+                    stringResource(R.string.period_spend, periodLabel),
+                    formatMoney(spend, chartCurrency),
+                    Modifier.weight(1f),
+                    estimated = true,
+                )
+                StatCard(
+                    stringResource(R.string.period_distance, periodLabel),
+                    formatDistance(distance, distanceUnit),
+                    Modifier.weight(1f),
+                    estimated = true,
+                )
             }
         } else {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatCard(stringResource(R.string.spend_in_view), money(window.totalCost, chartCurrency), Modifier.weight(1f))
-                StatCard(stringResource(R.string.distance_in_view), km(window.totalDistanceKm), Modifier.weight(1f))
+                StatCard(stringResource(R.string.spend_in_view), formatMoney(window.totalCost, chartCurrency), Modifier.weight(1f))
+                StatCard(
+                    stringResource(R.string.distance_in_view),
+                    formatDistance(window.totalDistanceKm, distanceUnit),
+                    Modifier.weight(1f),
+                )
             }
             if (window.nRefills > 0) {
                 Text(
-                    stringResource(R.string.too_little_history, periodLabel.lowercase(Locale.US)),
+                    if (window.nRefills >= 2 && lastFillDaysAgo > STALE_AFTER_MIN_DAYS) stringResource(R.string.no_recent_fillups)
+                    else stringResource(R.string.too_little_history, periodLabel.lowercase(Locale.getDefault())),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
-
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatCard(stringResource(R.string.consumption), unit(ratios.lPer100Km, "L/100km"), Modifier.weight(1f))
-            StatCard(stringResource(R.string.efficiency), unit(ratios.mpg, "mpg"), Modifier.weight(1f))
+        if (ratioSamples.any { it.missedPrevious }) {
+            Text(
+                stringResource(R.string.missed_in_period),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            StatCard(stringResource(R.string.cost_per_km), money(ratios.costPerKm, chartCurrency), Modifier.weight(1f))
-            StatCard(stringResource(R.string.avg_price), money(ratios.avgPricePerLiter, chartCurrency) + "/L", Modifier.weight(1f))
+            StatCard(
+                stringResource(R.string.dash_economy_period),
+                formatEconomy(ratios.lPer100Km, economyUnit),
+                Modifier.weight(1f),
+            )
+            // Use the same basis as the spend and distance cards above, so the three always agree.
+            val costPerKm = when {
+                periodIndex == 2 && yearly.extrapolatedCost != null && (yearly.extrapolatedDistanceKm ?: 0.0) > 0 ->
+                    yearly.extrapolatedCost!! / yearly.extrapolatedDistanceKm!!
+                periodIndex == 2 && yearly.actualCost != null && (yearly.actualDistanceKm ?: 0.0) > 0 ->
+                    yearly.actualCost!! / yearly.actualDistanceKm!!
+                periodIndex != 2 && window.canExtrapolate && window.costPerDay != null && (window.distancePerDay ?: 0.0) > 0 ->
+                    window.costPerDay!! / window.distancePerDay!!
+                periodIndex != 2 && !window.canExtrapolate && window.totalCost != null && (window.totalDistanceKm ?: 0.0) > 0 ->
+                    window.totalCost!! / window.totalDistanceKm!!
+                else -> ratios.costPerKm
+            }
+            StatCard(
+                stringResource(R.string.dash_cost_per_distance, distanceUnit.label),
+                formatCostPerDistance(costPerKm, chartCurrency, distanceUnit),
+                Modifier.weight(1f),
+            )
         }
 
         val monthly = periodSeries(dataset, PeriodKind.MONTH).takeLast(12)
-        ChartSection(title = stringResource(R.string.cost_per_month_chart)) {
+        ChartSection(title = stringResource(R.string.cost_per_month_chart) + " ($chartCurrency)") {
             LineChart(
                 values = monthly.map { it.cost ?: 0.0 },
-                labels = monthly.map { it.key.takeLast(2) },
+                labels = sparseLabels(monthly.map { monthShort(it.start) }),
                 modifier = Modifier.fillMaxWidth().height(180.dp),
+                padStart = 32.dp,
                 contentDescription = stringResource(
                     R.string.chart_semantics,
                     stringResource(R.string.cost_per_month_chart),
                     monthly.size,
-                    monthly.lastOrNull()?.cost?.let { money(it, chartCurrency) } ?: "-",
+                    monthly.lastOrNull()?.cost?.let { formatMoney(it, chartCurrency) } ?: "-",
                 ),
             )
         }
 
-        ChartSection(title = stringResource(R.string.consumption_per_refill)) {
-            Text(
-                stringResource(R.string.show_as),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(bottom = 8.dp),
-            )
-            FlowRow(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                ConsumptionType.entries.forEach { type ->
-                    FilterChip(
-                        selected = consumptionType == type,
-                        onClick = { consumptionType = type },
-                        label = { Text(consumptionLabels.getValue(type)) },
-                    )
-                }
-            }
-            val points = efficiencySeries(dataset).takeLast(12)
-            val values = points.map {
-                when (consumptionType) {
-                    ConsumptionType.L_PER_100_KM -> it.lPer100Km
-                    ConsumptionType.MPG -> it.mpg
-                    ConsumptionType.KM_PER_L -> it.kmPerL
-                }
-            }
+        val economyRecent = economyPoints.takeLast(26)
+        val economyValues = economyRecent.map { economyFromLPer100Km(it.lPer100Km, economyUnit) }
+        ChartSection(title = stringResource(R.string.dash_economy_chart, economyUnit.label)) {
             LineChart(
-                values = values,
-                labels = points.map { "${it.date.monthValue}/${it.date.dayOfMonth}" },
+                values = economyValues,
+                labels = sparseLabels(economyRecent.map { chartDateLabel(it.date) }, 4),
                 modifier = Modifier.fillMaxWidth().height(180.dp),
-                padStart = 28.dp,
+                padStart = 32.dp,
                 emptyLabel = stringResource(R.string.no_distance_data),
                 contentDescription = stringResource(
                     R.string.chart_semantics,
-                    stringResource(R.string.consumption_per_refill),
-                    points.size,
-                    values.lastOrNull()?.let { trim(it) } ?: "-",
+                    stringResource(R.string.dash_economy_chart, economyUnit.label),
+                    economyRecent.size,
+                    economyRecent.lastOrNull()?.let { formatEconomy(it.lPer100Km, economyUnit) } ?: "-",
                 ),
             )
         }
 
-        ChartSection(title = stringResource(R.string.price_per_liter_chart, chartCurrency)) {
-            val points = efficiencySeries(dataset).takeLast(12).filter { it.pricePerVolume != null }
+        val prices = priceSeries(dataset).takeLast(26)
+        val priceTitle = stringResource(R.string.dash_price_chart, volumeUnit.label, chartCurrency)
+        ChartSection(title = priceTitle) {
             LineChart(
-                values = points.map { it.pricePerVolume ?: 0.0 },
-                labels = points.map { "${it.date.monthValue}/${it.date.dayOfMonth}" },
+                values = prices.map { pricePerUnitFromLiters(it.pricePerLiter, volumeUnit) },
+                labels = sparseLabels(prices.map { chartDateLabel(it.date) }, 4),
                 modifier = Modifier.fillMaxWidth().height(180.dp),
-                padStart = 28.dp,
+                padStart = 32.dp,
                 emptyLabel = stringResource(R.string.no_cost_data),
                 contentDescription = stringResource(
                     R.string.chart_semantics,
-                    stringResource(R.string.price_per_liter_chart, chartCurrency),
-                    points.size,
-                    points.lastOrNull()?.pricePerVolume?.let { trim(it) } ?: "-",
+                    priceTitle,
+                    prices.size,
+                    prices.lastOrNull()?.let { formatPricePerVolume(it.pricePerLiter, chartCurrency, volumeUnit) } ?: "-",
                 ),
             )
         }
     }
+}
+
+private fun monthShort(date: LocalDate): String =
+    date.month.getDisplayName(java.time.format.TextStyle.SHORT, Locale.getDefault())
+
+
+@Composable
+private fun windowCaption(window: WindowResult, today: LocalDate, yearly: Boolean, yearlyCount: Int): String {
+    if (yearly) {
+        if (yearlyCount == 0) return stringResource(R.string.window_none_year)
+        val count = if (yearlyCount == 1) stringResource(R.string.one_refill) else stringResource(R.string.n_refills, yearlyCount)
+        return stringResource(R.string.window_last_year, count)
+    }
+    val start = window.start ?: return stringResource(R.string.window_none_recent)
+    val refills = if (window.nRefills == 1) stringResource(R.string.one_refill) else stringResource(R.string.n_refills, window.nRefills)
+    if (start == today) return stringResource(R.string.window_today, refills)
+    return stringResource(R.string.window_since, chartDateLabel(start), refills)
 }
 
 @Composable
@@ -316,18 +394,22 @@ private fun StatCard(
     value: String,
     modifier: Modifier = Modifier,
     estimated: Boolean = false,
+    caption: String? = null,
 ) {
     val description = buildString {
         append(label)
         append(": ")
-        append(value)
-        if (estimated) append(". estimated")
-        if (value == "-") append(". unavailable")
+        append(if (value == "-") stringResource(R.string.not_enough_data) else value)
+        if (estimated) append(", estimated")
+        caption?.let { append(", ").append(it) }
     }
-    Card(modifier.semantics { contentDescription = description }) {
+    Card(modifier.clearAndSetSemantics { contentDescription = description }) {
         Column(Modifier.padding(12.dp)) {
-            Text(label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            Text(value, style = MaterialTheme.typography.titleMedium)
+            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                if (value == "-") stringResource(R.string.not_enough_data) else value,
+                style = if (value == "-") MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleMedium,
+            )
             if (estimated && value != "-") {
                 Text(
                     stringResource(R.string.metric_estimated),
@@ -335,39 +417,9 @@ private fun StatCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            if (value == "-") {
-                Text(
-                    stringResource(R.string.metric_unavailable),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            caption?.let {
+                Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
 }
-
-private fun windowCaptionText(
-    window: com.k1.gastracker.core.WindowResult,
-    today: LocalDate,
-    refillLabel: String,
-): String {
-    val start = window.start ?: return "no data"
-    val days = ChronoUnit.DAYS.between(start, today).toInt() + 1
-    return when {
-        days <= 28 -> "last $days days · $refillLabel"
-        days <= 90 -> "last 3 months · $refillLabel"
-        else -> "last year · $refillLabel"
-    }
-}
-
-private fun trim(v: Double): String =
-    if (v == v.toLong().toDouble()) v.toLong().toString() else String.format(Locale.US, "%.2f", v)
-
-private fun money(v: Double?, currency: String): String {
-    if (v == null) return "-"
-    return "${trim(v)} ${currency.trim()}"
-}
-
-private fun km(v: Double?): String = if (v == null) "-" else "${trim(v)} km"
-
-private fun unit(v: Double?, suffix: String): String = if (v == null) "-" else "${trim(v)} $suffix"

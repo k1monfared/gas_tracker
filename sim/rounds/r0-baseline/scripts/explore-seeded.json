@@ -1,0 +1,19 @@
+{"id":"explore-seeded","persona":"Baseline walk-through of the original app with 13 months of history.",
+ "setup":{"seed":"steady-km-eur.json","homeCurrency":"EUR","inputCurrency":"EUR"},
+ "steps":[
+  {"do":"tap","target":"Dashboard"},{"do":"see"},
+  {"do":"scroll"},{"do":"see"},
+  {"do":"scroll"},{"do":"see"},
+  {"do":"tap","target":"History"},{"do":"see"},
+  {"do":"tap","target":"Delete"},{"do":"see"},
+  {"do":"tap","target":"Cancel"},
+  {"do":"tap","target":"Settings"},
+  {"do":"tap","target":"EUR"},{"do":"see"},
+  {"do":"tap","target":"CAD"},
+  {"do":"tap","target":"Export history"},
+  {"do":"pick","file":"export.json"},
+  {"do":"tap","target":"Log"},
+  {"do":"tap","target":"km"},{"do":"see"},
+  {"do":"back"},
+  {"do":"restart"},{"do":"see"}
+ ]}

@@ -11,6 +11,9 @@ DAYS_PER_MONTH = 28.0
 DAYS_PER_YEAR = 365.25
 MIN_RATE_REFILLS = 2
 MIN_RATE_COVERAGE_DAYS = 7
+STALE_AFTER_MIN_DAYS = 28
+"""No projection when the last fill-up is older than this, or than the span
+the rate is measured over, whichever is longer: the car may not be in use."""
 MIN_YEARLY_EXTRAPOLATION_DAYS = 28
 
 
@@ -51,6 +54,24 @@ def _span_days(start: dt.date, end: dt.date) -> int:
     return max((end - start).days + 1, 1)
 
 
+def _rate_basis(samples: list[Sample]) -> tuple[int, float | None, float | None]:
+    """Days, distance and spend between the first and the last fill in view.
+
+    The first fill's distance was driven before the window and its fuel is burnt
+    after it, so a rate uses only the fills after the first one, over the days
+    from the first fill to the last.
+    """
+    if len(samples) < 2:
+        return 0, None, None
+    later = samples[1:]
+    days = (samples[-1].date - samples[0].date).days
+    distances = [s.distance_km for s in later if s.distance_km is not None]
+    distance = sum(distances) if len(distances) == len(later) else None
+    costs = [s.cost for s in later if s.cost is not None]
+    cost = sum(costs) if len(costs) == len(later) else None
+    return days, distance, cost
+
+
 def recent_window(
     samples: tuple[Sample, ...] | list[Sample],
     today: dt.date,
@@ -88,7 +109,12 @@ def recent_window(
         )
 
     coverage_days = _span_days(min(s.date for s in chosen), today)
-    can_extrapolate = len(chosen) >= MIN_RATE_REFILLS and coverage_days >= MIN_RATE_COVERAGE_DAYS
+    rate_days, rate_distance, rate_cost = _rate_basis(chosen)
+    days_since_last = (today - chosen[-1].date).days
+    stale = days_since_last > max(rate_days, STALE_AFTER_MIN_DAYS)
+    can_extrapolate = (
+        len(chosen) >= MIN_RATE_REFILLS and rate_days >= MIN_RATE_COVERAGE_DAYS and not stale
+    )
     distances = [s.distance_km for s in chosen if s.distance_km is not None]
     costs = [s.cost for s in chosen if s.cost is not None]
     total_distance = sum(distances) if distances else None
@@ -102,10 +128,10 @@ def recent_window(
         total_volume_l=sum(s.volume_l for s in chosen),
         total_cost=total_cost,
         distance_per_day=(
-            total_distance / coverage_days if total_distance is not None and can_extrapolate else None
+            rate_distance / rate_days if rate_distance is not None and can_extrapolate else None
         ),
         cost_per_day=(
-            total_cost / coverage_days if total_cost is not None and can_extrapolate else None
+            rate_cost / rate_days if rate_cost is not None and can_extrapolate else None
         ),
         coverage_days=coverage_days,
         can_extrapolate=can_extrapolate,
@@ -162,9 +188,9 @@ def yearly_view(
     costs = [s.cost for s in in_year if s.cost is not None]
     total_distance = sum(distances) if distances else None
     total_cost = sum(costs) if costs else None
-    coverage_days = _span_days(min(s.date for s in in_year), today)
+    rate_days, rate_distance, rate_cost = _rate_basis(in_year)
     can_extrapolate = (
-        len(in_year) >= MIN_RATE_REFILLS and coverage_days >= MIN_YEARLY_EXTRAPOLATION_DAYS
+        len(in_year) >= MIN_RATE_REFILLS and rate_days >= MIN_YEARLY_EXTRAPOLATION_DAYS
     )
 
     return YearlyView(
@@ -173,13 +199,11 @@ def yearly_view(
         actual_cost=total_cost,
         actual_distance_km=total_distance,
         extrapolated_cost=(
-            flow_value(total_cost / coverage_days if total_cost is not None else None, year_days)
+            flow_value(rate_cost / rate_days if rate_cost is not None else None, year_days)
             if can_extrapolate else None
         ),
         extrapolated_distance_km=(
-            flow_value(
-                total_distance / coverage_days if total_distance is not None else None, year_days
-            )
+            flow_value(rate_distance / rate_days if rate_distance is not None else None, year_days)
             if can_extrapolate else None
         ),
     )

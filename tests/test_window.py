@@ -91,9 +91,9 @@ def test_yearly_view_extrapolates():
     assert view.n_refills == 2
     assert view.actual_cost == 160
     assert view.actual_distance_km == 1000
-    coverage = (today - dt.date(2026, 7, 21)).days + 1
-    assert view.extrapolated_cost == 160 / coverage * view.period_days
-    assert view.extrapolated_distance_km == 1000 / coverage * view.period_days
+    span = (dt.date(2026, 8, 21) - dt.date(2026, 7, 21)).days
+    assert view.extrapolated_cost == 80 / span * view.period_days
+    assert view.extrapolated_distance_km == 500 / span * view.period_days
 
 
 def test_yearly_view_empty():
@@ -148,3 +148,33 @@ def test_negative_octane_rejected():
         assert False
     except ValueError:
         pass
+
+
+def test_rate_ignores_the_first_fill_in_view():
+    today = dt.date(2026, 8, 30)
+    samples = [
+        s("2026-08-01", 40, 500, 80),
+        s("2026-08-11", 40, 500, 80),
+        s("2026-08-21", 40, 500, 80),
+    ]
+    result = recent_window(samples, today)
+    assert result.can_extrapolate
+    assert result.distance_per_day == 50.0
+    assert result.cost_per_day == 8.0
+
+
+def test_no_projection_when_the_car_has_not_been_filled_for_months():
+    import datetime as dt
+    from gas_tracker import Refill, build_dataset
+    from gas_tracker.window import recent_window
+
+    data = build_dataset(
+        [
+            Refill(date=dt.date(2026, 7, 30), volume=40, odometer=1000, cost=60, currency="EUR"),
+            Refill(date=dt.date(2026, 8, 19), volume=40, odometer=1500, cost=60, currency="EUR"),
+        ]
+    )
+    w = recent_window(list(data.samples), dt.date(2026, 12, 31), primary_days=90, expanded_days=180)
+    assert w.n_refills == 2
+    assert not w.can_extrapolate
+    assert w.cost_per_day is None

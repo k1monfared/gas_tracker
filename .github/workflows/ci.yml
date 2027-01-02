@@ -25,7 +25,18 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - uses: android-actions/setup-android@v3
+          cache: gradle
+      - name: Cache Robolectric Android jars
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('android/gradle/libs.versions.toml') }}
       - name: JVM tests and debug APK
         working-directory: android
-        run: ./gradlew :app:testDebugUnitTest :app:assembleDebug
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew :app:testDebugUnitTest :app:assembleDebug && exit 0
+            echo "attempt $attempt failed, retrying in case Maven Central rate-limited the download"
+            sleep 30
+          done
+          exit 1

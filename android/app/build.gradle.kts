@@ -1,3 +1,5 @@
+import java.time.Duration
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -13,8 +15,8 @@ android {
         applicationId = "com.k1.gastracker"
         minSdk = 29
         targetSdk = 36
-        versionCode = 3
-        versionName = "0.3.0"
+        versionCode = 4
+        versionName = "0.4.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
             abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64")
@@ -104,4 +106,18 @@ dependencies {
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+}
+
+tasks.withType<Test>().configureEach {
+    listOf("sim.dir", "sim.out", "sim.fixtures").forEach { key ->
+        (project.findProperty(key) as String?)?.let { systemProperty(key, it) }
+    }
+    if (project.findProperty("sim.dir") != null) {
+        outputs.upToDateWhen { false }
+        testLogging { showStandardStreams = true }
+        timeout.set(Duration.ofMinutes(40))
+    } else {
+        filter { excludeTestsMatching("com.k1.gastracker.sim.*") }
+    }
+    maxHeapSize = "3g"
 }

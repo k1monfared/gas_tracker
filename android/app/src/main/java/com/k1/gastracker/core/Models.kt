@@ -14,6 +14,9 @@ data class Refill(
     val station: String? = null,
     val odometer: Double? = null,
     val interpolateCost: Boolean = true,
+    val fullTank: Boolean = true,
+    val missedPrevious: Boolean = false,
+    val note: String? = null,
 ) {
     init {
         require(volume.isFinite() && volume > 0) { "volume must be a finite positive number" }

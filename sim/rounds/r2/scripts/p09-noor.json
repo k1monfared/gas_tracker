@@ -1,0 +1,237 @@
+{
+ "id": "p09-noor",
+ "persona": "36, graphic designer in Dublin, moving to a new phone. On the new phone (fresh install) she restores the backup file she exported (backup-2yr.json). Earlier she picked a wrong file by mistake (broken-backup.json). Then she makes a new backup and checks it worked.",
+ "setup": {
+  "firstRunDone": false,
+  "locale": "en-IE"
+ },
+ "steps": [
+  {
+   "do": "note",
+   "note": "Noor. New phone, fresh install. I want my two years of fill-ups back from the backup I exported on the old phone. But first, I filled up at Circle K this morning and I'll log it before I forget."
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Welcome card: km, litres, euro is what I want. Fuel economy in L/100 km."
+  },
+  {
+   "do": "tap",
+   "target": "Save and start"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "I used the trip meter on the old phone too, so I'll type the trip: 512 km."
+  },
+  {
+   "do": "fill",
+   "target": "Distance since last fill-up",
+   "text": "512"
+  },
+  {
+   "do": "fill",
+   "target": "Fuel amount",
+   "text": "40.2"
+  },
+  {
+   "do": "fill",
+   "target": "Price per",
+   "text": "1.749"
+  },
+  {
+   "do": "fill",
+   "target": "Station",
+   "text": "Circle K"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "tap",
+   "target": "Save fill-up"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Settings"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Restore from backup"
+  },
+  {
+   "do": "pick",
+   "file": "broken-backup.json"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "I need it to tell me clearly that this did not work and that my fill-up from this morning is still there."
+  },
+  {
+   "do": "tap",
+   "target": "History"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Settings"
+  },
+  {
+   "do": "tap",
+   "target": "Restore from backup"
+  },
+  {
+   "do": "pick",
+   "file": "backup-2yr.json"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "It wants to replace this morning's fill-up. I'd rather it added the old ones. Let me cancel and think."
+  },
+  {
+   "do": "tap",
+   "target": "Cancel"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Fine, it's just one entry, I'll type it in again afterwards. Replace."
+  },
+  {
+   "do": "tap",
+   "target": "Restore from backup"
+  },
+  {
+   "do": "pick",
+   "file": "backup-2yr.json"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Replace"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "History"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Should be 34 fill-ups. The last ones were in August, I didn't log much since. First one was August 2024."
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Dashboard"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "tap",
+   "target": "Log"
+  },
+  {
+   "do": "fill",
+   "target": "Distance since last fill-up",
+   "text": "512"
+  },
+  {
+   "do": "fill",
+   "target": "Fuel amount",
+   "text": "40.2"
+  },
+  {
+   "do": "fill",
+   "target": "Price per",
+   "text": "1.749"
+  },
+  {
+   "do": "fill",
+   "target": "Station",
+   "text": "Circle K"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "tap",
+   "target": "Save fill-up"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "Now a fresh backup from this phone, so I'm never in this spot again."
+  },
+  {
+   "do": "tap",
+   "target": "Settings"
+  },
+  {
+   "do": "tap",
+   "target": "Export backup"
+  },
+  {
+   "do": "pick",
+   "file": "gas-tracker-backup-2026-12-31.json"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "I want it to say how many fill-ups went in: 35."
+  },
+  {
+   "do": "restart"
+  },
+  {
+   "do": "tap",
+   "target": "History"
+  },
+  {
+   "do": "see"
+  },
+  {
+   "do": "note",
+   "note": "I'd check the new backup by opening it on my laptop. There's no way here to preview what's in a backup before restoring it, which would have saved me with the broken file."
+  }
+ ]
+}

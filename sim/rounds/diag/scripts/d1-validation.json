@@ -1,0 +1,1 @@
+{"id":"d1-validation","setup":{"seed":"few-refills.json","homeCurrency":"EUR","inputCurrency":"EUR","locale":"en-IE"},"steps":[{"do":"tap","target":"Save fill-up"},{"do":"see"}]}

@@ -9,18 +9,29 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
 import androidx.compose.material3.TabRow
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -59,8 +70,53 @@ fun GasTrackerAppContent(state: UiState, actions: GasTrackerActions) {
         if (state.editingRefill != null) tab = 0
     }
 
+    LaunchedEffect(state.navigateToTab) {
+        state.navigateToTab?.let {
+            tab = it
+            actions.consumeNavigation()
+        }
+    }
+
+    val snackbar = remember { SnackbarHostState() }
+    val undoLabel = stringResource(R.string.undo)
+    LaunchedEffect(state.message?.id) {
+        val message = state.message ?: return@LaunchedEffect
+        val result = snackbar.showSnackbar(
+            message = message.text,
+            actionLabel = if (message.undoDelete) undoLabel else null,
+            withDismissAction = true,
+            duration = if (message.undoDelete) SnackbarDuration.Long else SnackbarDuration.Short,
+        )
+        if (result == SnackbarResult.ActionPerformed && message.undoDelete) {
+            actions.undoDelete()
+        } else {
+            actions.dismissMessage()
+        }
+    }
+
+    state.pendingImport?.let { pending ->
+        AlertDialog(
+            onDismissRequest = actions::cancelImport,
+            title = { Text(stringResource(R.string.import_confirm_title)) },
+            text = { Text(stringResource(R.string.import_confirm_body_v2, pending.incoming, pending.current)) },
+            confirmButton = {
+                Column(horizontalAlignment = androidx.compose.ui.Alignment.End) {
+                    TextButton(onClick = { actions.confirmImport(combine = true) }) {
+                        Text(stringResource(R.string.import_confirm_combine))
+                    }
+                    TextButton(onClick = { actions.confirmImport(combine = false) }) {
+                        Text(stringResource(R.string.import_confirm_replace))
+                    }
+                    TextButton(onClick = actions::cancelImport) { Text(stringResource(R.string.cancel)) }
+                }
+            },
+        )
+    }
+
     Scaffold(
         modifier = Modifier.fillMaxSize().imePadding(),
+        // On the Log tab, keep messages above the fixed Save bar.
+        snackbarHost = { SnackbarHost(snackbar, Modifier.padding(bottom = if (tab == 0) 72.dp else 0.dp)) },
     ) { innerPadding ->
         Column(Modifier.padding(innerPadding)) {
             if (state.storageError != null) {
@@ -83,17 +139,35 @@ fun GasTrackerAppContent(state: UiState, actions: GasTrackerActions) {
                 StorageBanner(
                     title = message,
                     body = null,
-                    error = !state.historyWritable,
+                    error = state.importFailed || !state.historyWritable,
                     onDismiss = actions::dismissStorageBanner,
                 )
+            }
+            // All four tabs always fit on screen. At large text sizes the labels
+            // shrink just enough to fit instead of scrolling off the edge.
+            val tabStyle = MaterialTheme.typography.titleSmall
+            val measurer = rememberTextMeasurer()
+            val density = LocalDensity.current
+            val screenWidth = LocalConfiguration.current.screenWidthDp.dp
+            val labelSize = remember(tabs, screenWidth, density, tabStyle) {
+                val available = with(density) { (screenWidth / tabs.size - 36.dp).toPx() }
+                var size = tabStyle.fontSize
+                while (size.value > 9f &&
+                    tabs.any { measurer.measure(it, tabStyle.copy(fontSize = size), maxLines = 1, softWrap = false).size.width > available }
+                ) {
+                    size = (size.value - 0.5f).sp
+                }
+                size
             }
             TabRow(selectedTabIndex = tab) {
                 tabs.forEachIndexed { i, label ->
                     Tab(
                         selected = tab == i,
-                        onClick = { tab = i },
-                        text = { Text(label, fontSize = 13.sp) },
-                        modifier = Modifier.semantics { contentDescription = label },
+                        onClick = {
+                            if (tab == 0 && i != 0 && state.editingRefill != null) actions.cancelEditing()
+                            tab = i
+                        },
+                        text = { Text(label, maxLines = 1, softWrap = false, style = tabStyle.copy(fontSize = labelSize)) },
                     )
                 }
             }

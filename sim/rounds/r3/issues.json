@@ -1,0 +1,1101 @@
+[
+ {
+  "title": "Yearly 'Cost per km' changed from 0.144 to 0.148 with the same data; it now charges the first tank's money to the year's distance, unlike the Monthly view and the economy tile on the same card",
+  "where": "Dashboard, Yearly view",
+  "steps": [
+   22,
+   25
+  ],
+  "severity": 2,
+  "kind": "data",
+  "suggestion": "Leave out the first fill-up's cost, as Monthly does and as 'Fuel economy in this period' does with its litres: 2,967.83 CAD / 20,648 km = 0.144 CAD/km.",
+  "persona": "p01-maya"
+ },
+ {
+  "title": "Monthly window label reads 'Based on since 5 Oct' and counts the Oct 5 fill-up in '10 fill-ups' while leaving its money out, so my own sum (about 233 a month) doesn't match 215.33",
+  "where": "Dashboard, Monthly view",
+  "steps": [
+   17,
+   27
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Use correct wording such as 'Since Oct 5 (87 days) \u00b7 9 tanks', or add a short note that the first fill-up in the window paid for earlier driving and isn't counted.",
+  "persona": "p01-maya"
+ },
+ {
+  "title": "Per-tank charts start at May 20 with no label saying so, even in the Yearly view; first label shown is '30 Jun'",
+  "where": "Dashboard, Fuel economy per tank and Price per L charts",
+  "steps": [
+   20,
+   22,
+   25,
+   29
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Label the first point's date, title the chart 'last 26 tanks', or show the full year in the Yearly view.",
+  "persona": "p01-maya"
+ },
+ {
+  "title": "Dashboard tab label is clipped to 'Dashboarc' on every screen (was shown in full last round)",
+  "where": "Top tab bar",
+  "steps": [
+   2,
+   17,
+   32,
+   44
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Give the tab enough width or allow a smaller font so 'Dashboard' fits.",
+  "persona": "p01-maya"
+ },
+ {
+  "title": "Log form stays scrolled down after saving",
+  "where": "Log",
+  "steps": [
+   14,
+   15
+  ],
+  "severity": 1,
+  "kind": "usability",
+  "suggestion": "Scroll back to 'Log a fill-up' and the date after a save, so the next fill-up starts at the top.",
+  "persona": "p01-maya"
+ },
+ {
+  "title": "Station box and recent-station buttons hidden behind the pinned Save bar until you scroll",
+  "where": "Log",
+  "steps": [
+   2,
+   8,
+   10
+  ],
+  "severity": 1,
+  "kind": "usability",
+  "suggestion": "Move Station and its recent-station buttons higher in the form, or show the most-used station as a one-tap button near the top.",
+  "persona": "p01-maya"
+ },
+ {
+  "title": "History cards inconsistent: km driven only on the newest card, oldest card has no economy and no reason, trailing zeros dropped",
+  "where": "History",
+  "steps": [
+   31,
+   36
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Show distance driven on every card, say 'first fill-up, no economy yet' on Jan 5, and keep 3 decimals for price per L (1.570, 1.690) and 2 for litres (49.40).",
+  "persona": "p01-maya"
+ },
+ {
+  "title": "Save message after a back-dated fill-up still doesn't mention the newly available mpg",
+  "where": "Log, save confirmation",
+  "steps": [
+   34,
+   35
+  ],
+  "severity": 2,
+  "kind": "missing",
+  "suggestion": "When a save makes any tank's fuel economy available, say so: 'Saved. Your Dec 31 tank: 17.7 mpg.'",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "Dashboard tab label is cut off: 'Dashboarc'",
+  "where": "Tab bar, every screen",
+  "steps": [
+   2,
+   5,
+   10,
+   13,
+   16,
+   19,
+   21,
+   35,
+   37,
+   40,
+   44,
+   47
+  ],
+  "severity": 2,
+  "kind": "visual",
+  "suggestion": "Give the tab enough width or a smaller font so 'Dashboard' shows in full, as it did last round.",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "Period line reads 'Based on since 21 Dec \u00b7 2 fill-ups'",
+  "where": "Dashboard, Show spending section",
+  "steps": [
+   36,
+   37
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Drop 'Based on' when the period starts with 'since', and use the phone's date format: 'Since Dec 21 \u00b7 2 fill-ups'.",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "Price chart axis still shows 3 decimals ('3.060 / 3.025 / 2.990') and the labels touch the axis line",
+  "where": "Dashboard, Price per gal chart",
+  "steps": [
+   39,
+   40,
+   42
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Show prices to 2 decimals like the pump and the tiles ('3.06', '2.99'), and leave a gap between the labels and the axis line.",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "One-point price chart labels the axis '3.0' for a 2.99 USD/gal fill-up",
+  "where": "Dashboard, Price per gal chart with one fill-up",
+  "steps": [
+   18,
+   19
+  ],
+  "severity": 1,
+  "kind": "data",
+  "suggestion": "With a single value, label it with the real price ('2.99'), not a rounded one.",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "Chart dates use '21 Dec' / '31 Dec' while the rest of the app uses 'Dec 21'",
+  "where": "Dashboard, Fuel economy per tank and Price per gal charts",
+  "steps": [
+   18,
+   19,
+   39,
+   40,
+   42
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Use the phone's date format (en-US: 'Dec 21') on chart axes, matching the tiles and History.",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "Empty mpg chart still says 'No distance data'",
+  "where": "Dashboard, Fuel economy per tank chart",
+  "steps": [
+   18,
+   19
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Match the tiles: 'Log one more full tank to see this'.",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "'Fill-up saved.' bar still shows on the Dashboard right after switching tabs",
+  "where": "Dashboard",
+  "steps": [
+   36
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Dismiss the save message when the person leaves the Log tab.",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "Spoken tile text differs from what's on screen: 'not available yet' vs 'Not enough data yet', 'estimated' vs 'Projected from your recent fill-ups'",
+  "where": "Dashboard tiles",
+  "steps": [
+   15,
+   16,
+   18,
+   36,
+   37
+  ],
+  "severity": 1,
+  "kind": "accessibility",
+  "suggestion": "Use the same words for the screen reader as on screen.",
+  "persona": "p02-darnell"
+ },
+ {
+  "title": "Litres still worked out from a price that's flagged as wrong",
+  "where": "Log form, Fuel amount and Price per L",
+  "steps": [
+   6,
+   7
+  ],
+  "severity": 2,
+  "kind": "usability",
+  "suggestion": "While Price per L shows 'That looks like cents or pence', don't fill in 'Fuel amount 0.14 worked out from the price and total'. Leave it empty or flag it too until the price is fixed or 'Use 1.429' is tapped.",
+  "persona": "p03-priya"
+ },
+ {
+  "title": "Projection period line reads 'Based on since 7 Dec \u00b7 3 fill-ups', and the count invites the wrong sum",
+  "where": "Dashboard, Show spending (Weekly/Monthly)",
+  "steps": [
+   21,
+   27
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "The wording is broken ('Based on since'). Adding up the 3 fill-ups since 7 Dec gives 103.46 GBP in 24 days (about 30 GBP a week), not the 19.60 shown, because the 7 Dec fill itself isn't counted. Say something like 'Since 7 Dec (24 days)', or name what is counted.",
+  "persona": "p03-priya"
+ },
+ {
+  "title": "Dashboard tab label cut off as 'Dashboarc'",
+  "where": "Top tab bar, all screens",
+  "steps": [
+   2,
+   21,
+   32,
+   42
+  ],
+  "severity": 2,
+  "kind": "visual",
+  "suggestion": "Round 2 showed 'Dashboard' in full. Let the tabs share the width so all four labels fit at font scale 1.0, or shorten the labels.",
+  "persona": "p03-priya"
+ },
+ {
+  "title": "Pence warning says 'cents or pence' for GBP",
+  "where": "Log form, Price per L error",
+  "steps": [
+   6
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Use the currency's own minor unit: 'That looks like pence. Did you mean \u00a31.429?' for GBP.",
+  "persona": "p03-priya"
+ },
+ {
+  "title": "Partial-fill confirmation still doesn't say the cost was counted",
+  "where": "Log form, message after save",
+  "steps": [
+   18
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "For example: 'Partial fill saved: 20.00 GBP added to December. Fuel economy is worked out at your next full tank.'",
+  "persona": "p03-priya"
+ },
+ {
+  "title": "Save message still covers the Recent stations chips",
+  "where": "Log form after save",
+  "steps": [
+   18,
+   19
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Keep the Tesco, Sainsbury's and BP chips above the message, or let it time out sooner.",
+  "persona": "p03-priya"
+ },
+ {
+  "title": "Notes cannot be used for comparison on charts",
+  "where": "Dashboard, Fuel economy per tank chart",
+  "steps": [
+   14,
+   22,
+   28
+  ],
+  "severity": 2,
+  "kind": "missing",
+  "suggestion": "Show notes such as 'Winterreifen montiert' as markers on the consumption chart, or offer a before/after average around a chosen note.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "CSV only in point-decimal, comma-separated form although Settings promises Excel",
+  "where": "Settings, Export spreadsheet (CSV)",
+  "steps": [
+   46,
+   48
+  ],
+  "severity": 2,
+  "kind": "missing",
+  "suggestion": "Offer a semicolon-separated variant with decimal commas for de-DE (or follow the phone's locale). German Excel does not read '70.82' as a number when the file is double-clicked.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "Dashboard tab label is clipped to 'Dashboarc'",
+  "where": "Bottom/top tab bar, all screens",
+  "steps": [
+   3,
+   19,
+   34,
+   42,
+   48
+  ],
+  "severity": 2,
+  "kind": "visual",
+  "suggestion": "The last letter is cut off on every screen (it fit in round 2). Let the tab size to its label or shrink the text so 'Dashboard' shows in full at font scale 1.0 on a 393 dp wide phone.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "Projection header reads 'Based on since 17 Okt.'",
+  "where": "Dashboard, Show spending (Monthly)",
+  "steps": [
+   19
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Use a grammatical label such as 'Since 17 Okt. 2026 \u00b7 5 fill-ups'. The spend comes from the 5 fills after 17.10, but the label says 6.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "'Fuel economy in this period' still includes the tank before the period",
+  "where": "Dashboard, Show spending (Monthly)",
+  "steps": [
+   19
+  ],
+  "severity": 1,
+  "kind": "data",
+  "suggestion": "It shows 6,7 (215,14 L / 3.221 km, including the 17.10 tank driven before 17 October). The tanks after 17.10 give 177,30 L / 2.611 km = 6,8, the same basis as spend, distance and cost per km.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "Chart date labels have no year and the first months are unlabelled",
+  "where": "Dashboard, Fuel economy per tank and Price per L charts",
+  "steps": [
+   22,
+   23,
+   28
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "With 13 months on one chart, add the year at least where it changes (e.g. '29.01.26') and label November 2025 to January 2026 too. The cut-off last label is fixed.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "Price per L chart leaves out the first fill-up",
+  "where": "Dashboard, Price per L chart",
+  "steps": [
+   22,
+   23
+  ],
+  "severity": 1,
+  "kind": "data",
+  "suggestion": "26 points for 27 fill-ups. The 10.11.2025 price of 1,878 EUR/L is missing. Only the consumption chart needs a previous tank.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "Cost per month chart shows only 12 months, without year",
+  "where": "Dashboard, Cost per month chart",
+  "steps": [
+   19,
+   22
+  ],
+  "severity": 1,
+  "kind": "missing",
+  "suggestion": "Include all months (November and December 2025 are missing), or at least 13, so the same month can be compared year on year, and show the year on the axis.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "CSV 'distance' column filled only for edited and new rows",
+  "where": "Exported CSV",
+  "steps": [
+   39,
+   48
+  ],
+  "severity": 1,
+  "kind": "data",
+  "suggestion": "After editing 03.11, 'distance' has values in 2 of 27 rows, while 'trip_distance' has 26. Fill 'distance' for every row or drop it.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "Average price card does not say its period",
+  "where": "Dashboard",
+  "steps": [
+   19
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Label it 'Average price, all time' like 'Fuel economy, all time' next to it.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "History shows 'km driven' only on new or edited cards; mixed languages",
+  "where": "History list",
+  "steps": [
+   31,
+   39,
+   44
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Show km driven on every odometer entry, not only on ones that were saved or edited in this version (the CSV already has trip_distance for all). Translate 'EUR spent' next to 'Dezember 2026'.",
+  "persona": "p04-lukas"
+ },
+ {
+  "title": "Cost per km shows 0,10 EUR/km, low because of the missed fill-up (real cost about 0,13 EUR/km from 7,4 L/100 km x 1,80 EUR/L); the missed-fill-up note only mentions spending, and only two decimals are shown",
+  "where": "Dashboard, spending block (Monthly), Cost per km card",
+  "steps": [
+   28,
+   29
+  ],
+  "severity": 2,
+  "kind": "data",
+  "suggestion": "Either show the note as covering cost per km too, or work cost per km out from fuel economy x average price when a fill-up was missed; show three decimals as before (0,134).",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "Typed values and hint still use a decimal point while app-filled values use a comma; date picker still in English with Sunday first",
+  "where": "Log form (Fuel amount, Total paid, Price per L, hint 'like 42.5'), date picker",
+  "steps": [
+   3,
+   11,
+   19,
+   24
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "Use the phone's locale (es-ES) in typed values, hints and the date picker: comma decimals, Spanish month and day names, Monday first; accept a decimal comma when typing.",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "Dashboard label reads 'Based on since 1 nov \u00b7 4 fill-ups'",
+  "where": "Dashboard, spending block",
+  "steps": [
+   28,
+   29
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Say 'Based on 4 fill-ups since 1 nov'.",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "Duplicate warning says only 'with the same amount' and 'Go back' doesn't say what happens to the typed entry",
+  "where": "'Already logged?' dialog",
+  "steps": [
+   39,
+   40
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Show the matching entry's details (date, litres, total, odometer, station) and label the buttons by outcome, e.g. 'Don't save' / 'Save anyway'.",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "Save message no longer covers Save but now covers the Station field, still doesn't say what was saved, and is carried onto the Dashboard",
+  "where": "Log screen save message; Dashboard",
+  "steps": [
+   26,
+   27,
+   28
+  ],
+  "severity": 1,
+  "kind": "usability",
+  "suggestion": "Include date, litres and total in the message, keep it clear of the form fields, and dismiss it when leaving the Log tab.",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "Date button scrolls half under the tab bar, so the chosen date can't be read",
+  "where": "Log form, after filling Station and after Save",
+  "steps": [
+   24,
+   25,
+   27
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Keep the date readable when the form scrolls, e.g. a fixed summary line or not letting the button sit half under the tabs.",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "'Last full tank' shows 6 dic though the latest full tank was 22 dic (skipped for economy)",
+  "where": "Dashboard, Last full tank card",
+  "steps": [
+   28,
+   29
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Call it 'Last measured tank', or add a line saying the latest full tank was skipped because of a missed fill-up.",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "Price per litre shown with 2 decimals on the new entry and 3 decimals on older entries",
+  "where": "History cards",
+  "steps": [
+   58,
+   59
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Use the same number of decimals for price per litre on every card.",
+  "persona": "p05-ana"
+ },
+ {
+  "title": "Log form keeps gal (US) after home currency goes back to CAD, leaving a mixed gal + CAD form with only small chips to show it",
+  "where": "Log screen",
+  "steps": [
+   31,
+   58,
+   59
+  ],
+  "severity": 2,
+  "kind": "usability",
+  "suggestion": "Show a clear note when the form's unit or currency differs from Settings ('Using gal (US) for this fill-up'), with a one-tap 'Back to L and CAD'. Reset unit and currency together.",
+  "persona": "p06-tom"
+ },
+ {
+  "title": "History card for a gallon fill-up shows converted litres and USD/L, not the gallons and price per gallon I typed",
+  "where": "History card for USD/gal fill-ups",
+  "steps": [
+   23,
+   43
+  ],
+  "severity": 2,
+  "kind": "usability",
+  "suggestion": "Show the entered amount and price ('10.6 gal (US) \u00b7 3.899 USD/gal') as the main line, with litres as a secondary line.",
+  "persona": "p06-tom"
+ },
+ {
+  "title": "'Average price' tile doesn't say its period and doesn't match this month (1.612 shown, this month is 203.05 / 135.71 L = 1.496)",
+  "where": "Dashboard, Average price tile",
+  "steps": [
+   26,
+   50,
+   55
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "Label it 'Average price, all time' like the economy tile, or show this month's average to match 'Spent this month'.",
+  "persona": "p06-tom"
+ },
+ {
+  "title": "Exchange rate shown without its date; nothing says what happens offline",
+  "where": "History card for USD fill-ups, Settings > Exchange rates",
+  "steps": [
+   23,
+   43,
+   46
+  ],
+  "severity": 2,
+  "kind": "missing",
+  "suggestion": "Add the rate's date ('1 USD = 1.37 CAD, Dec 31') and mark entries still waiting for a rate when there's no signal.",
+  "persona": "p06-tom"
+ },
+ {
+  "title": "Per-litre price drops its trailing zero ('1.03 USD/L', '1.57 CAD/L') while others show three decimals",
+  "where": "History cards",
+  "steps": [
+   23,
+   43
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Always show per-litre prices to three decimals (1.030, 1.570).",
+  "persona": "p06-tom"
+ },
+ {
+  "title": "'Based on since 5 Oct' reads as a typo",
+  "where": "Dashboard, Show spending section",
+  "steps": [
+   26,
+   50,
+   55
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "'Based on fill-ups since 5 Oct \u00b7 11 fill-ups' or 'Since 5 Oct \u00b7 11 fill-ups'.",
+  "persona": "p06-tom"
+ },
+ {
+  "title": "Tab label cut off as 'Dashboarc'",
+  "where": "Tab bar, all screens",
+  "steps": [
+   13,
+   27,
+   47,
+   56
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Let the tab labels fit (smaller text, or let the tabs size to their labels).",
+  "persona": "p06-tom"
+ },
+ {
+  "title": "'Dashboard' tab cut to 'Dashboar' at large text",
+  "where": "Top tab bar (all screens)",
+  "steps": [
+   0,
+   14,
+   40,
+   44,
+   47,
+   54
+  ],
+  "severity": 2,
+  "kind": "accessibility",
+  "suggestion": "The four tabs now fit and none slides off-screen, but at font scale 1.6 the second tab shows 'Dashboar' on every screen. Let tab labels shrink slightly to fit their width, give the tabs uneven widths based on their text, or use a shorter label, so every tab name is whole.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Cost chart shows '61' for 61.38, and the value sits at the top of the axis away from the dot",
+  "where": "Dashboard, Cost per month and Price per L charts",
+  "steps": [
+   42,
+   43
+  ],
+  "severity": 2,
+  "kind": "data",
+  "suggestion": "The price chart now matches (1.59), but the cost chart shows '61' while the rest of the app shows 61.38. On both charts the only number is at the top-left of the axis while the single dot is drawn halfway down, so the dot looks like a much smaller value. Show the exact value (61.38) and label the dot itself, or place the dot level with its axis value.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Fuel economy menu text does not scale with large font and has no explanation",
+  "where": "Welcome card / Settings, fuel economy pop-up menu",
+  "steps": [
+   7,
+   8
+  ],
+  "severity": 2,
+  "kind": "accessibility",
+  "suggestion": "Use a text style that follows the system font scale for the menu items, and add a one-line description for each option (for example 'L/100 km: litres used per 100 km, lower is better'). The menu also opens over the Odometer field rather than next to the Fuel economy button.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Date picker title, month and Cancel/OK stay small at large text",
+  "where": "Select date dialog",
+  "steps": [
+   36,
+   37
+  ],
+  "severity": 2,
+  "kind": "accessibility",
+  "suggestion": "'Select date', 'December 2026', 'Cancel' and 'OK' stay small at font scale 1.6 while the date and day numbers are large. Make them follow the font scale or use a larger style.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Price unit wraps as 'CAD/' + 'L' in History card",
+  "where": "History entry card",
+  "steps": [
+   44,
+   45
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Keep a value and its unit together (non-breaking), or put the price per litre on its own line at large font scales.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "'No distance data' chart message is unclear after entering an odometer",
+  "where": "Dashboard, Fuel economy per tank chart",
+  "steps": [
+   42,
+   43
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Match the tiles above it and say what is needed, for example 'Shows up after your next full tank'.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Chart date written '31 Dec' while the rest of the app uses 'Dec 31'",
+  "where": "Dashboard, Price per L chart",
+  "steps": [
+   42,
+   43
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Use the same date format as the form and History ('Dec 31').",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Money shown as '61.38 CAD' rather than '$61.38' for a Canadian user",
+  "where": "Dashboard, History",
+  "steps": [
+   40,
+   44
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "When the home currency matches the phone's locale currency, format with the local symbol ($61.38), and keep the currency code only when several currencies appear.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Technical 'frankfurter.dev' note still in Settings footer",
+  "where": "Settings, Backup and restore footer",
+  "steps": [
+   49,
+   50,
+   51,
+   52
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "The 'Exchange rates' card already explains it in plain words; drop the service name from the footer or move it to an About section.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Unexplained empty space under the Fuel amount field",
+  "where": "Log form",
+  "steps": [
+   14,
+   21,
+   54,
+   55
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Either give Fuel amount a helper line like the other fields, or remove the reserved blank space so it doesn't look like something is missing.",
+  "persona": "p07-grace"
+ },
+ {
+  "title": "Projection basis reads 'Based on since 10 Oct', with broken wording and a day-first date",
+  "where": "Dashboard, spending projection (Monthly and Weekly)",
+  "steps": [
+   35,
+   36,
+   42,
+   43
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "Write 'Since Oct 10 \u00b7 8 fill-ups' (or 'Based on the time since Oct 10 \u00b7 8 fill-ups') and format the date with the locale's month-day order, as the rest of the app does ('Dec 31, 2026'). Round 2's 'Based on last 3 months' read correctly, so this looks like a regression.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Chart descriptions give only a point count and the latest value; '26 points' unexplained",
+  "where": "Dashboard charts",
+  "steps": [
+   35,
+   38,
+   42
+  ],
+  "severity": 2,
+  "kind": "accessibility",
+  "suggestion": "Extend each chart's description with its date range, minimum, maximum and trend (for example '26 tanks from Mar 12 to Dec 31, 21.8 to 24.4 mpg, latest 23.3'), so the count of 26 out of 31 fill-ups makes sense.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "'Cancel editing' is near the end of the edit form",
+  "where": "Log form in edit mode",
+  "steps": [
+   31,
+   32
+  ],
+  "severity": 1,
+  "kind": "accessibility",
+  "suggestion": "Place 'Cancel editing' directly after the 'Editing the fill-up from...' heading so it is the next TalkBack stop. If leaving the tab discards typed changes, announce that or ask first.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "'Average price' does not say it is the all-time average",
+  "where": "Dashboard",
+  "steps": [
+   35,
+   36
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Label it 'Average price, all time' to match 'Fuel economy, all time'.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Computed total announced as '42.8' instead of '42.80'",
+  "where": "Log form, Total paid (computed)",
+  "steps": [
+   7,
+   9
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Format computed money values with the currency's two decimals.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Trailing zeros dropped, so precision varies: '0.15' vs '0.142 USD/mi', '12.1 gal', '3.41 USD/gal'",
+  "where": "Dashboard cost per mile; History entries",
+  "steps": [
+   23,
+   26,
+   28,
+   35,
+   42
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Use a fixed number of decimals per quantity: three for cost per distance and price per gallon (0.150, 3.410), two for gallons (12.10).",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "'More details' does not announce expanded/collapsed state",
+  "where": "Log form",
+  "steps": [
+   13,
+   14
+  ],
+  "severity": 1,
+  "kind": "accessibility",
+  "suggestion": "Add stateDescription 'expanded'/'collapsed', or change the label to 'Fewer details' when open.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Only the newest History entry announces miles driven",
+  "where": "History list",
+  "steps": [
+   23,
+   26,
+   28
+  ],
+  "severity": 1,
+  "kind": "data",
+  "suggestion": "Show 'N mi driven' for every entry where the previous odometer is known (Dec 20 would read '342 mi driven').",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Labels repeated: button descriptions followed by the visible text, and Settings row titles read before buttons that repeat them",
+  "where": "History Edit/Delete buttons; Log unit buttons; Settings rows; Dashboard 'Show costs in'",
+  "steps": [
+   0,
+   23,
+   35,
+   44
+  ],
+  "severity": 1,
+  "kind": "accessibility",
+  "suggestion": "Make sure only the content description is spoken ('Edit fill-up from Thu, Dec 31, 2026', not '..., Edit'), and hide the separate row title text ('Distance', 'Show costs in') from TalkBack now that the button carries it.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "After choosing Weekly, the chart still announces 'Cost per month'",
+  "where": "Dashboard, Show spending and cost chart",
+  "steps": [
+   42,
+   43
+  ],
+  "severity": 1,
+  "kind": "usability",
+  "suggestion": "Either make the cost chart follow the Weekly/Monthly/Yearly choice, or make clear that the chart is always monthly (for example, put the chart before the 'Show spending' choice or say 'Cost per month, all year').",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Nested parentheses in 'Fuel economy per tank (mpg (US))'",
+  "where": "Dashboard chart title and description",
+  "steps": [
+   38
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Write 'Fuel economy per tank, US mpg' or similar.",
+  "persona": "p08-sam"
+ },
+ {
+  "title": "Broken-file error stays pinned through the next restore, and Cancel gives no message",
+  "where": "Top banner on Settings and History; restore dialog",
+  "steps": [
+   17,
+   20,
+   22,
+   23,
+   24,
+   27,
+   31
+  ],
+  "severity": 2,
+  "kind": "usability",
+  "suggestion": "'That file is not a Gas Tracker backup, or it is damaged. Nothing was changed.' stayed above the tabs from step 17 until the Replace in step 33, behind both restore dialogs (screen 7), and pushed 'Restore from backup' off screen in step 22. Clear it when a new restore starts, and after Cancel show 'Restore cancelled. Nothing was changed.'",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "Restore dialog still doesn't show what's in the backup",
+  "where": "Replace your history? dialog",
+  "steps": [
+   24,
+   31,
+   59
+  ],
+  "severity": 2,
+  "kind": "missing",
+  "suggestion": "Show the date range, units and currencies in the file (for example 21 Aug 2024 to 19 Aug 2026, km, L, EUR and USD), so the person can tell they picked the right file before choosing Add or Replace.",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "Full tank after a no-distance fill-up shows no fuel economy and no reason",
+  "where": "History, Sat 30 May 2026 entry",
+  "steps": [
+   35
+  ],
+  "severity": 2,
+  "kind": "data",
+  "suggestion": "The entry has its own trip distance (473.1 km) and litres (41.9 L), which gives 8.9 L/100 km. Show that figure, or say why it's skipped (for example 'Not worked out: previous fill-up had no distance').",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "'Not enough history yet' shown right after restoring two years of fill-ups",
+  "where": "Dashboard, Show spending section",
+  "steps": [
+   40
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "With 34 fill-ups back to Aug 2024, 'Not enough history yet to estimate a monthly amount' reads as wrong. The real reason is that there are no fill-ups since 19 Aug. Say that, for example 'No fill-ups since 19 Aug, so these are totals for 30 Jul to 19 Aug, not a monthly estimate', and make clear why the window starts on 30 Jul.",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "Cost-per-month chart still ends at the last month with data, not at today",
+  "where": "Dashboard, Cost per month chart",
+  "steps": [
+   40
+  ],
+  "severity": 2,
+  "kind": "data",
+  "suggestion": "On 31 Dec 2026 the chart has 12 points labelled Oct to Aug, latest value 65.19 EUR. Plot the last 12 calendar months up to the current one, showing empty months as gaps or zero.",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "Garbled header 'Based on since 30 Jul'",
+  "where": "Dashboard, Show spending section",
+  "steps": [
+   40
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Use 'Since 30 Jul \u00b7 2 fill-ups' or 'Based on fill-ups since 30 Jul \u00b7 2 fill-ups'.",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "Dialog title says 'Replace your history?' while offering to add",
+  "where": "Replace your history? dialog",
+  "steps": [
+   24,
+   31
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Use a neutral title such as 'Restore this backup?', since 'Add to my history' is the first choice.",
+  "persona": "p09-noor"
+ },
+ {
+  "title": "Weekly spend is still a ~20-day projection and disagrees with Monthly",
+  "where": "Dashboard, Weekly spending",
+  "steps": [
+   31,
+   34
+  ],
+  "severity": 2,
+  "kind": "data",
+  "suggestion": "Weekly shows 94.15 AUD 'since 12 Dec' (19 days), while Monthly (since 10 Oct, 239.03) implies about 55 a week and the past-year average is about 47. Use the same longer window for Weekly as for Monthly.",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "'Based on since 10 Oct' wording is garbled",
+  "where": "Dashboard, Show spending line above the cards",
+  "steps": [
+   31,
+   34,
+   39
+  ],
+  "severity": 2,
+  "kind": "wording",
+  "suggestion": "Reads 'Based on since 10 Oct \u00b7 10 fill-ups' and 'Based on since 12 Dec \u00b7 5 fill-ups'. Use 'Based on fill-ups since 10 Oct \u00b7 10 fill-ups' or 'Since 10 Oct \u00b7 10 fill-ups'.",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "Dashboard tab label cut off as 'Dashboarc'",
+  "where": "Top tab bar, all screens",
+  "steps": [
+   2,
+   12,
+   29,
+   32,
+   35,
+   37,
+   42,
+   55
+  ],
+  "severity": 2,
+  "kind": "visual",
+  "suggestion": "New in this round: the tabs now span the full width and 'Dashboard' is clipped to 'Dashboarc'. Let the tab size to its text, shrink the label, or allow the row to scroll.",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "No way to see spend for the Australian financial year or a chosen period",
+  "where": "Dashboard, spending section",
+  "steps": [
+   31,
+   34,
+   36,
+   39
+  ],
+  "severity": 2,
+  "kind": "missing",
+  "suggestion": "Add a date-range or financial-year option (1 Jul to 30 Jun for en-AU) showing spend, distance and fill-up count, for tax claims.",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "'Fuel economy in this period' counts the tank before the window starts",
+  "where": "Dashboard, Weekly and Monthly spending",
+  "steps": [
+   31,
+   34,
+   39
+  ],
+  "severity": 1,
+  "kind": "data",
+  "suggestion": "Weekly shows 8.4, but the tanks after 12 Dec give 117.98 L / 1,413.5 km = 8.3; 8.4 only comes out if the 12 Dec tank (km driven before 12 Dec) is included. Monthly shows 7.9 vs 8.0 the same way. Use the same fill-ups as the spend and distance cards.",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "Cost per km rounded differently between views",
+  "where": "Dashboard, Cost per km card",
+  "steps": [
+   31,
+   34,
+   36
+  ],
+  "severity": 1,
+  "kind": "visual",
+  "suggestion": "Monthly shows '0.16 AUD/km' while Weekly shows '0.164' and Yearly '0.156'. Show 3 decimals everywhere (0.160).",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "Inconsistent month name lengths on chart axes",
+  "where": "Dashboard, Cost per month and Fuel economy per tank charts",
+  "steps": [
+   31,
+   42
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "Labels mix 'June', '28 July' with 'Apr', 'Aug', 'Oct'. Use the same short form for every month.",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "Selected period chip barely stands out in dark mode",
+  "where": "Dashboard, Weekly/Monthly/Yearly chips",
+  "steps": [
+   31,
+   34,
+   36,
+   39
+  ],
+  "severity": 1,
+  "kind": "accessibility",
+  "suggestion": "Unchanged since round 1. Give the selected chip a stronger fill or a check mark, not just a slightly lighter grey.",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "Odometer field comes first for a trip-meter user",
+  "where": "Log screen",
+  "steps": [
+   0,
+   3,
+   18,
+   19,
+   59
+  ],
+  "severity": 1,
+  "kind": "usability",
+  "suggestion": "When recent fill-ups were logged by trip distance only, put 'Distance since last fill-up' first or collapse Odometer.",
+  "persona": "p10-kai"
+ },
+ {
+  "title": "'Based on last year' is ambiguous for the past 12 months",
+  "where": "Dashboard, Yearly spending",
+  "steps": [
+   36
+  ],
+  "severity": 1,
+  "kind": "wording",
+  "suggestion": "The cards say 'Past year' but the line says 'last year', which for tax reads as the previous calendar or financial year. Say 'Past 12 months \u00b7 32 fill-ups'.",
+  "persona": "p10-kai"
+ }
+]

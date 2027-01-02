@@ -1,4 +1,5 @@
 import math
+import pytest
 
 from gas_tracker.units import (
     DistanceUnit,
@@ -35,3 +36,12 @@ def test_enum_dispatch():
     assert from_km(1.609344, DistanceUnit.MILE) == 1
     assert to_liters(1, VolumeUnit.GALLON) == 3.785411784
     assert from_liters(2, VolumeUnit.LITER) == 2
+
+
+def test_economy_units():
+    from gas_tracker.units import EconomyUnit, economy_from_l_per_100_km
+
+    assert economy_from_l_per_100_km(8.0, EconomyUnit.L_PER_100_KM) == pytest.approx(8.0)
+    assert economy_from_l_per_100_km(8.0, EconomyUnit.KM_PER_L) == pytest.approx(12.5)
+    assert economy_from_l_per_100_km(8.0, EconomyUnit.MPG_US) == pytest.approx(29.40, abs=0.01)
+    assert economy_from_l_per_100_km(8.0, EconomyUnit.MPG_UK) == pytest.approx(35.31, abs=0.01)

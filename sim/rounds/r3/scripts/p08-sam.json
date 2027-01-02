@@ -1,0 +1,225 @@
+{
+ "id": "p08-sam",
+ "persona": "30, blind software tester in Chicago who uses TalkBack. Never looks at screenshots, only at what the screen reader announces (use look, never see). Miles, gallons, USD, has 12 months of history. Wants to log a fill-up and hear the last few entries and the mpg.",
+ "setup": {
+  "seed": "us-miles-usd.json",
+  "homeCurrency": "USD",
+  "inputCurrency": "USD",
+  "distanceUnit": "MILE",
+  "volumeUnit": "GALLON",
+  "economyUnit": "MPG_US",
+  "locale": "en-US"
+ },
+ "steps": [
+  {
+   "do": "note",
+   "note": "Sam. TalkBack user, I'll only go by what's announced. Logging today's fill-up at Costco on Clybourn. Last one was 11 days ago, also Costco, odometer 40,599."
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "fill",
+   "target": "Odometer",
+   "text": "40912"
+  },
+  {
+   "do": "note",
+   "note": "I should hear the distance since last fill-up filled in: 313 miles."
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "fill",
+   "target": "Fuel amount",
+   "text": "13.42"
+  },
+  {
+   "do": "fill",
+   "target": "Price per",
+   "text": "3.189"
+  },
+  {
+   "do": "note",
+   "note": "Total should be announced as about 42.80 USD, worked out for me."
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "note",
+   "note": "Recent stations should offer Costco as a button."
+  },
+  {
+   "do": "tap",
+   "target": "Costco"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "tap",
+   "target": "More details"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "fill",
+   "target": "Octane",
+   "text": "87"
+  },
+  {
+   "do": "fill",
+   "target": "Note",
+   "text": "Commute week"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "note",
+   "note": "Does the Filled the tank switch announce its state? It should be on."
+  },
+  {
+   "do": "tap",
+   "target": "Save fill-up"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "note",
+   "note": "I expect to hear the saved message and this tank's mpg: 313 over 13.42 is about 23.3 mpg."
+  },
+  {
+   "do": "tap",
+   "target": "History"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "note",
+   "note": "Listening for each entry: date, gallons, cost, price per gallon, mpg. And whether Edit and Delete say which entry they belong to."
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "note",
+   "note": "Checking what Edit announces for the newest one. Am I clearly in edit mode, and how do I get out without changing anything?"
+  },
+  {
+   "do": "tap",
+   "target": "Edit"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "tap",
+   "target": "History"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "tap",
+   "target": "Dashboard"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "note",
+   "note": "I want the current mpg, and the charts to tell me something useful in words, not just 'chart'."
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "scroll",
+   "text": "down"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "tap",
+   "target": "Weekly"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "tap",
+   "target": "Settings"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "note",
+   "note": "Unit buttons that only say 'mi' or 'gal' are fine if the row heading is read with them. Checking."
+  },
+  {
+   "do": "tap",
+   "target": "mpg (US)"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "back"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "tap",
+   "target": "Log"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "note",
+   "note": "Is the form empty again, not still editing the old entry? And the date button, does it read the full date?"
+  },
+  {
+   "do": "tap",
+   "target": "Date"
+  },
+  {
+   "do": "look"
+  },
+  {
+   "do": "tap",
+   "target": "Cancel"
+  },
+  {
+   "do": "look"
+  }
+ ]
+}

@@ -62,3 +62,28 @@ def from_liters(value: float, unit: VolumeUnit) -> float:
     if unit is VolumeUnit.GALLON:
         return liters_to_gallons(value)
     raise ValueError(f"unknown volume unit: {unit}")
+
+
+LITERS_PER_IMPERIAL_GALLON = 4.54609
+
+
+class EconomyUnit(enum.Enum):
+    L_PER_100_KM = "L/100 km"
+    KM_PER_L = "km/L"
+    MPG_US = "mpg (US)"
+    MPG_UK = "mpg (UK)"
+
+
+def economy_from_l_per_100_km(l_per_100_km: float, unit: EconomyUnit) -> float:
+    """Express a consumption figure in the unit the person reads it in."""
+    if l_per_100_km <= 0:
+        raise ValueError("consumption must be positive")
+    if unit is EconomyUnit.L_PER_100_KM:
+        return l_per_100_km
+    if unit is EconomyUnit.KM_PER_L:
+        return 100.0 / l_per_100_km
+    if unit is EconomyUnit.MPG_US:
+        return 100.0 * LITERS_PER_GALLON / (KM_PER_MILE * l_per_100_km)
+    if unit is EconomyUnit.MPG_UK:
+        return 100.0 * LITERS_PER_IMPERIAL_GALLON / (KM_PER_MILE * l_per_100_km)
+    raise ValueError(f"unknown economy unit: {unit}")

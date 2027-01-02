@@ -5,12 +5,22 @@ from .metrics import (
     PeriodPoint,
     Summary,
     average_cost_per_period,
+    PricePoint,
     efficiency_series,
     period_series,
+    price_series,
     summarize,
 )
 from .models import Refill
-from .processing import Dataset, Sample, build_dataset, merge_same_day
+from .processing import (
+    Dataset,
+    Sample,
+    Segment,
+    build_dataset,
+    economy_segments,
+    merge_same_day,
+    past_average_efficiency,
+)
 from .units import DistanceUnit, VolumeUnit, from_km, from_liters, to_km, to_liters
 from .window import (
     DAYS_PER_MONTH,
@@ -37,7 +47,9 @@ __all__ = [
     "RatioMetrics",
     "RatesTable",
     "Refill",
+    "PricePoint",
     "Sample",
+    "Segment",
     "Summary",
     "VolumeUnit",
     "WindowResult",
@@ -45,13 +57,16 @@ __all__ = [
     "average_cost_per_period",
     "build_dataset",
     "convert_amount",
+    "economy_segments",
     "efficiency_series",
     "flow_value",
     "from_km",
     "from_liters",
     "merge_same_day",
     "nearest_rate_at",
+    "past_average_efficiency",
     "period_series",
+    "price_series",
     "recent_window",
     "summarize",
     "to_km",

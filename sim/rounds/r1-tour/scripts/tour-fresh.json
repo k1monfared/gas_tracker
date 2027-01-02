@@ -1,0 +1,8 @@
+{"id":"tour-fresh","persona":"Tour of a first launch on a US phone, used to show simulated users what the app looks like.",
+ "setup":{"firstRunDone":false,"locale":"en-US"},
+ "steps":[
+  {"do":"see"},{"do":"scroll"},{"do":"see"},{"do":"scroll"},{"do":"see"},
+  {"do":"tap","target":"Dashboard"},{"do":"see"},
+  {"do":"tap","target":"History"},{"do":"see"},
+  {"do":"tap","target":"Settings"},{"do":"see"},{"do":"scroll"},{"do":"see"}
+ ]}
